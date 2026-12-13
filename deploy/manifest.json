@@ -1,5 +1,5 @@
 {
- "commit": "e11848651ab406674155277c6f413366fd39ffeb",
+ "commit": "0d15093ebfce8010529fa6528af1d7f3fcd10be7",
  "files": [
   {
    "site": "getignitro.com",
@@ -994,8 +994,8 @@
   {
    "site": "getknservices.com",
    "path": "index.html",
-   "sha256": "9b17b944d90501b4cdff3fa5337194742f764bf9e91aff50eed6c2788877bc8d",
-   "size": 50108
+   "sha256": "0f5fddddf56956d5516ebf59fc7a69791a445f267273c9830ef07ff223c6a6f6",
+   "size": 50530
   },
   {
    "site": "getknservices.com",
@@ -1180,8 +1180,8 @@
   {
    "site": "getknservices.com",
    "path": "social-media.html",
-   "sha256": "56e4f0ed1be006e397b4bf1c034ad7224a9e1714f03f447a2a7f7b394caad461",
-   "size": 21062
+   "sha256": "274d257a672169e01263882a36ab1383a782a71e5e726eb49aab7dab91506661",
+   "size": 20973
   },
   {
    "site": "getknservices.com",
@@ -1306,8 +1306,8 @@
   {
    "site": "getknservices.com",
    "path": "terms.html",
-   "sha256": "75cc154f734e799833b8e8ad1eae3fe46399bc54d2a5856f6cbddc7bcf2897f1",
-   "size": 10699
+   "sha256": "747497c8db627284824250d11c6c49df2f19a634c1098732e5ace7be33083bce",
+   "size": 10694
   },
   {
    "site": "getknservices.com",
