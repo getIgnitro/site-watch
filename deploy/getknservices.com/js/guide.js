@@ -47,6 +47,46 @@
     each([h, u, v], function (r) { r.addEventListener('input', go); }); go();
   }
 
+  /* sample prototype: each button moves a job one step on (custom-software.html) */
+  var pt = document.querySelector('[data-proto]');
+  if (pt) {
+    var steps = ['Send quote', 'Book the job', 'Mark done', 'Send invoice', 'Mark paid'], states = ['New request', 'Quote sent', 'Booked', 'Done', 'Invoice sent', 'Paid'];
+    var said = ['Quote sent to ', 'Job booked for ', 'Job done for ', 'Invoice sent to ', 'Payment received from '];
+    var jobs = pt.querySelectorAll('.pt__r'), first = [], set = function (k, v) { pt.querySelector('[data-o="' + k + '"]').textContent = v; };
+    var show = function () {
+      var open = 0, due = 0, paid = 0;
+      each(jobs, function (j) {
+        var s = +j.getAttribute('data-s'), v = +j.getAttribute('data-p');
+        if (s < 5) { open++; j.querySelector('button').textContent = steps[s]; }
+        if (s === 3 || s === 4) due += v; if (s === 5) paid += v;
+        j.querySelector('.pt__s').textContent = states[s];
+      });
+      set('open', open); set('due', usd(due)); set('paid', usd(paid)); return open;
+    };
+    each(jobs, function (j) {
+      first.push(j.getAttribute('data-s'));
+      j.querySelector('button').addEventListener('click', function () {
+        var s = +j.getAttribute('data-s'); if (s > 4) return;
+        j.setAttribute('data-s', s + 1); var left = show();
+        set('log', left ? said[s] + j.getAttribute('data-n') + '.' : 'Every job is paid. Nothing was forgotten.');
+      });
+    });
+    pt.querySelector('[data-reset]').addEventListener('click', function () { each(jobs, function (j, i) { j.setAttribute('data-s', first[i]); }); show(); set('log', 'Press a button. The job moves on and the totals follow.'); });
+  }
+
+  /* sample cart: the order, the card fee and what is left (online-store-website.html) */
+  var ct = document.querySelector('[data-cart]');
+  if (ct) {
+    var lines = ct.querySelectorAll('.ct li'), cents = function (n) { return '$' + (n / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+    var sum = function () {
+      var t = 0; each(lines, function (l) { t += Math.round(l.getAttribute('data-p') * 100) * +l.querySelector('output').textContent; });
+      var f = t ? Math.round(t * 29 / 1000 + 30) : 0;
+      ct.querySelector('[data-o="net"]').textContent = cents(t - f);
+      ct.querySelector('[data-o="d"]').textContent = t ? 'The customer pays ' + cents(t) + '. The card fee is ' + cents(f) + ', or ' + (f / t * 100).toFixed(1) + '% of this order.' : 'The cart is empty. Add something to see the fee.';
+    };
+    each(lines, function (l) { each(l.querySelectorAll('button'), function (b) { b.addEventListener('click', function () { var o = l.querySelector('output'); o.textContent = Math.min(20, Math.max(0, +o.textContent + +b.getAttribute('data-d'))); sum(); }); }); });
+  }
+
   /* build-in: only blocks still below the screen wait for their turn */
   if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   /* the observer watches an unclipped neighbour: a clipped element reports itself as never on screen */
