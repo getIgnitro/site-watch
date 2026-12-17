@@ -1,5 +1,5 @@
 {
- "commit": "ca99757a30d6f47bb23f2a8d6178edef121762ad",
+ "commit": "940ddb1d971211d59008b7ed4f30479cdea42c84",
  "files": [
   {
    "site": "getignitro.com",
@@ -588,6 +588,12 @@
    "path": "3da3462087da29545a76432242848e96.txt",
    "sha256": "69498b4efa5234d98af24c98102784a47fef8f462dddfd57e464accfb1b730cc",
    "size": 32
+  },
+  {
+   "site": "getknservices.com",
+   "path": "BingSiteAuth.xml",
+   "sha256": "b5b2835b0ceae7eeade4d1e0e86c512412534e0709194d31666ef97371ba466d",
+   "size": 86
   },
   {
    "site": "getknservices.com",
