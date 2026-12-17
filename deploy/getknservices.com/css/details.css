@@ -204,7 +204,7 @@ html { scroll-padding-top: var(--top); }
 .pb--inv .ln--tag .ln__k { color: rgba(11,11,12,.72); }
 .ln__v { font-weight: 600; }
 .ln--no { color: rgba(243,238,228,.52); }
-.pb--inv .ln--no { color: rgba(11,11,12,.55); }
+.pb--inv .ln--no { color: rgba(11,11,12,.64); }
 .ln--no::before { width: .7em; height: 2px; top: calc(var(--pv) + .62em); background: currentColor; }
 
 /* ---------- 3. compare table ---------- */
