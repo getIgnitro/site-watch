@@ -1,5 +1,5 @@
 {
- "commit": "94734524b61a4424687cf2a6a7a0aa0854ff379f",
+ "commit": "1fe5f9e82923f19713942bbbd0f2cbafa6be3668",
  "files": [
   {
    "site": "getignitro.com",
@@ -892,8 +892,8 @@
   {
    "site": "getknservices.com",
    "path": "blog/index.html",
-   "sha256": "da54cc70630a4a456e242abde1177014ea912e14a4ffd7489fdf7f49e4b3d168",
-   "size": 12164
+   "sha256": "3491aa33daada67aee736af98548b033e310cc562f00934464d4b274bc5d8864",
+   "size": 12471
   },
   {
    "site": "getknservices.com",
@@ -1240,8 +1240,8 @@
   {
    "site": "getknservices.com",
    "path": "sitemap.xml",
-   "sha256": "933209e4d0b6d8dc4c2223bd41087b9e324c2d058b37d3fb255f059f53359dcd",
-   "size": 2121
+   "sha256": "cf96adeeb13e4324ecef284eef0090dbc54d78b31c60c7e999c66665d985d7d9",
+   "size": 2228
   },
   {
    "site": "getknservices.com",
@@ -1380,6 +1380,12 @@
    "path": "thanks.html",
    "sha256": "5409e8f147bd4df1efb73fd5432d8a55719dad3a47e1ccd1a67e4fd3117a1c7e",
    "size": 8598
+  },
+  {
+   "site": "getknservices.com",
+   "path": "website-planning-guide.html",
+   "sha256": "a2fa67ffe33c00ba342570a3b7eb91b2dc865ae8e34a2c40f994c08ecbebca9d",
+   "size": 17325
   },
   {
    "site": "getknservices.com",
