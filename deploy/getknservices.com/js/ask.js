@@ -27,7 +27,8 @@
     msg.className = 'fm__msg'; msg.textContent = '';
     /* the email says which page the question came from */
     var data = new FormData(form), page = location.pathname.split('/').pop() || 'home';
-    data.set('message', String(data.get('message') || '').trim().slice(0, 4800) + '\n\nPage: ' + page);
+    data.set('message', String(data.get('message') || '').trim().slice(0, 4800) + '\n\nPage: ' + page
+      + '\nCame from: ' + (window.knCameFrom ? window.knCameFrom() : 'not known'));
     fetch(form.getAttribute('action'), { method: 'POST', body: data, headers: { 'Accept': 'application/json' } })
       .then(function (r) { return r.json(); })
       .then(function (j) {

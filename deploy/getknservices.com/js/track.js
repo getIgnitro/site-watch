@@ -9,6 +9,18 @@
 (function () {
   var C = window.KN_TRACK || {};
 
+  /* Did this visitor arrive by clicking one of our Google ads? Read from the click id in the address, or from the
+   * cookie the Google tag sets after an ad click. Nothing new is stored. Both question forms add the answer to the
+   * email (ask.js, launch.js), and a WhatsApp chat opens with a line that says it. */
+  function fromAd() {
+    return /[?&](gclid|gbraid|wbraid)=./.test(location.search) || /(^|;\s*)_gcl_(aw|gb)=./.test(document.cookie);
+  }
+  window.knCameFrom = function () { return fromAd() ? 'Google ad' : 'not a Google ad, or not known'; };
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href*="wa.me/"]') : null;
+    if (a && fromAd() && a.href.indexOf('?') < 0) a.href += '?text=' + encodeURIComponent('Hello, I saw your ad on Google and have a question about a website.');
+  }, true);
+
   /* Microsoft Clarity: anonymous behaviour analytics. Empty clarity id = off (loads nothing). */
   if (C.clarity) {
     (function (c, l, a, r, i, t, y) {

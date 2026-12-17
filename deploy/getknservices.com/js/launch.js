@@ -30,7 +30,10 @@
       var label = btn.textContent;
       btn.disabled = true; btn.textContent = 'Sending';
       msg.className = 'fm__msg'; msg.textContent = '';
-      fetch(form.getAttribute('action'), { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } })
+      var data = new FormData(form);
+      if (data.has('message')) data.set('message', String(data.get('message') || '').trim().slice(0, 4800)
+        + '\n\nCame from: ' + (window.knCameFrom ? window.knCameFrom() : 'not known'));
+      fetch(form.getAttribute('action'), { method: 'POST', body: data, headers: { 'Accept': 'application/json' } })
         .then(function (r) { return r.json().then(function (j) { return { s: r.status, j: j }; }); })
         .then(function (o) {
           if (o.j && o.j.ok) { done(); return; }
