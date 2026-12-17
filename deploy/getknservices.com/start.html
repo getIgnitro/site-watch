@@ -32,12 +32,12 @@
 (function () { var r = document.documentElement; try { if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) { r.classList.add('dt-anim'); setTimeout(function () { if (!window.__dtLive) r.classList.remove('dt-anim'); }, 2500); } } catch (e) { r.classList.remove('dt-anim'); } })();
 </script>
 <script defer src="js/details.js"></script>
-<script defer src="js/pay-config.js?v=2"></script>
+<script defer src="js/pay-config.js?v=3"></script>
 <script defer src="js/launch.js?v=1006"></script>
 <script defer src="js/track-config.js?v=1"></script>
 <script defer src="js/track.js?v=1"></script>
 <!-- seo-schema -->
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://getknservices.com/#org", "name": "KN Services Group LLC", "alternateName": "KN Services Group", "url": "https://getknservices.com/", "logo": "https://getknservices.com/apple-touch-icon.png", "image": "https://getknservices.com/kn-share.jpg", "email": "hello@getknservices.com", "priceRange": "$$", "description": "KN Services Group builds and runs websites, social media and custom software at a fixed monthly price.", "address": {"@type": "PostalAddress", "addressRegion": "WY", "addressCountry": "US"}, "areaServed": {"@type": "Country", "name": "United States"}, "contactPoint": {"@type": "ContactPoint", "email": "hello@getknservices.com", "contactType": "sales", "availableLanguage": "English"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://getknservices.com/"}, {"@type": "ListItem", "position": 2, "name": "Start", "item": "https://getknservices.com/start.html"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://getknservices.com/#org", "name": "KN Services Group LLC", "sameAs": ["https://www.facebook.com/getknservices", "https://www.instagram.com/getknservices/"], "alternateName": "KN Services Group", "url": "https://getknservices.com/", "logo": "https://getknservices.com/apple-touch-icon.png", "image": "https://getknservices.com/kn-share.jpg", "email": "hello@getknservices.com", "priceRange": "$$", "description": "KN Services Group builds and runs websites, social media and custom software at a fixed monthly price.", "address": {"@type": "PostalAddress", "addressRegion": "WY", "addressCountry": "US"}, "areaServed": {"@type": "Country", "name": "United States"}, "contactPoint": {"@type": "ContactPoint", "email": "hello@getknservices.com", "contactType": "sales", "availableLanguage": "English"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://getknservices.com/"}, {"@type": "ListItem", "position": 2, "name": "Start", "item": "https://getknservices.com/start.html"}]}]}</script>
 </head>
 <body class="dt dt--launch">
 
@@ -134,6 +134,8 @@
     <li><a href="contact.html">Contact</a></li>
     <li><a href="privacy.html">Privacy</a></li>
     <li><a href="terms.html">Terms</a></li>
+    <li><a href="https://www.facebook.com/getknservices" target="_blank" rel="noopener me">Facebook</a></li>
+    <li><a href="https://www.instagram.com/getknservices/" target="_blank" rel="noopener me">Instagram</a></li>
     <li><a href="mailto:hello@getknservices.com">hello@getknservices.com</a></li>
   </ul>
 </footer>
@@ -171,6 +173,7 @@
   }
   var box = $('pyc'); if (!box) return;
   var btns = qsa('.pyc__b', box), note = $('pyc-note');
+  var payFine = d.querySelector('#or-paybox .or__fine, #or-paybox p'), payFineMo = payFine ? payFine.textContent : '';
 
   var pay = 'once';
   try { var q = new URLSearchParams(location.search).get('pay'); } catch (e) { q = null; }
@@ -197,18 +200,22 @@
     try { history.replaceState(null, '', 'start.html?plan=' + k + (web ? '&pay=' + pay : '')); } catch (e) {}
     if (!$('or-done').hidden) return;               // order already placed: leave the panel as it is
     var thenK = $('or-then-k'), setup = $('or-setup');
-    if (!web) { thenK.textContent = 'Then each month'; setup.hidden = false; return; }   // launch.js set the rest
+    if (!web) { if (payFine) payFine.textContent = payFineMo; thenK.textContent = 'Then each month'; setup.hidden = false; return; }   // launch.js set the rest
     var form = $('or-form'), paybox = $('or-paybox');
     $('or-grp').textContent = 'Website plan, ' + (pay === 'once' ? 'pay once' : 'pay monthly');
     if (pay === 'once') {
-      /* the Stripe links in js/pay-config.js are the monthly subscriptions: a one-time order goes by form */
-      paybox.hidden = true; form.hidden = false;
+      /* one-time links are the *_once keys in js/pay-config.js; a plan without one takes the order by form */
+      var one = payLink(k + '_once');
+      paybox.hidden = !one; form.hidden = !!one;
+      if (one) { $('or-pay').setAttribute('href', one + '?client_reference_id=' + k + '-once'); set('or-pay-amt', usd(web.once)); }
+      if (payFine) payFine.textContent = 'Secure checkout by Stripe. One payment, nothing renews by itself.';
       set('or-due-k', 'One payment'); set('or-due', usd(web.once));
       thenK.textContent = 'From year two, optional'; set('or-then', usd(web.care) + ' a month');
       setup.hidden = true;
       $('or-plan').value = k + '-once';
     } else {
       var link = payLink(k);
+      if (payFine) payFine.textContent = payFineMo;
       paybox.hidden = !link; form.hidden = !!link;
       set('or-due-k', link ? 'Due today' : 'First month'); set('or-due', usd(web.mo));
       thenK.textContent = 'Then each month'; set('or-then', usd(web.mo));
