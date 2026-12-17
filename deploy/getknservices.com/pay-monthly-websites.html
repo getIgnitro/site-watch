@@ -22,13 +22,14 @@
 <link rel="stylesheet" href="css/site.css?v=1009">
 <link rel="stylesheet" href="css/details.css?v=1008">
 <link rel="stylesheet" href="css/launch.css?v=1006">
-<link rel="stylesheet" href="css/guide.css?v=2">
+<link rel="stylesheet" href="css/guide.css?v=3">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://getknservices.com/#org", "name": "KN Services Group LLC", "sameAs": ["https://www.facebook.com/getknservices", "https://www.instagram.com/getknservices/", "https://www.linkedin.com/company/getknservices/"], "alternateName": "KN Services Group", "url": "https://getknservices.com/", "logo": "https://getknservices.com/apple-touch-icon.png", "email": "hello@getknservices.com", "areaServed": {"@type": "Country", "name": "United States"}}, {"@type": "Service", "name": "Pay monthly websites", "serviceType": "Website design, hosting and upkeep, paid monthly", "url": "https://getknservices.com/pay-monthly-websites.html", "provider": {"@id": "https://getknservices.com/#org"}, "areaServed": {"@type": "Country", "name": "United States"}, "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Pay monthly website packages", "itemListElement": [{"@type": "Offer", "name": "Launch", "price": "99", "priceCurrency": "USD", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "99", "priceCurrency": "USD", "unitText": "per month", "referenceQuantity": {"@type": "QuantitativeValue", "value": 1, "unitCode": "MON"}}}, {"@type": "Offer", "name": "Business", "price": "179", "priceCurrency": "USD", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "179", "priceCurrency": "USD", "unitText": "per month", "referenceQuantity": {"@type": "QuantitativeValue", "value": 1, "unitCode": "MON"}}}, {"@type": "Offer", "name": "Pro", "price": "329", "priceCurrency": "USD", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "329", "priceCurrency": "USD", "unitText": "per month", "referenceQuantity": {"@type": "QuantitativeValue", "value": 1, "unitCode": "MON"}}}, {"@type": "Offer", "name": "Store", "price": "499", "priceCurrency": "USD", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "499", "priceCurrency": "USD", "unitText": "per month", "referenceQuantity": {"@type": "QuantitativeValue", "value": 1, "unitCode": "MON"}}}]}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://getknservices.com/"}, {"@type": "ListItem", "position": 2, "name": "Pay monthly websites", "item": "https://getknservices.com/pay-monthly-websites.html"}]}]}</script>
 <script defer src="js/track-config.js?v=2"></script>
 <script defer src="js/track.js?v=3"></script>
 <script defer src="js/guide.js?v=2"></script>
+<script defer src="js/ask.js?v=2"></script>
 </head>
 <body class="dt dt--web">
 
@@ -47,8 +48,9 @@
     <p class="gk">Pay monthly website packages</p>
     <h1 id="h1"><span class="l">Pay monthly</span> <span class="l">websites.</span> <span class="l"><em>$0 upfront.</em></span></h1>
     <p class="gh__p">Our team designs your website, puts it live and looks after it for one monthly price, <b>from $99</b>. Cancel anytime. After 12 paid months the site and the domain are yours.</p>
-    <div class="gh__b"><a class="btn btn--xl" href="start.html?plan=launch&amp;pay=monthly">Start for $99 a month</a><a class="btn btn--xl btn--line" href="website-plans.html#ask">Ask a question first</a></div>
+    <div class="gh__b"><a class="btn btn--xl" href="start.html?plan=launch&amp;pay=monthly">Start for $99 a month</a><a class="btn btn--xl btn--line" href="#ask">Ask a question first</a></div>
     <ul class="badges"><li class="badge">$0 upfront</li><li class="badge">Cancel anytime</li><li class="badge">Yours after 12 paid months</li></ul>
+    <div class="rfx rfx--m"><p class="rfx__h"><span class="rfx__q">Don't like your first draft?</span> <span class="rfx__a">Full refund.</span></p><p class="rfx__k">Launch, Business and Pro plans</p><p class="rfx__p">Tell us within 5 days of getting it and we'll return everything you've paid. No forms, no argument. <a href="terms.html#first-draft-refund">Read the refund terms</a></p></div>
   </div>
   <figure class="win">
     <div class="win__f">
@@ -57,6 +59,32 @@
     </div>
     <figcaption>A fictional barbershop, designed the way we design yours. <a href="samples.html">See all four sample builds</a></figcaption>
   </figure>
+</div></section>
+
+<section class="rfb" aria-label="First draft refund"><div class="gd__in">
+  <div class="rfx"><h2 class="rfx__h"><span class="rfx__q">Don't like your first draft?</span> <span class="rfx__a">Full refund.</span></h2><p class="rfx__k">Launch, Business and Pro plans</p><p class="rfx__p">Tell us within 5 days of getting it and we'll return everything you've paid. No forms, no argument. <a href="terms.html#first-draft-refund">Read the refund terms</a></p></div>
+</div></section>
+
+<section class="gs" aria-label="Ask a question"><div class="gd__in">
+    <div class="ask ask--pm" id="ask">
+      <div class="ask__copy">
+        <h2 class="ask__h">Ask us <em>first.</em></h2>
+        <p class="ask__p">Tell us about your business. A real person on our team replies within one business day with the plan that fits. No payment, no obligation.</p>
+      </div>
+      <div class="ask__box">
+        <form class="fm ask__fm" id="ask-form" action="contact.php" method="post">
+          <input type="hidden" name="from" value="pay-monthly-websites">
+          <input type="hidden" name="interest" value="unsure">
+          <label>Name<input name="name" required autocomplete="name" maxlength="100"></label>
+          <label>Email<input name="email" type="email" required autocomplete="email" inputmode="email" maxlength="254"></label>
+          <label class="full">Your business and your question<textarea name="message" required maxlength="5000" rows="3" placeholder="Example: I run a bakery in Ohio. Which plan fits, and how soon can it go live?"></textarea></label>
+          <div class="hp" aria-hidden="true"><label>Leave this field empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
+          <div class="full fm__send"><button class="btn btn--xl" type="submit">Send my question</button><p class="fm__msg" role="status" aria-live="polite"></p></div>
+          <p class="full fm__fine">We use these details only to reply to you. See our <a href="privacy.html">privacy policy</a>.</p>
+        </form>
+        <div class="ok ask__ok" id="ask-ok" hidden><p class="ok__h">Question sent</p><p class="ok__p">Thank you. We reply within one business day.</p></div>
+      </div>
+    </div>
 </div></section>
 
 <section class="gs gs--paper" id="packages"><div class="gd__in">
@@ -68,7 +96,7 @@
         <h3>Get your business online</h3>
         <p class="pc__p">$99</p>
         <p class="pc__s">a month, nothing upfront</p>
-        <ul><li>5 pages: Home, About, Services, Gallery, Contact</li><li>1 business mailbox</li><li>Opening hours, directions and price list</li><li>First draft within 3 business days of your brief</li></ul>
+        <ul><li>5 pages: Home, About, Services, Gallery, Contact</li><li>1 business mailbox</li><li>Opening hours, directions and price list</li><li>First draft within 3 business days of your brief</li><li class="pc__rf"><span class="rfx__q">Don't like your first draft?</span> <span class="rfx__a">Full refund.</span></li></ul>
         <a class="btn" href="start.html?plan=launch&amp;pay=monthly">Start now</a>
       </article>
       <article class="pc__c">
@@ -76,7 +104,7 @@
         <h3>Run the business from it</h3>
         <p class="pc__p">$179</p>
         <p class="pc__s">a month, nothing upfront</p>
-        <ul><li>10 pages, with Reviews and FAQ</li><li>3 business mailboxes and a 1 TB drive</li><li>Customers book and pay on your site</li><li>First draft within 5 business days of your brief</li></ul>
+        <ul><li>10 pages, with Reviews and FAQ</li><li>3 business mailboxes and a 1 TB drive</li><li>Customers book and pay on your site</li><li>First draft within 5 business days of your brief</li><li class="pc__rf"><span class="rfx__q">Don't like your first draft?</span> <span class="rfx__a">Full refund.</span></li></ul>
         <a class="btn" href="start.html?plan=business&amp;pay=monthly">Start now</a>
       </article>
       <article class="pc__c">
@@ -84,7 +112,7 @@
         <h3>Room to grow</h3>
         <p class="pc__p">$329</p>
         <p class="pc__s">a month, nothing upfront</p>
-        <ul><li>20 pages, with 3 town pages, Team, Blog and Careers</li><li>5 business mailboxes and a 1 TB drive</li><li>Monthly search work and a rank report</li><li>First draft within 7 business days of your brief</li></ul>
+        <ul><li>20 pages, with 3 town pages, Team, Blog and Careers</li><li>5 business mailboxes and a 1 TB drive</li><li>Monthly search work and a rank report</li><li>First draft within 7 business days of your brief</li><li class="pc__rf"><span class="rfx__q">Don't like your first draft?</span> <span class="rfx__a">Full refund.</span></li></ul>
         <a class="btn" href="start.html?plan=pro&amp;pay=monthly">Start now</a>
       </article>
       <article class="pc__c">
@@ -190,7 +218,7 @@
 <section class="ge"><div class="gd__in">
   <h2>Your website, from $99 a month</h2>
   <p>Pay the first month, send the brief, and our team starts building. No setup fee, no minimum term.</p>
-  <div class="ge__b"><a class="btn btn--xl btn--paper" href="start.html?pay=monthly">Start now</a><a class="btn btn--xl btn--ink" href="website-plans.html#ask">Ask a question first</a></div>
+  <div class="ge__b"><a class="btn btn--xl btn--paper" href="start.html?pay=monthly">Start now</a><a class="btn btn--xl btn--ink" href="#ask">Ask a question first</a></div>
 </div></section>
 
 <section class="gsrc"><div class="gd__in">

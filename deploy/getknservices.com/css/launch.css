@@ -135,3 +135,16 @@ button.btn { border: 0; cursor: pointer; font-family: var(--f-body); }
   .ask .fm .btn { width: 100%; min-width: 0; }
   .ask__h { font-size: 40px; }
 }
+
+/* ---------- first draft refund, beside the price and the Start button (17 Dec 2026) ---------- */
+.lg p[id] { scroll-margin-top: 110px; }
+.rfx { margin: 18px 0; padding: 18px 18px 20px; background: var(--peri); color: var(--ink); container-type: inline-size; }
+.rfx[hidden] { display: none; }
+.rfx .rfx__h, .rfx .rfx__p, .rfx .rfx__k { margin: 0; max-width: none; color: var(--ink); }
+.rfx .rfx__h { font: 700 clamp(19px, 6cqi, 34px)/1.15 var(--f-body); letter-spacing: 0; text-wrap: balance; }
+.rfx__q, .rfx__a { display: block; }
+.rfx__a { margin-top: 8px; white-space: nowrap; font-family: var(--f-display); font-weight: 900; font-stretch: 125%; text-transform: uppercase; letter-spacing: -.03em; line-height: .92; font-size: 10.6cqi; }
+.rfx .rfx__p { margin-top: 14px; font: 500 18px/1.42 var(--f-body); }
+.rfx a { color: inherit !important; font-weight: 700; text-decoration-color: currentColor !important; text-underline-offset: .2em; white-space: nowrap; }
+.pb__head .rfx { margin: 0; }
+@media (max-width: 700px) { .or .rfx { margin: 10px 0 12px; padding: 14px 16px 16px; } .or .rfx .rfx__p { margin-top: 10px; font-size: 17px; } }

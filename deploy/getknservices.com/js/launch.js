@@ -81,7 +81,7 @@
       el.form.hidden = true; el.done.hidden = false;
       picks.forEach(function (b) { b.disabled = true; });
     });
-    if (PLANS[param('plan')]) choose(param('plan'), false);
+    if (PLANS[param('plan')]) choose(param('plan'), true);   /* arrived with a plan chosen: phones go straight to the order */
     if (param('sent') === '1') { el.empty.hidden = true; el.body.hidden = true; el.done.hidden = false; }
   }
 

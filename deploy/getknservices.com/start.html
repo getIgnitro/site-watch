@@ -23,7 +23,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;600&family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap">
 <link rel="stylesheet" href="css/site.css?v=1009">
 <link rel="stylesheet" href="css/details.css?v=1007">
-<link rel="stylesheet" href="css/launch.css?v=1005">
+<link rel="stylesheet" href="css/launch.css?v=1007">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -33,7 +33,7 @@
 </script>
 <script defer src="js/details.js"></script>
 <script defer src="js/pay-config.js?v=4"></script>
-<script defer src="js/launch.js?v=1006"></script>
+<script defer src="js/launch.js?v=1007"></script>
 <script defer src="js/track-config.js?v=1"></script>
 <script defer src="js/track.js?v=1"></script>
 <!-- seo-schema -->
@@ -90,6 +90,7 @@
             <li id="or-then-row"><span id="or-then-k">Then each month</span><b id="or-then"></b></li>
             <li id="or-setup"><span>Setup fee</span><b>$0</b></li>
           </ul>
+          <div class="rfx" id="or-rf" hidden><p class="rfx__h"><span class="rfx__q">Don't like your first draft?</span> <span class="rfx__a">Full refund.</span></p><p class="rfx__p">Tell us within 5 days of getting it and we'll return everything you've paid. No forms, no argument. <a href="terms.html#first-draft-refund">Read the refund terms</a></p></div>
           <div id="or-paybox" hidden>
             <a class="btn btn--xl" id="or-pay" href="start.html">Pay&nbsp;<span id="or-pay-amt"></span>&nbsp;and start</a>
             <p class="or__note">Secure checkout by Stripe. Pay by card or US bank account. Cancel anytime by email.</p>
@@ -196,6 +197,7 @@
     $('or-route').value = route;
     set('hm-s1', TXT.s1[route]); set('hm-s4t', TXT.s4t[route]);
     set('hm-s4', route === 'once' ? 'Keep us running it ' + (web ? 'for ' + usd(web.care) : 'from $39') + ' a month, or take your files.' : TXT.s4.monthly);
+    $('or-rf').hidden = !web || k === 'store';        // the first draft refund covers Launch, Business and Pro only
     set('or-fine', TXT.fine[route]); set('or-done-p', TXT.done[route]);
     if (!k) return;
     try { history.replaceState(null, '', 'start.html?plan=' + k + (web ? '&pay=' + pay : '')); } catch (e) {}

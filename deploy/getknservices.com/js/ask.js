@@ -13,7 +13,7 @@
   /* remember the plan the visitor last tapped, so the email says which one they looked at */
   d.addEventListener('click', function (e) {
     var p = e.target && e.target.closest ? e.target.closest('[data-plan]') : null;
-    if (p && interest) interest.value = p.getAttribute('data-plan') || 'unsure';
+    if (p && interest) interest.value = (p.getAttribute('data-plan') || 'unsure').toLowerCase();
   }, true);
 
   function clarity(name) { try { if (window.clarity) window.clarity('event', name); } catch (e) {} }
@@ -25,7 +25,10 @@
     var label = btn.textContent;
     btn.disabled = true; btn.textContent = 'Sending';
     msg.className = 'fm__msg'; msg.textContent = '';
-    fetch(form.getAttribute('action'), { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } })
+    /* the email says which page the question came from */
+    var data = new FormData(form), page = location.pathname.split('/').pop() || 'home';
+    data.set('message', String(data.get('message') || '').trim().slice(0, 4800) + '\n\nPage: ' + page);
+    fetch(form.getAttribute('action'), { method: 'POST', body: data, headers: { 'Accept': 'application/json' } })
       .then(function (r) { return r.json(); })
       .then(function (j) {
         if (!j || !j.ok) throw new Error((j && j.err) || 'send');
