@@ -1,5 +1,5 @@
 {
- "commit": "0b1e25e0ac90e4908cd9e396cb560c9753bbef1f",
+ "commit": "2b2a6eedc64803b3ebd7edead2f30c6f06bfe2ef",
  "files": [
   {
    "site": "getignitro.com",
@@ -886,8 +886,8 @@
   {
    "site": "getknservices.com",
    "path": "auto-repair-website-study.html",
-   "sha256": "faefd178dd364fc41be5bb3a4931bf5a088e4286d0a26a0e99df4b7e8c8c556a",
-   "size": 11980
+   "sha256": "7af4247538beaa57d463aa85c69d4badb93859db004b59e3d6ca18fc09823025",
+   "size": 12180
   },
   {
    "site": "getknservices.com",
@@ -898,8 +898,8 @@
   {
    "site": "getknservices.com",
    "path": "blog/index.html",
-   "sha256": "60934d76ebca4e02e91691f3394675228e3a88e792541cd86d068a867c522ec8",
-   "size": 12770
+   "sha256": "c10dd8de2a83d9ccc90fe946c578c878a25a278d2f45f5451dcbddd4f083c18a",
+   "size": 13368
   },
   {
    "site": "getknservices.com",
@@ -1227,9 +1227,15 @@
   },
   {
    "site": "getknservices.com",
+   "path": "plumber-website-study.html",
+   "sha256": "ff242bed2407522785a3b2d82942c683e007597865899e05cff6f24af8dce179",
+   "size": 13559
+  },
+  {
+   "site": "getknservices.com",
    "path": "privacy.html",
-   "sha256": "35ddf691d74769a5a014265316917e7dec920c382a88ef9bc607d7edac10f350",
-   "size": 11699
+   "sha256": "aa71162348bbfbcdff8e463cd9be0dcf455243f23d6a55c08887c215c9225a39",
+   "size": 11876
   },
   {
    "site": "getknservices.com",
@@ -1246,8 +1252,8 @@
   {
    "site": "getknservices.com",
    "path": "sitemap.xml",
-   "sha256": "41ab0e24c62a52318d2cfc4951e5377612fb58639d0d8ac6cdbae714124926f2",
-   "size": 2338
+   "sha256": "09caadf538286cc81ec4d81decec51294b4a5611aa3f35d900fe22f3aefd37c3",
+   "size": 2546
   },
   {
    "site": "getknservices.com",
@@ -1398,6 +1404,12 @@
    "path": "website-plans.html",
    "sha256": "49702a8f6f1c809aab1cb9607c8a063a12f36155731a9674325f2562062b2651",
    "size": 110227
+  },
+  {
+   "site": "getknservices.com",
+   "path": "website-scorecard.html",
+   "sha256": "a45d1f2c7bcbdac618f17e1ccc3987b1c564bfe4ed7f6f2d988043f07860beb1",
+   "size": 25650
   },
   {
    "site": "menu.afrofusionqatar.com",
