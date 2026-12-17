@@ -1,5 +1,5 @@
 {
- "commit": "1fe5f9e82923f19713942bbbd0f2cbafa6be3668",
+ "commit": "b766b9bf9638ef65416b19b6b1adc7a2769c4dc7",
  "files": [
   {
    "site": "getignitro.com",
@@ -885,6 +885,12 @@
   },
   {
    "site": "getknservices.com",
+   "path": "auto-repair-website-study.html",
+   "sha256": "7e3cd38d12ad9f99af294d2494f641cf04cb2b2b91ec6173830edfb00383acd1",
+   "size": 11765
+  },
+  {
+   "site": "getknservices.com",
    "path": "blog/google-business-profile-or-website.html",
    "sha256": "58cf7fc46e238ae3eeaea131fac84b7377818cbfb7869ffff4883e3a2210d89e",
    "size": 12269
@@ -892,8 +898,8 @@
   {
    "site": "getknservices.com",
    "path": "blog/index.html",
-   "sha256": "3491aa33daada67aee736af98548b033e310cc562f00934464d4b274bc5d8864",
-   "size": 12471
+   "sha256": "6fa4619d887b6c2c11110f28fc4a3c0c19261364d2ea73aad767706b6ff0efeb",
+   "size": 12770
   },
   {
    "site": "getknservices.com",
@@ -1240,8 +1246,8 @@
   {
    "site": "getknservices.com",
    "path": "sitemap.xml",
-   "sha256": "cf96adeeb13e4324ecef284eef0090dbc54d78b31c60c7e999c66665d985d7d9",
-   "size": 2228
+   "sha256": "41ab0e24c62a52318d2cfc4951e5377612fb58639d0d8ac6cdbae714124926f2",
+   "size": 2338
   },
   {
    "site": "getknservices.com",
