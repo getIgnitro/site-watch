@@ -34,7 +34,7 @@
 </script>
 <script defer src="js/details.js"></script>
 <script defer src="js/track-config.js?v=2"></script>
-<script defer src="js/track.js?v=2"></script>
+<script defer src="js/track.js?v=4"></script>
 </head>
 <body class="dt dt--launch">
 
@@ -82,6 +82,21 @@
       </ol>
     </section>
 
+<script>
+/* Bought outright (thanks.html?plan=X&pay=once): the steps and badges say one payment, not monthly. Same words as start.html. */
+(function () {
+  var q; try { q = new URLSearchParams(location.search); } catch (e) { return; }
+  var care = { launch: 39, business: 59, pro: 89, store: 129 }[q.get('plan')];
+  if (q.get('pay') !== 'once' || !care) return;
+  var t = document.querySelectorAll('.hm__t'), x = document.querySelectorAll('.hm__d'), b = document.querySelectorAll('.dh .badge');
+  if (t.length < 4 || x.length < 4 || b.length < 3) return;
+  t[0].textContent = 'Your one payment is made.';
+  x[0].textContent = 'The first year of hosting, domain, mailbox and small updates is included. Nothing renews by itself.';
+  t[3].textContent = 'After year one.';
+  x[3].textContent = 'Keep us running it for $' + care + ' a month, or take your files.';
+  b[1].textContent = 'One payment'; b[2].textContent = 'Year one included';
+})();
+</script>
 </main>
 <footer class="ft">
   <span class="ft__name">KN Services Group LLC</span>

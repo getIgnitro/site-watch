@@ -11,8 +11,8 @@ window.KN_PAY = {
   full: 'https://buy.stripe.com/7sY28sgqY9XOcQmf9U28806',        // Full social plan         $1,799 a month
 
   // One payment (Pay once on start.html). Empty = the order goes by form.
-  launch_once: '',  // Launch, one payment of $499
-  business_once: '',  // Business, one payment of $899
-  pro_once: '',  // Pro, one payment of $1,650
-  store_once: ''   // Store, one payment of $2,490
+  launch_once: 'https://buy.stripe.com/6oU28sdeM7PG03A9PA28808',  // Launch, one payment of $499
+  business_once: 'https://buy.stripe.com/7sYeVe6Qo8TK17Ee5Q28809',  // Business, one payment of $899
+  pro_once: 'https://buy.stripe.com/4gMbJ2a2A5Hy03A5zk2880a',  // Pro, one payment of $1,650
+  store_once: 'https://buy.stripe.com/7sY00kb6Efi86rYbXI2880b'   // Store, one payment of $2,490
 };

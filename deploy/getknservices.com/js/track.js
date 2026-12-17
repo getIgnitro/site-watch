@@ -32,6 +32,7 @@
   gtag('config', C.id, { allow_ad_personalization_signals: false });
 
   var PRICE = { launch: 99, business: 179, pro: 329, store: 499, essential: 499, growth: 899, full: 1799 };
+  var ONCE = { launch: 499, business: 899, pro: 1650, store: 2490 };   /* Pay once: thanks.html?plan=X&pay=once */
   function once(key) { try { if (sessionStorage.getItem(key)) return false; sessionStorage.setItem(key, '1'); } catch (e) {} return true; }
   function conv(label, extra) {
     if (!label) return;
@@ -48,6 +49,7 @@
     var plan = '';
     try { plan = (new URLSearchParams(location.search).get('plan') || '').toLowerCase(); } catch (e) {}
     if (!PRICE[plan]) { try { plan = (localStorage.getItem('kn_plan') || '').toLowerCase(); } catch (e) {} }
+    try { if (new URLSearchParams(location.search).get('pay') === 'once' && ONCE[plan]) PRICE[plan] = ONCE[plan]; } catch (e) {}
     /* unknown plan: send no value, so Google applies the action's default (99 USD) instead of 0 */
     if (once('kn_conv_purchase_' + (plan || 'x'))) conv(C.purchase, PRICE[plan] ? { value: PRICE[plan], currency: 'USD' } : {});
   }
