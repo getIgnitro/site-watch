@@ -15,6 +15,9 @@ button.btn { border: 0; cursor: pointer; font-family: var(--f-body); }
 .cb + .ft, .ok + .ft { margin-top: 0; }
 .ft__name { font: 600 var(--rd)/1.2 var(--f-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--paper); }
 .ft__links { display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 0 0 0 auto; padding: 0; list-style: none; }
+.ft__rf { flex: 0 0 100%; margin: 0; }
+.ft__rf b { color: var(--paper); font-weight: 700; }
+.ft__rf a { white-space: nowrap; }
 .ft a { color: var(--paper); text-decoration: none; box-shadow: inset 0 -1px 0 rgba(243,238,228,.5); padding-bottom: 2px; }
 .ft a:hover, .ft a:focus-visible { color: var(--peri); box-shadow: inset 0 -2px 0 var(--peri); }
 
@@ -112,6 +115,7 @@ button.btn { border: 0; cursor: pointer; font-family: var(--f-body); }
   .fm { grid-template-columns: minmax(0, 1fr); }
   .ft { flex-direction: column; align-items: flex-start; }
   .ft__links { margin-left: 0; }
+  .ft__rf { flex: none; }
   .pk__price { font-size: 44px; }
   .or .btn--xl, .fm__send .btn { width: 100%; }
 }
@@ -147,4 +151,5 @@ button.btn { border: 0; cursor: pointer; font-family: var(--f-body); }
 .rfx .rfx__p { margin-top: 14px; font: 500 18px/1.42 var(--f-body); }
 .rfx a { color: inherit !important; font-weight: 700; text-decoration-color: currentColor !important; text-underline-offset: .2em; white-space: nowrap; }
 .pb__head .rfx { margin: 0; }
+.ph__copy .rfx { align-self: stretch; margin: 0; }
 @media (max-width: 700px) { .or .rfx { margin: 10px 0 12px; padding: 14px 16px 16px; } .or .rfx .rfx__p { margin-top: 10px; font-size: 17px; } }

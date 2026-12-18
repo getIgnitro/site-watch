@@ -897,11 +897,24 @@ html:not(.dt-anim) .tl, .js-tiles.is-done .tl { display: none; }
 .btn--line:hover, .btn--line:focus-visible { color: var(--ink); }
 .ph__ask { min-width: 220px; }
 @media (max-width: 700px) { .ph__ask { flex: 1 1 100%; height: 56px; font-size: 17px; } }
+/* first draft refund block, phones: here so it does not jump in when the late stylesheets arrive */
+.rfx { margin: 18px 0; padding: 18px 18px 20px; background: var(--peri); color: var(--ink); container-type: inline-size; }
+.rfx[hidden] { display: none; }
+.rfx .rfx__h, .rfx .rfx__p, .rfx .rfx__k { margin: 0; max-width: none; color: var(--ink); }
+.rfx .rfx__h { font: 700 clamp(19px, 6cqi, 34px)/1.15 var(--f-body); letter-spacing: 0; text-wrap: balance; }
+.rfx__q, .rfx__a { display: block; }
+.rfx__a { margin-top: 8px; white-space: nowrap; font-family: var(--f-display); font-weight: 900; font-stretch: 125%; text-transform: uppercase; letter-spacing: -.03em; line-height: .92; font-size: 10.6cqi; }
+.rfx .rfx__p { margin-top: 14px; font: 500 18px/1.42 var(--f-body); }
+.rfx a { color: inherit !important; font-weight: 700; text-decoration-color: currentColor !important; text-underline-offset: .2em; white-space: nowrap; }
+.ph__copy .rfx { align-self: stretch; margin: 0; }
+.rfx--m { display: none; }
+.rfx--m .rfx__k { margin-top: 12px; font: 600 14px/1.3 var(--f-mono); letter-spacing: .03em; text-transform: uppercase; }
+@media (max-width: 860px) { .rfx--m { display: block; } .rfx--m .rfx__p { margin-top: 6px; } }
 </style>
-<link rel="stylesheet" href="css/guide.css?v=2" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="css/guide.css?v=2"></noscript>
-<link rel="stylesheet" href="css/launch.css?v=1008" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="css/launch.css?v=1008"></noscript>
+<link rel="stylesheet" href="css/guide.css?v=3" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="css/guide.css?v=3"></noscript>
+<link rel="stylesheet" href="css/launch.css?v=1009" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="css/launch.css?v=1009"></noscript>
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -939,6 +952,7 @@ html:not(.dt-anim) .tl, .js-tiles.is-done .tl { display: none; }
           <a class="btn btn--xl btn--line ph__ask" href="#ask">Ask a question first</a>
           <a class="ph__more" href="#plans">See the 4 plans</a>
         </div>
+        <div class="rfx rfx--m"><p class="rfx__h"><span class="rfx__q">Don't like your first draft?</span> <span class="rfx__a">Full refund.</span></p><p class="rfx__k">Launch, Business and Pro plans</p><p class="rfx__p">Tell us within 5 days of getting it and we'll return everything you've paid. No forms, no argument. <a href="terms.html#first-draft-refund">Read the refund terms</a></p></div>
         <ul class="badges ph__badges"><li class="badge">$0 setup</li><li class="badge">Pay once or monthly</li><li class="badge">We build it and run it</li></ul>
       </div>
       <figure class="ph__proof" aria-label="Sample websites built by our team">
@@ -1218,6 +1232,7 @@ html:not(.dt-anim) .tl, .js-tiles.is-done .tl { display: none; }
     <li><a href="https://www.linkedin.com/company/getknservices/" target="_blank" rel="noopener me">LinkedIn</a></li>
     <li><a href="mailto:hello@getknservices.com">hello@getknservices.com</a></li>
   </ul>
+  <p class="ft__rf">Don't like your first draft? <b>Full refund</b> within 5 days, on Launch, Business and Pro website plans. <a href="terms.html#first-draft-refund">Refund terms</a></p>
 </footer>
 <a class="wa" href="https://wa.me/13074359384" target="_blank" rel="noopener" aria-label="Chat on WhatsApp (opens in a new tab)" data-cursor="click"><span class="wa__i" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false"><path d="M2 3h20v14H11l-6 5v-5H2z" fill="currentColor"/><rect x="6.5" y="8.7" width="2.6" height="2.6"/><rect x="10.7" y="8.7" width="2.6" height="2.6"/><rect x="14.9" y="8.7" width="2.6" height="2.6"/></svg></span><span class="wa__t">Chat<span class="wa__l">&nbsp;on WhatsApp</span></span></a>
 <script>

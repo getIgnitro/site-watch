@@ -387,6 +387,7 @@ function heroBuild(tl) {
   snapIn(tl, '.price', end + 0.12, { d: 0.12 });
   rollIn(tl, '.scene--hero', end + 0.3, { d: 0.75, st: 0.08 });
   snapIn(tl, '.hero__badges .badge', end + 0.22, { d: 0.07, st: 0.06 });
+  snapIn(tl, '.hero__rf', end + 0.34, { d: 0.1 });
   snapIn(tl, '.hero__btns .btn', end + 0.4, { d: 0.1, st: 0.1 });
 }
 
