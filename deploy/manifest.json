@@ -1,5 +1,5 @@
 {
- "commit": "0e9975dc516ff141ba18a373a2bae36f50cb6d0b",
+ "commit": "67f7c25841db2460c5bb8c14262ecec2c2817c43",
  "files": [
   {
    "site": "getignitro.com",
@@ -723,6 +723,18 @@
   },
   {
    "site": "getknservices.com",
+   "path": "assets/proof/plumber-1120.webp",
+   "sha256": "1bee8a965e5b71ec02034e860d622261615d87aa349750f5c034f833ef35c16b",
+   "size": 58058
+  },
+  {
+   "site": "getknservices.com",
+   "path": "assets/proof/plumber-720.webp",
+   "sha256": "8b57b8ff4450281fed1386bb6baf60f58f9b75336194a66324621e925cd2e48c",
+   "size": 30238
+  },
+  {
+   "site": "getknservices.com",
    "path": "assets/proof/restaurant-1120.webp",
    "sha256": "0087a27e32cc50e625b5df39c7ed1cd7f886330ba7da6f9b1bcb9e2c83bdeca0",
    "size": 81628
@@ -934,8 +946,8 @@
   {
    "site": "getknservices.com",
    "path": "blog/index.html",
-   "sha256": "82f60f0b32a83d2fa5e61a1b0ecfee0485e380aba3b4a5b1c9d85e971ed6efff",
-   "size": 14719
+   "sha256": "6e48077cc659d6adceceac5c1e0170576712d3d589ebe7c4e52a550a8864c47e",
+   "size": 15147
   },
   {
    "site": "getknservices.com",
@@ -1275,6 +1287,12 @@
   },
   {
    "site": "getknservices.com",
+   "path": "plumber-website-design.html",
+   "sha256": "29e7bad017e059e2b90b4bd950c5ac647b534a9745f0f3a23ee1a52096fbbecc",
+   "size": 26563
+  },
+  {
+   "site": "getknservices.com",
    "path": "plumber-website-study.html",
    "sha256": "ff242bed2407522785a3b2d82942c683e007597865899e05cff6f24af8dce179",
    "size": 13559
@@ -1306,8 +1324,8 @@
   {
    "site": "getknservices.com",
    "path": "sitemap.xml",
-   "sha256": "56eaabcdcc4b28e8ce093a7345c2e062eb3ec9d7501d217785bdef229f8b8313",
-   "size": 2870
+   "sha256": "a37d3eb227b26e3de50c639388ba907879edbdaa4d0359c5d848368d0a318521",
+   "size": 2977
   },
   {
    "site": "getknservices.com",
@@ -1456,8 +1474,8 @@
   {
    "site": "getknservices.com",
    "path": "website-plans.html",
-   "sha256": "17d656ee2fa04f45e60e5140ed40247b75cb913ec4d71612d0dbcc438c2b6816",
-   "size": 110452
+   "sha256": "8616b9ed8ecdf7581cf66ebeac53110b5d09fa33086bdd0e4611e0026c89cb59",
+   "size": 110517
   },
   {
    "site": "getknservices.com",
