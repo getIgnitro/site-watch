@@ -1,5 +1,5 @@
 {
- "commit": "a360e5fae6b30f2e1f35f4e869174280133ff753",
+ "commit": "0ea46efcc245079c3a6056624cefad495f48f8a6",
  "files": [
   {
    "site": "getignitro.com",
@@ -675,6 +675,18 @@
   },
   {
    "site": "getknservices.com",
+   "path": "assets/proof/contractor-1120.webp",
+   "sha256": "6325d9b46fd384023403d1cd83060b8aaf7df63bd58f82df41f4a3f9d74ee63e",
+   "size": 85234
+  },
+  {
+   "site": "getknservices.com",
+   "path": "assets/proof/contractor-720.webp",
+   "sha256": "ba30a24089eaa717db480c36c16ca8e58b17e27ad7e1d9d4e06410b17ef26dff",
+   "size": 44360
+  },
+  {
+   "site": "getknservices.com",
    "path": "assets/proof/dental-1120.webp",
    "sha256": "66fff28eda1faf68a8ff2df54374a546923f368fcddcf51c59d6702b5e532043",
    "size": 42726
@@ -696,6 +708,18 @@
    "path": "assets/proof/garage-720.webp",
    "sha256": "48e5376645bf6e826fea42de7d1580e4f1dcf13541991f92a23b42fb7cfa852e",
    "size": 31610
+  },
+  {
+   "site": "getknservices.com",
+   "path": "assets/proof/restaurant-1120.webp",
+   "sha256": "0087a27e32cc50e625b5df39c7ed1cd7f886330ba7da6f9b1bcb9e2c83bdeca0",
+   "size": 81628
+  },
+  {
+   "site": "getknservices.com",
+   "path": "assets/proof/restaurant-720.webp",
+   "sha256": "1016e5af59c2c6661cab74d19cad19abb0b561b08a3097a1dfbb83eabac0b935",
+   "size": 66652
   },
   {
    "site": "getknservices.com",
@@ -898,8 +922,8 @@
   {
    "site": "getknservices.com",
    "path": "blog/index.html",
-   "sha256": "c10dd8de2a83d9ccc90fe946c578c878a25a278d2f45f5451dcbddd4f083c18a",
-   "size": 13368
+   "sha256": "249ae5f0506b693898962982444ca7520c9dbb1cc712b12f26c6011adc08f13b",
+   "size": 14267
   },
   {
    "site": "getknservices.com",
@@ -936,6 +960,12 @@
    "path": "contact.html",
    "sha256": "b5083269a3e136f08f4036aa7bc614b237e21c717d476d2c26f6440c10c01f91",
    "size": 9273
+  },
+  {
+   "site": "getknservices.com",
+   "path": "contractor-website-design.html",
+   "sha256": "b875ad61307194f377ac14012265ef4013408435020c3b6d33495a297ac309cf",
+   "size": 24481
   },
   {
    "site": "getknservices.com",
@@ -1239,6 +1269,12 @@
   },
   {
    "site": "getknservices.com",
+   "path": "restaurant-website-design.html",
+   "sha256": "b0938031532c4cbe40ab1643b430387ece3d322af60225dea340c1a36ad9a0a7",
+   "size": 26501
+  },
+  {
+   "site": "getknservices.com",
    "path": "robots.txt",
    "sha256": "0020236134bfce3aad728c4ee1d51bc00ecb88a9ca33b2fe6f9156f790bc66db",
    "size": 121
@@ -1252,8 +1288,8 @@
   {
    "site": "getknservices.com",
    "path": "sitemap.xml",
-   "sha256": "09caadf538286cc81ec4d81decec51294b4a5611aa3f35d900fe22f3aefd37c3",
-   "size": 2546
+   "sha256": "1690b483612a183726ec5af635ecddaeec996a4ac841b50661521407fea8b860",
+   "size": 2766
   },
   {
    "site": "getknservices.com",
@@ -1402,8 +1438,8 @@
   {
    "site": "getknservices.com",
    "path": "website-plans.html",
-   "sha256": "49702a8f6f1c809aab1cb9607c8a063a12f36155731a9674325f2562062b2651",
-   "size": 110227
+   "sha256": "26131f04e768bea18631a409936a5f853c399abd5ed60868bf139a0cbe9b0811",
+   "size": 110369
   },
   {
    "site": "getknservices.com",
