@@ -1,5 +1,5 @@
 {
- "commit": "2b2a6eedc64803b3ebd7edead2f30c6f06bfe2ef",
+ "commit": "a360e5fae6b30f2e1f35f4e869174280133ff753",
  "files": [
   {
    "site": "getignitro.com",
@@ -1024,8 +1024,8 @@
   {
    "site": "getknservices.com",
    "path": "dental-website-cost.html",
-   "sha256": "34456692d95e05b16e3254caf11d4b862056b7d322c77b2b21239d80cb273e7e",
-   "size": 18122
+   "sha256": "b756d84a58dd6ab4f0a1028508425a594326aaed1ccb56bd46ef6b831e976888",
+   "size": 18225
   },
   {
    "site": "getknservices.com",
