@@ -1,5 +1,5 @@
 {
- "commit": "3a36860eb56f8679545c3f2ef8d4175189087cf2",
+ "commit": "e09050c31f1c24293c15ff66ab744a036887d8ac",
  "files": [
   {
    "site": "getignitro.com",
@@ -759,6 +759,18 @@
   },
   {
    "site": "getknservices.com",
+   "path": "assets/proof/therapist-1120.webp",
+   "sha256": "b03a35949465df5077c04a5be72608a79b7d8ea63eefbe69dcda22e0294f57c0",
+   "size": 66944
+  },
+  {
+   "site": "getknservices.com",
+   "path": "assets/proof/therapist-720.webp",
+   "sha256": "3afc0f868b0534c21389dfff7e326c2ce4e28cae58f761e9cb5383ea069ad4ae",
+   "size": 33680
+  },
+  {
+   "site": "getknservices.com",
    "path": "assets/reels/reel-1.jpg",
    "sha256": "a8f756bf0bd6a5c62674d9f973d8abc4f305db7ed945d85acd7f7e015893c36b",
    "size": 52012
@@ -958,8 +970,8 @@
   {
    "site": "getknservices.com",
    "path": "blog/index.html",
-   "sha256": "9e7b765b8254bf7dccf0fc1371c13f59725c1fc4d8fe07bb193f0178a337f5fe",
-   "size": 15775
+   "sha256": "ad311454b63025176a5f4215bafa872bafcebce09477c8f859b60b46320af07b",
+   "size": 16250
   },
   {
    "site": "getknservices.com",
@@ -1288,8 +1300,8 @@
   {
    "site": "getknservices.com",
    "path": "medical-website-design.html",
-   "sha256": "3c15fa7a3176883818481fdd7705f682e6477b5db2aa06cceb5638fe20fa640c",
-   "size": 25234
+   "sha256": "b948afade751fe2ba810188bd525cc437f60403eae12b4b99a49f4d0b444e77f",
+   "size": 25336
   },
   {
    "site": "getknservices.com",
@@ -1342,8 +1354,8 @@
   {
    "site": "getknservices.com",
    "path": "sitemap.xml",
-   "sha256": "3ddde84492860259b75b8daa6c15d47433e305ecd8a79a96b58642f29098b5db",
-   "size": 3084
+   "sha256": "f6f3fa0c5a245157cfac43701626bbb2fc75592e393dd35dfca383784b07a486",
+   "size": 3193
   },
   {
    "site": "getknservices.com",
@@ -1485,6 +1497,12 @@
   },
   {
    "site": "getknservices.com",
+   "path": "therapist-website-design.html",
+   "sha256": "e443224db8a73ff2653f283b5641b43ae726bba3b1ee4d6b0e5873847f65cb31",
+   "size": 24787
+  },
+  {
+   "site": "getknservices.com",
    "path": "website-planning-guide.html",
    "sha256": "686f8760cfbb668df7d2cb963489dd3bdbc66fe05997fec95506d2ed4df9ce5c",
    "size": 17512
@@ -1492,8 +1510,8 @@
   {
    "site": "getknservices.com",
    "path": "website-plans.html",
-   "sha256": "e59c62ff779cebfb177b8c6cf08032388f88f92a4abfb60c4be3b15d40d86ca9",
-   "size": 112397
+   "sha256": "f1d599c6369e54263b9b2445ced17a65c3c072a19a949df309271139c95d377d",
+   "size": 112466
   },
   {
    "site": "getknservices.com",
