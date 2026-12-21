@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brookstead Family Medicine</title>
+<meta name="description" content="Brookstead Family Medicine: check-ups, sick visits and ongoing care in Brookstead. Call (555) 555-0124.">
+<meta name="robots" content="noindex,follow">
+<style>
+  @font-face { font-family: 'Newsreader'; src: url('fonts/Newsreader-var.ttf') format('truetype'); font-weight: 200 800; font-style: normal; font-display: block; }
+  @font-face { font-family: 'Newsreader'; src: url('fonts/Newsreader-Italic-var.ttf') format('truetype'); font-weight: 200 800; font-style: italic; font-display: block; }
+  @font-face { font-family: 'Hanken Grotesk'; src: url('fonts/HankenGrotesk-var.ttf') format('truetype'); font-weight: 100 900; font-display: block; }
+  :root { --f-md-serif: 'Newsreader', Georgia, serif; --f-md-body: 'Hanken Grotesk', 'Helvetica Neue', Arial, sans-serif; --slim-h: 0px; --m: 16px; }
+  html, body { margin: 0; background: #FAF6F3; }
+  .scene { position: relative; width: 100%; height: 100vh; min-height: 560px; overflow: hidden; box-sizing: border-box; }
+  @media (max-width: 1100px) { .scene { height: auto; min-height: 0; overflow: visible; } }
+</style>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <section class="scene scene--medical site-medical" data-who="new" aria-label="Brookstead Family Medicine">
+
+    <div class="md-util js-b1">
+      <p class="md-util__h"><span class="md-util__k">Holiday hours</span>We close at noon on Dec 24 and Dec 31, and all day on Dec 25 and Jan 1.</p>
+      <p class="md-util__em">Medical emergency? Call 911.</p>
+    </div>
+
+    <header class="md-head js-b1">
+      <a class="md-brand" href="#"><span class="md-brand__a">Brookstead</span><span class="md-brand__b">Family Medicine</span></a>
+      <nav class="md-nav" aria-label="Sample practice"><a href="#md-who-t">Providers</a><a href="#md-sw-t">New patients</a><a href="#md-ins-t">Insurance</a><a href="#md-hrs-t">Hours</a><a href="#md-visit">Visit</a></nav>
+      <div class="md-hcall">
+        <a class="md-phone" href="tel:+15555550124">(555) 555-0124</a>
+        <a class="md-callb" href="tel:+15555550124" aria-label="Call (555) 555-0124"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span class="md-callb__t">Call</span><span class="md-callb__n">(555) 555-0124</span></a>
+      </div>
+    </header>
+
+    <!-- column A: the headline, then the one idea: the switch and its card -->
+    <div class="md-a js-b1">
+      <h1 class="md-h1"><span class="md-l1">A family doctor</span><span class="md-l2">on Orchard Street.</span></h1>
+      <p class="md-sub">Check-ups, sick visits and ongoing care for adults and children from Brookstead, Alder Bend and Calloway, all in one office.</p>
+
+      <div class="md-door">
+        <p class="md-sw__t" id="md-sw-t">Are you new to us, or coming back?</p>
+        <div class="md-sw" role="radiogroup" aria-labelledby="md-sw-t">
+          <button class="md-sw__o" type="button" role="radio" aria-checked="true" tabindex="0" data-who="new">New patient</button>
+          <button class="md-sw__o" type="button" role="radio" aria-checked="false" tabindex="-1" data-who="returning">Returning patient</button>
+          <i class="md-sw__knob" aria-hidden="true"></i>
+        </div>
+
+        <div class="md-card" aria-live="polite">
+          <!-- New patient -->
+          <div class="md-pane md-pane--new" data-pane="new">
+            <div class="md-pane__go">
+              <a class="md-btn" href="#" aria-describedby="md-n1"><span>Book an appointment</span><svg class="md-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M8 16 16 8M9.5 8H16v6.5"/></svg></a>
+              <p class="md-btn__n" id="md-n1">Opens our scheduling system</p>
+              <p class="md-pane__or">Or call <a href="tel:+15555550124">(555) 555-0124</a></p>
+            </div>
+            <div class="md-pane__info">
+              <p class="md-pane__h"><i class="md-dot" aria-hidden="true"></i>Accepting new patients</p>
+              <p class="md-pane__k">What to bring</p>
+              <ul class="md-list">
+                <li>Photo ID</li><li>Insurance card</li><li>Your medicines list</li><li>Past records, if any</li>
+              </ul>
+              <p class="md-pane__p"><span class="md-pane__pk">Forms</span>New patient forms are in the Patient Portal, under Forms.</p>
+            </div>
+          </div>
+          <!-- Returning patient -->
+          <div class="md-pane md-pane--ret" data-pane="returning" hidden>
+            <div class="md-pane__go">
+              <a class="md-btn" href="#" aria-describedby="md-n2"><span>Patient Portal</span><svg class="md-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M8 16 16 8M9.5 8H16v6.5"/></svg></a>
+              <p class="md-btn__n" id="md-n2">Opens the patient portal</p>
+              <p class="md-pane__or"><a class="md-lk" href="#" aria-describedby="md-n3">Book a follow-up<svg class="md-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M8 16 16 8M9.5 8H16v6.5"/></svg></a><span class="md-lk__n" id="md-n3">Opens our scheduling system</span></p>
+            </div>
+            <div class="md-pane__info">
+              <p class="md-pane__h">Welcome back</p>
+              <p class="md-pane__k">In the Patient Portal</p>
+              <ul class="md-list">
+                <li>Ask for a refill</li><li>See test results</li><li>Message your team</li><li>Update insurance</li>
+              </ul>
+              <p class="md-pane__p"><span class="md-pane__pk">After hours</span>Call <a href="tel:+15555550124">(555) 555-0124</a> and press 2 for the doctor on call.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- column B: the photograph (the call-back form sits under it on desktop; it follows the hours in the DOM) -->
+    <div class="md-b js-b1">
+      <figure class="md-photo"><img src="https://images.unsplash.com/photo-1580616118171-77f0a6d1ab0d?w=1400&amp;q=80&amp;auto=format" alt="Wooden waiting room chairs with sage green seats beside a bright window" width="1400" height="2100" decoding="async"></figure>
+    </div>
+
+    <!-- column C: who you will see, insurance, hours -->
+    <div class="md-c js-b2">
+      <section class="md-blk md-who" aria-labelledby="md-who-t">
+        <h3 class="md-lab" id="md-who-t">Who you will see</h3>
+        <ul class="md-pros">
+          <li class="md-pro"><span class="md-pro__n">Claire Hadley, <abbr>MD</abbr></span><span class="md-pro__d">Family medicine, adults and children</span></li>
+          <li class="md-pro"><span class="md-pro__n">Marcus Tate, <abbr>DO</abbr></span><span class="md-pro__d">Family medicine, adults and teens</span></li>
+          <li class="md-pro"><span class="md-pro__n">Nina Alvarez, <abbr>FNP-C</abbr></span><span class="md-pro__d">Family nurse practitioner, all ages</span></li>
+        </ul>
+      </section>
+
+      <section class="md-blk md-ins" aria-labelledby="md-ins-t">
+        <h3 class="md-lab" id="md-ins-t">We accept</h3>
+        <ul class="md-plans">
+          <li>Medicare</li><li>Medicare Advantage</li><li>Medicaid</li><li>Marketplace plans</li><li>Most PPO plans</li><li>HMO plans, with referral</li>
+        </ul>
+        <p class="md-ins__n">Not listed? Call <a href="tel:+15555550124">(555) 555-0124</a> to check your plan.</p>
+      </section>
+
+      <section class="md-blk md-hrs" aria-labelledby="md-hrs-t">
+        <h3 class="md-lab" id="md-hrs-t">Hours</h3>
+        <dl class="md-hours">
+          <div class="md-hr"><dt>Monday to Friday</dt><dd>8:00 am to 5:00 pm</dd></div>
+          <div class="md-hr"><dt>Saturday</dt><dd>9:00 am to noon</dd></div>
+          <div class="md-hr"><dt>Sunday</dt><dd>Closed</dd></div>
+          <div class="md-hr md-hr--hol"><dt>Dec 24 and Dec 31</dt><dd>8:00 am to noon</dd></div>
+          <div class="md-hr md-hr--hol"><dt>Dec 25 and Jan 1</dt><dd>Closed</dd></div>
+        </dl>
+        <p class="md-after"><span class="md-after__k">After hours,</span> call <a href="tel:+15555550124">(555) 555-0124</a> and press 2.</p>
+      </section>
+    </div>
+
+    <!-- the call-back form: under the photograph on desktop, after the hours on the stacked page -->
+    <form class="md-cb js-b2" id="md-cb" novalidate aria-labelledby="md-cb-t">
+        <h3 class="md-cb__t" id="md-cb-t">Ask us to call you</h3>
+        <p class="md-cb__s">The front desk calls back during office hours.</p>
+        <div class="md-cb__f">
+          <label class="md-f"><span class="md-f__l">Name</span><input class="md-in" name="name" type="text" autocomplete="name"></label>
+          <label class="md-f"><span class="md-f__l">Phone</span><input class="md-in" name="phone" type="tel" autocomplete="tel" inputmode="tel"></label>
+        </div>
+        <p class="md-cb__w">Please do not include health details.</p>
+        <div class="md-cb__row">
+          <button class="md-go" type="submit">Ask for a call</button>
+          <p class="md-cb__st" data-state="idle" aria-live="polite"></p>
+        </div>
+      </form>
+
+    <footer class="md-foot js-b2" id="md-visit">
+      <p class="md-foot__a"><span class="md-foot__k">Visit</span>418 Orchard Street, Suite 200, Brookstead</p>
+      <p class="md-foot__p">Free parking behind the building. <span class="md-foot__p2">Elevator to the second floor.</span></p>
+      <a class="md-foot__l" href="#">Directions<svg class="md-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M8 16 16 8M9.5 8H16v6.5"/></svg></a>
+      <a class="md-foot__l md-foot__rev" href="#">Read our reviews on Google</a>
+      <p class="md-foot__s">A fictional practice.</p>
+    </footer>
+  </section>
+</main>
+<script src="script.js"></script>
+<script>
+  initMedical(document, { rm: matchMedia('(prefers-reduced-motion: reduce)').matches });
+</script>
+
+</body>
+</html>

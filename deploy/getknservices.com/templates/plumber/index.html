@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kimble &amp; Rowe Plumbing</title>
+<meta name="description" content="Kimble &amp; Rowe Plumbing: repairs with the price up front in Elm Grove, Westover and Saylor Park. Call (555) 555-0119.">
+<meta name="robots" content="noindex,follow">
+<style>
+  @font-face { font-family: 'Schibsted Grotesk'; src: url('fonts/SchibstedGrotesk-var.ttf') format('truetype'); font-weight: 400 900; font-display: block; }
+  @font-face { font-family: 'Public Sans'; src: url('fonts/PublicSans-var.ttf') format('truetype'); font-weight: 100 900; font-display: block; }
+  :root { --f-pl-display: 'Schibsted Grotesk', 'Arial Narrow', Arial, sans-serif; --f-pl-body: 'Public Sans', 'Helvetica Neue', Arial, sans-serif; --slim-h: 0px; --m: 16px; }
+  html, body { margin: 0; background: #FFFFFF; }
+  .scene { position: relative; width: 100%; height: 100vh; min-height: 560px; overflow: hidden; box-sizing: border-box; }
+  @media (max-width: 700px) { .scene { height: auto; min-height: 0; overflow: visible; } }
+</style>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <section class="scene scene--plumber site-plumber" aria-label="Kimble &amp; Rowe Plumbing">
+
+    <header class="pl-head js-b1">
+      <a class="pl-brand" href="#"><span class="pl-brand__a">Kimble &amp; Rowe</span><span class="pl-brand__b">Plumbing</span></a>
+      <nav class="pl-nav" aria-label="Sample plumber"><a href="#pl-pick-t">Prices</a><a href="#">Services</a><a href="#pl-towns">Towns</a><a href="#pl-req">Contact</a></nav>
+      <div class="pl-hcall">
+        <a class="pl-hphone" href="tel:+15555550119">(555) 555-0119</a>
+        <a class="pl-call pl-call--h" href="tel:+15555550119"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Call</a>
+      </div>
+    </header>
+
+    <div class="pl-hero js-b1">
+      <h1 class="pl-h1"><span class="pl-l1">Know the price</span><span class="pl-l2">before we knock.</span></h1>
+      <p class="pl-sub">Drains, leaks, water heaters and toilets in Elm Grove, Westover and Saylor Park. Pick the problem to see what the visit costs.</p>
+      <dl class="pl-hours">
+        <div class="pl-hours__i"><dt>Office</dt><dd>Mon to Fri 7&nbsp;am to 6&nbsp;pm, Sat 8&nbsp;am to&nbsp;noon</dd></div>
+        <div class="pl-hours__i pl-hours__i--e"><dt>Emergency line</dt><dd>Nightly 6&nbsp;pm to 7&nbsp;am</dd></div>
+      </dl>
+    </div>
+
+    <div class="pl-pick js-b1" role="group" aria-labelledby="pl-pick-t">
+      <p class="pl-pick__t" id="pl-pick-t">What&rsquo;s wrong?</p>
+      <div class="pl-opts" role="radiogroup" aria-labelledby="pl-pick-t">
+        <button class="pl-opt" type="button" role="radio" aria-checked="false" tabindex="-1" data-k="hot"><span class="pl-opt__a">No hot water</span><span class="pl-opt__b">Repair from $165</span></button><button class="pl-opt is-on" type="button" role="radio" aria-checked="true" data-k="drain"><span class="pl-opt__a">Blocked drain</span><span class="pl-opt__b">Cleaning from $149</span></button><button class="pl-opt" type="button" role="radio" aria-checked="false" tabindex="-1" data-k="leak"><span class="pl-opt__a">Leak</span><span class="pl-opt__b">Repair from $195</span></button><button class="pl-opt" type="button" role="radio" aria-checked="false" tabindex="-1" data-k="toilet"><span class="pl-opt__a">Running toilet</span><span class="pl-opt__b">Repair from $125</span></button>
+      </div>
+      <p class="pl-fee">Service call $89, put toward the repair. New water heater, installed, from $1,450.</p>
+    </div>
+
+    <div class="pl-res js-b1" data-i="1" aria-live="polite">
+      <div class="pl-res__a">
+        <p class="pl-res__k" id="pl-res-k">Blocked drain</p>
+        <p class="pl-res__n" id="pl-res-n">Drain cleaning</p>
+        <p class="pl-res__d" id="pl-res-d">We clear one drain with a cable machine, then run water to show it flows.</p>
+      </div>
+      <div class="pl-res__b">
+        <p class="pl-res__p"><span class="pl-res__f">from</span><span id="pl-res-p">$149</span></p>
+        <a class="pl-call pl-call--r" href="tel:+15555550119"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Call (555) 555-0119</a>
+      </div>
+    </div>
+
+    <figure class="pl-photo js-b2"><img src="https://images.unsplash.com/photo-1771681744660-d3ff70bc24a2?w=2000&amp;q=80&amp;auto=format" alt="A bathroom vanity with a brass faucet on a white marble top, a round mirror and a green plant" width="2000" height="1333" decoding="async"></figure>
+
+    <form class="pl-req js-b2" id="pl-req" aria-labelledby="pl-req-t" novalidate>
+      <h3 class="pl-req__t" id="pl-req-t">Request service</h3>
+      <div class="pl-grid">
+        <label class="pl-f"><span class="pl-f__l">Name</span><input class="pl-in" type="text" name="name" autocomplete="off" placeholder="Your name"></label>
+        <label class="pl-f"><span class="pl-f__l">Phone</span><input class="pl-in" type="tel" name="phone" autocomplete="off" placeholder="Your number"></label>
+        <label class="pl-f"><span class="pl-f__l">Town</span>
+          <span class="pl-sel"><select class="pl-in" name="town" id="pl-town">
+            <option>Elm Grove</option><option>Westover</option><option>Saylor Park</option>
+          </select></span></label>
+        <label class="pl-f"><span class="pl-f__l">What&rsquo;s wrong</span>
+          <span class="pl-sel"><select class="pl-in" name="problem" id="pl-problem">
+            <option value="hot">No hot water</option><option value="drain" selected>Blocked drain</option><option value="leak">Leak</option><option value="toilet">Running toilet</option><option value="other">Something else</option>
+          </select></span></label>
+        <div class="pl-f pl-f--w"><span class="pl-f__l" id="pl-day-l">Preferred day</span>
+          <div class="pl-days" role="radiogroup" aria-labelledby="pl-day-l"><button class="pl-day is-on" type="button" role="radio" aria-checked="true" data-v="today">Today</button><button class="pl-day" type="button" role="radio" aria-checked="false" tabindex="-1" data-v="tomorrow">Tomorrow</button><button class="pl-day" type="button" role="radio" aria-checked="false" tabindex="-1" data-v="this week">This week</button></div>
+        </div>
+      </div>
+      <div class="pl-send">
+        <button class="pl-go" type="submit">Request service</button>
+        <p class="pl-st" data-state="pending"><i class="pl-dot" aria-hidden="true"></i><span class="pl-st__t" aria-live="polite">The office calls you back to set a time.</span></p>
+      </div>
+    </form>
+
+    <footer class="pl-foot js-b2">
+      <p class="pl-towns" id="pl-towns"><span class="pl-foot__l">We serve</span>Elm Grove · Westover · Saylor Park</p>
+      <p class="pl-lic">Kimble &amp; Rowe Plumbing · Lic. #000000 (sample)</p>
+      <a class="pl-rev" href="#">Read our reviews on Google</a>
+    </footer>
+  </section>
+</main>
+<script src="script.js"></script>
+<script>
+  initPlumber(document, { rm: matchMedia('(prefers-reduced-motion: reduce)').matches });
+</script>
+
+</body>
+</html>

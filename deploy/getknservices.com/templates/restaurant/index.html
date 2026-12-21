@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fernhill Pizza &amp; Grill</title>
+<meta name="description" content="Fernhill Pizza &amp; Grill: stone-baked pizza, burgers off the grill, catering and parties. Call (555) 555-0142.">
+<meta name="robots" content="noindex,follow">
+<style>
+  @font-face { font-family: 'Archivo'; src: url('fonts/Archivo-var.ttf') format('truetype'); font-weight: 100 900; font-stretch: 62% 125%; font-display: block; }
+  @font-face { font-family: 'Instrument Sans'; src: url('fonts/InstrumentSans-var.ttf') format('truetype'); font-weight: 400 700; font-stretch: 75% 100%; font-display: block; }
+  :root { --f-display: 'Archivo', 'Arial Black', sans-serif; --f-body: 'Instrument Sans', 'Helvetica Neue', Arial, sans-serif; --slim-h: 0px; --m: 14px; }
+  html, body { margin: 0; background: #F6EEDF; }
+  .scene { position: relative; width: 100%; height: 100vh; min-height: 560px; overflow: hidden; box-sizing: border-box; }
+  @media (max-width: 700px) { .scene { height: auto; min-height: 0; overflow: visible; } }
+</style>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <section class="scene scene--restaurant site-restaurant" aria-label="Fernhill Pizza &amp; Grill">
+    <div class="rs-photo js-b1"><img src="https://images.unsplash.com/photo-1581873372796-635b67ca2008?w=2400&amp;q=80&amp;auto=format" alt="A margherita pizza with fresh basil, mozzarella and tomato, seen from above" width="2400" height="1600" decoding="async"></div>
+
+    <header class="rs-head js-b1">
+      <a class="rs-brand" href="#"><span class="rs-brand__a">Fernhill</span><span class="rs-brand__b">Pizza &amp; Grill</span></a>
+      <nav class="rs-nav" aria-label="Sample restaurant"><a href="#rs-menu-t">Menu</a><a href="#">Order</a><a href="#rs-cat-t">Catering</a><a href="#rs-open">Visit</a></nav>
+      <a class="rs-order" href="#">Order online<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+    </header>
+
+    <div class="rs-hero js-b1">
+      <h1 class="rs-h1"><span class="rs-l1">Pull up a chair.</span><span class="rs-l2">Dinner's ready.</span></h1>
+      <p class="rs-sub">Stone-baked pizza, burgers off the grill, and a table big enough for everybody.</p>
+    </div>
+
+    <div class="rs-open js-b1" role="group" aria-labelledby="rs-open">
+      <p class="rs-open__l"><span class="rs-status" id="rs-open" data-open="1"><i class="rs-lamp" aria-hidden="true"></i><span class="rs-status__t" aria-live="polite">Open now</span></span><span class="rs-hrs">Today 11 am to 9 pm</span><span class="rs-addr">41 Fernhill Road</span></p>
+      <div class="rs-open__r">
+        <a class="rs-phone" href="#">(555) 555-0142</a>
+        <a class="rs-b rs-b--fill" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Call</a>
+        <a class="rs-b rs-b--line" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Directions</a>
+        <a class="rs-b rs-b--red rs-m-order" href="#">Order online</a>
+      </div>
+    </div>
+
+    <div class="rs-menu js-b2" role="group" aria-labelledby="rs-menu-t">
+      <div class="rs-menu__hd"><h3 class="rs-menu__t" id="rs-menu-t">The menu</h3></div>
+      <div class="rs-tabs" role="tablist" aria-label="Menu sections">
+        <button class="rs-tab is-on" type="button" role="tab" id="rs-tab-pizza" aria-selected="true" aria-controls="rs-p-pizza">Pizza</button><button class="rs-tab" type="button" role="tab" id="rs-tab-grill" aria-selected="false" aria-controls="rs-p-grill" tabindex="-1">Grill</button><button class="rs-tab" type="button" role="tab" id="rs-tab-salads" aria-selected="false" aria-controls="rs-p-salads" tabindex="-1">Salads</button><button class="rs-tab" type="button" role="tab" id="rs-tab-kids" aria-selected="false" aria-controls="rs-p-kids" tabindex="-1">Kids</button><button class="rs-tab" type="button" role="tab" id="rs-tab-dessert" aria-selected="false" aria-controls="rs-p-dessert" tabindex="-1">Dessert</button>
+      </div>
+      <div class="rs-panels">
+        <ul class="rs-list" role="tabpanel" id="rs-p-pizza" aria-labelledby="rs-tab-pizza">
+          <li><span class="rs-it">Cheese</span><i class="rs-dots"></i><span class="rs-pr">$14</span></li>
+          <li><span class="rs-it">Margherita</span><i class="rs-dots"></i><span class="rs-pr">$16</span></li>
+          <li><span class="rs-it">Veggie supreme</span><i class="rs-dots"></i><span class="rs-pr">$18</span></li>
+          <li><span class="rs-it">BBQ chicken</span><i class="rs-dots"></i><span class="rs-pr">$19</span></li>
+        </ul>
+        <ul class="rs-list" role="tabpanel" id="rs-p-grill" aria-labelledby="rs-tab-grill" hidden>
+          <li><span class="rs-it">Classic cheeseburger</span><i class="rs-dots"></i><span class="rs-pr">$13</span></li>
+          <li><span class="rs-it">Crispy chicken sandwich</span><i class="rs-dots"></i><span class="rs-pr">$12</span></li>
+          <li><span class="rs-it">Grilled chicken plate</span><i class="rs-dots"></i><span class="rs-pr">$15</span></li>
+        </ul>
+        <ul class="rs-list" role="tabpanel" id="rs-p-salads" aria-labelledby="rs-tab-salads" hidden>
+          <li><span class="rs-it">House salad</span><i class="rs-dots"></i><span class="rs-pr">$9</span></li>
+          <li><span class="rs-it">Caesar with grilled chicken</span><i class="rs-dots"></i><span class="rs-pr">$12</span></li>
+        </ul>
+        <ul class="rs-list" role="tabpanel" id="rs-p-kids" aria-labelledby="rs-tab-kids" hidden>
+          <li><span class="rs-it">Kids' cheese pizza</span><i class="rs-dots"></i><span class="rs-pr">$7</span></li>
+          <li><span class="rs-it">Chicken tenders</span><i class="rs-dots"></i><span class="rs-pr">$7</span></li>
+        </ul>
+        <ul class="rs-list" role="tabpanel" id="rs-p-dessert" aria-labelledby="rs-tab-dessert" hidden>
+          <li><span class="rs-it">Brownie sundae</span><i class="rs-dots"></i><span class="rs-pr">$7</span></li>
+          <li><span class="rs-it">Apple pie</span><i class="rs-dots"></i><span class="rs-pr">$6</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="rs-cat js-b2" role="group" aria-labelledby="rs-cat-t">
+      <h3 class="rs-cat__t" id="rs-cat-t">Catering and parties</h3>
+      <p class="rs-lab" id="rs-day-l">Pick a day</p>
+      <div class="rs-chips rs-days" role="radiogroup" aria-labelledby="rs-day-l">
+        <button class="rs-chip" type="button" role="radio" aria-checked="false" tabindex="-1" data-v="Friday">Fri</button><button class="rs-chip is-on" type="button" role="radio" aria-checked="true" data-v="Saturday">Sat</button><button class="rs-chip" type="button" role="radio" aria-checked="false" tabindex="-1" data-v="Sunday">Sun</button>
+      </div>
+      <p class="rs-lab" id="rs-size-l">Party size</p>
+      <div class="rs-chips rs-sizes" role="radiogroup" aria-labelledby="rs-size-l">
+        <button class="rs-chip" type="button" role="radio" aria-checked="false" tabindex="-1" data-v="10">10</button><button class="rs-chip is-on" type="button" role="radio" aria-checked="true" data-v="20">20</button><button class="rs-chip" type="button" role="radio" aria-checked="false" tabindex="-1" data-v="40">40</button>
+      </div>
+      <button class="rs-go" type="button">Request a date</button>
+      <p class="rs-cst" data-state="pending"><i class="rs-dot" aria-hidden="true"></i><span class="rs-cst__t" aria-live="polite">Saturday for 20 guests.</span></p>
+    </div>
+
+    <div class="rs-ask js-b2" role="group" aria-label="Questions">
+      <p class="rs-ask__l">Questions</p>
+      <div class="rs-ask__chips">
+        <button class="rs-q" type="button" aria-expanded="false" aria-controls="rs-ans" data-a="Free parking in our own lot, right behind the building.">Parking</button><button class="rs-q" type="button" aria-expanded="false" aria-controls="rs-ans" data-a="Every dish has its allergens on the menu. Ask us and we check the kitchen.">Allergens</button><button class="rs-q" type="button" aria-expanded="false" aria-controls="rs-ans" data-a="Tables for 12 and more. Call ahead and we set it up.">Large groups</button>
+      </div>
+      <p class="rs-ans" id="rs-ans" aria-live="polite"></p>
+    </div>
+  </section>
+</main>
+<script src="script.js"></script>
+<script>
+  initRestaurant(document, { rm: matchMedia('(prefers-reduced-motion: reduce)').matches });
+</script>
+
+</body>
+</html>
