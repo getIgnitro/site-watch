@@ -1,5 +1,5 @@
 {
- "commit": "e09050c31f1c24293c15ff66ab744a036887d8ac",
+ "commit": "06a7daf69455a75c38cd4a8279a93e35de0f75d9",
  "files": [
   {
    "site": "getignitro.com",
@@ -951,6 +951,78 @@
   },
   {
    "site": "getknservices.com",
+   "path": "assets/templates/contractor-1120.webp",
+   "sha256": "c11ae1629ef39d4737628b2033610280ae668af2a4ab1dab5d0800f6e244b961",
+   "size": 63578
+  },
+  {
+   "site": "getknservices.com",
+   "path": "assets/templates/contractor-720.webp",
+   "sha256": "65acf9b425da41a8bf10888b739db95c858c387f069038ba7fa48c8ee7849dd1",
+   "size": 33762
+  },
+  {
+   "site": "getknservices.com",
+   "path": "assets/templates/hvac-1120.webp",
+   "sha256": "6c01c39d557b1ac15c36e044874f85a765ba93cc2c3a1ccd1e08b8c2c6346613",
+   "size": 51282
+  },
+  {
+   "site": "getknservices.com",
+   "path": "assets/templates/hvac-720.webp",
+   "sha256": "22dfe2c5107289a9180e6b01b9fdcf04328fc39091c8177edc1bf071b00ba3ed",
+   "size": 27130
+  },
+  {
+   "site": "getknservices.com",
+   "path": "assets/templates/medical-1120.webp",
+   "sha256": "a65b126f85dd63222e78ee9e5955354857019e439b7f3f708a6ba9e94c410ebc",
+   "size": 63886
+  },
+  {
+   "site": "getknservices.com",
+   "path": "assets/templates/medical-720.webp",
+   "sha256": "820df5fc19be324fda6b17cc3ac82fb892b53c3f5dc129b6a56a241eebbb01e6",
+   "size": 32150
+  },
+  {
+   "site": "getknservices.com",
+   "path": "assets/templates/plumber-1120.webp",
+   "sha256": "390cee72a01057e2f049e23d2495ea3c79ef4951c42137e9212102a3cda9b04f",
+   "size": 58184
+  },
+  {
+   "site": "getknservices.com",
+   "path": "assets/templates/plumber-720.webp",
+   "sha256": "559cf80ea82fa6f221f4bd3322d6e2f1a9304a14707e088335b1bcfe7be8bb8e",
+   "size": 30866
+  },
+  {
+   "site": "getknservices.com",
+   "path": "assets/templates/restaurant-1120.webp",
+   "sha256": "1462e1d8727b1aba2721ca967a704df7fd7f90ebb252cfe2b62959d09a1713d3",
+   "size": 105502
+  },
+  {
+   "site": "getknservices.com",
+   "path": "assets/templates/restaurant-720.webp",
+   "sha256": "f174725c3b676d15099af87c86cfb5191fdaaa46fec62eb19c0ba2e24021eb53",
+   "size": 57874
+  },
+  {
+   "site": "getknservices.com",
+   "path": "assets/templates/therapist-1120.webp",
+   "sha256": "be27606ddddcd0ab82f49a550bb159e8040c1809a51f403cace70fc77d47908e",
+   "size": 55944
+  },
+  {
+   "site": "getknservices.com",
+   "path": "assets/templates/therapist-720.webp",
+   "sha256": "2c81c7e784b0b3364cec10f3f47321012500130f633861d18789081c28e2f442",
+   "size": 28074
+  },
+  {
+   "site": "getknservices.com",
    "path": "auto-repair-website-cost.html",
    "sha256": "3d09a0c6c392e5278f7112665fbca2a829984b7d64461b0318ff1462effe0efd",
    "size": 20566
@@ -970,8 +1042,8 @@
   {
    "site": "getknservices.com",
    "path": "blog/index.html",
-   "sha256": "ad311454b63025176a5f4215bafa872bafcebce09477c8f859b60b46320af07b",
-   "size": 16250
+   "sha256": "89c4977ded33d951ff6b89d044015216b1a0924a2751e570b1eadcfe67aacb1c",
+   "size": 16589
   },
   {
    "site": "getknservices.com",
@@ -1012,8 +1084,8 @@
   {
    "site": "getknservices.com",
    "path": "contractor-website-design.html",
-   "sha256": "59be33abb32239d6d1d83daed839d7b2a4bf700d1c8366ccba91b4cb9b931e22",
-   "size": 24668
+   "sha256": "10bff6514ebfbe5784ed00dd09e525f12b5ea1f0bc9c72d14a41381c85652c97",
+   "size": 24759
   },
   {
    "site": "getknservices.com",
@@ -1089,6 +1161,12 @@
   },
   {
    "site": "getknservices.com",
+   "path": "css/templates.css",
+   "sha256": "adc89f5d1b8fb1afd6fc93a986f12207757657acf29d8c9319233f6641c32ff9",
+   "size": 809
+  },
+  {
+   "site": "getknservices.com",
    "path": "css/type.css",
    "sha256": "f9c761f50c2ee677e53a3f013c8bd32454ba315e01a120da2bb0b55f9f472b31",
    "size": 1540
@@ -1119,6 +1197,48 @@
   },
   {
    "site": "getknservices.com",
+   "path": "free-contractor-website-template.html",
+   "sha256": "8100e5a2044cc824f40d1288c4130f417b080c438059d0c6bb0e86580432ca6d",
+   "size": 9825
+  },
+  {
+   "site": "getknservices.com",
+   "path": "free-hvac-website-template.html",
+   "sha256": "c05ee8ee6adb84a655d28e92cb01f838668306aeb85b73d3eebe05b14d8fe06c",
+   "size": 9800
+  },
+  {
+   "site": "getknservices.com",
+   "path": "free-medical-website-template.html",
+   "sha256": "4e73e6078857191a16c43ec931c3d908dab62997f30cb29d3ff80383bc07cab6",
+   "size": 9880
+  },
+  {
+   "site": "getknservices.com",
+   "path": "free-plumber-website-template.html",
+   "sha256": "72f3ff429e9a37ecc9f77675c7a2f99b43d66da9646fc193252e3bf0c4da4f5d",
+   "size": 9851
+  },
+  {
+   "site": "getknservices.com",
+   "path": "free-restaurant-website-template.html",
+   "sha256": "9b43ca8ae5abf0f6d6f53add8baec406f8b6aa9a4c8bb0eb3aaebb3e13653ffc",
+   "size": 9914
+  },
+  {
+   "site": "getknservices.com",
+   "path": "free-therapist-website-template.html",
+   "sha256": "57b95c550cfeb8c74a8c2e6d83bded5467839aa1a3550f6a6516d42e958b4337",
+   "size": 9789
+  },
+  {
+   "site": "getknservices.com",
+   "path": "free-website-templates.html",
+   "sha256": "422a0309c216516fd306c7d0db44dc4be581a40acca3abe8d64fe9e906c6c9f8",
+   "size": 11735
+  },
+  {
+   "site": "getknservices.com",
    "path": "google6f8f6503ff75b79b.html",
    "sha256": "1adaa515ab18157dbe7773f8f53b0ee24e82268395453f1c49bd2941ed490562",
    "size": 53
@@ -1126,8 +1246,8 @@
   {
    "site": "getknservices.com",
    "path": "hvac-website-design.html",
-   "sha256": "fd41b9d0e284dde865321c180f5d4e2a4fea1c27596b9899a3be40900b0e6168",
-   "size": 24869
+   "sha256": "259bfc29d622a16d832ca008c3fb0666f313912f19dfb421a4592ec4bc95b3d8",
+   "size": 24954
   },
   {
    "site": "getknservices.com",
@@ -1300,8 +1420,8 @@
   {
    "site": "getknservices.com",
    "path": "medical-website-design.html",
-   "sha256": "b948afade751fe2ba810188bd525cc437f60403eae12b4b99a49f4d0b444e77f",
-   "size": 25336
+   "sha256": "ac21b1103300de541ac2a04ece263be44561af81b31f030102a71100dbd2ea4c",
+   "size": 25424
   },
   {
    "site": "getknservices.com",
@@ -1318,8 +1438,8 @@
   {
    "site": "getknservices.com",
    "path": "plumber-website-design.html",
-   "sha256": "157426c677a321ef523284576944d1f2e5ed93d4edc7f910b110dd6780e7c879",
-   "size": 26750
+   "sha256": "7eb28ad197eab161ccdab3bd60766f96b88e29d2a3f2ec196c67fcd4a00bd251",
+   "size": 26838
   },
   {
    "site": "getknservices.com",
@@ -1336,8 +1456,8 @@
   {
    "site": "getknservices.com",
    "path": "restaurant-website-design.html",
-   "sha256": "bdc0cebc076f70eb75d95f466687b6d5c07e8f7118d59a678874b164f98b524a",
-   "size": 26688
+   "sha256": "03cfdb77dfd71ffde51983db1ad75d377b49d34be90b84bbc1e62f1a7876f99d",
+   "size": 26779
   },
   {
    "site": "getknservices.com",
@@ -1348,14 +1468,14 @@
   {
    "site": "getknservices.com",
    "path": "samples.html",
-   "sha256": "cbc5430f2de2931ffcb02e1d6340c158a0e80c5e49610c823d018fcc495ade30",
-   "size": 46909
+   "sha256": "9b7f056073237cc81cead08f4fa2814fb5fab8c87079104798fff09f5ee55a59",
+   "size": 46973
   },
   {
    "site": "getknservices.com",
    "path": "sitemap.xml",
-   "sha256": "f6f3fa0c5a245157cfac43701626bbb2fc75592e393dd35dfca383784b07a486",
-   "size": 3193
+   "sha256": "c0dc658a354e31652c42632ecb498f1b22e61a29a7134d5e642a3e5d1b1ad85e",
+   "size": 3989
   },
   {
    "site": "getknservices.com",
@@ -1485,6 +1605,234 @@
   },
   {
    "site": "getknservices.com",
+   "path": "templates/contractor/contractor-website-template.zip",
+   "sha256": "2aa9b7470880803c69532098296766aa97a8e7f0f32a9ae593fa55ace175698f",
+   "size": 437234
+  },
+  {
+   "site": "getknservices.com",
+   "path": "templates/contractor/fonts/Archivo-var.ttf",
+   "sha256": "0e094a7d3c7c4c25cf1310c4b30014f1dae9332220b1c2c88f4fa996f0b05053",
+   "size": 658596
+  },
+  {
+   "site": "getknservices.com",
+   "path": "templates/contractor/fonts/IBMPlexMono-400.ttf",
+   "sha256": "a7fdc993f9f0387caedba4e42521136fa97e4c0837ae6239bf0413ccf8af00c2",
+   "size": 128812
+  },
+  {
+   "site": "getknservices.com",
+   "path": "templates/contractor/fonts/InstrumentSans-var.ttf",
+   "sha256": "b24f1812584816958afcf22e22d08e44318c5e51651e25d2438efdde389b33b1",
+   "size": 194336
+  },
+  {
+   "site": "getknservices.com",
+   "path": "templates/contractor/index.html",
+   "sha256": "6d252fdac641f1e39b7fb4fc4d76bc7b325390d62d61ad2c17de3f7a16e049fe",
+   "size": 7097
+  },
+  {
+   "site": "getknservices.com",
+   "path": "templates/contractor/script.js",
+   "sha256": "7c9f7c827370a734f378b2b3ff2f59270d11f580d9ef48aa136c5cdd4eb40af2",
+   "size": 4948
+  },
+  {
+   "site": "getknservices.com",
+   "path": "templates/contractor/style.css",
+   "sha256": "8ed308daa17b8ec869701393e4eb23f58db748980055dc2c00a1d495cb8ba36c",
+   "size": 15494
+  },
+  {
+   "site": "getknservices.com",
+   "path": "templates/hvac/fonts/BricolageGrotesque-var.ttf",
+   "sha256": "413e7357809ddd12fd80a96a8a396de0e401638d4acd3cb3e37532f0472ac682",
+   "size": 408496
+  },
+  {
+   "site": "getknservices.com",
+   "path": "templates/hvac/fonts/InstrumentSans-var.ttf",
+   "sha256": "b24f1812584816958afcf22e22d08e44318c5e51651e25d2438efdde389b33b1",
+   "size": 194336
+  },
+  {
+   "site": "getknservices.com",
+   "path": "templates/hvac/hvac-website-template.zip",
+   "sha256": "8b1aab8b3e5817fc42a6e087eaa2b88bc31b6d105107492880a128f4eeb422c1",
+   "size": 380761
+  },
+  {
+   "site": "getknservices.com",
+   "path": "templates/hvac/index.html",
+   "sha256": "a8dfcf903e50dd1a46c1eb3761a95fdfdc36df1462bae0ce79097d6ea8a4d6d4",
+   "size": 8681
+  },
+  {
+   "site": "getknservices.com",
+   "path": "templates/hvac/script.js",
+   "sha256": "0874792ea7f8790406aacf75b86177a48fa5674b2757c5dfa4aecb86c617b75d",
+   "size": 4778
+  },
+  {
+   "site": "getknservices.com",
+   "path": "templates/hvac/style.css",
+   "sha256": "87c48111578e15dcd7f7db12943bb126ddc6cc72ffedb08afb5fc03adbae3e2a",
+   "size": 17590
+  },
+  {
+   "site": "getknservices.com",
+   "path": "templates/medical/fonts/HankenGrotesk-var.ttf",
+   "sha256": "813b3f8fa0965405669a89b38e51bbefd95eef6b8e20d1cb2d8c10cce062662f",
+   "size": 132892
+  },
+  {
+   "site": "getknservices.com",
+   "path": "templates/medical/fonts/Newsreader-Italic-var.ttf",
+   "sha256": "796668611f80b64d5adf182fde3b6f29ed83b4e7cbec7b96937e84ac01364792",
+   "size": 495684
+  },
+  {
+   "site": "getknservices.com",
+   "path": "templates/medical/fonts/Newsreader-var.ttf",
+   "sha256": "8a08d13f8a6c0d51be379a60af84f945f65369a67e509ee3c3bdcc421254d7c1",
+   "size": 451664
+  },
+  {
+   "site": "getknservices.com",
+   "path": "templates/medical/index.html",
+   "sha256": "7f9c797b681a01d6b4ebb972bc39183124fe9b881b42e5c497a3ffb563b8a4c8",
+   "size": 10221
+  },
+  {
+   "site": "getknservices.com",
+   "path": "templates/medical/medical-website-template.zip",
+   "sha256": "7707e6f7769fcfb96c1affa5ed967e0b3918d7ffa2c7fc671f93905932718c6d",
+   "size": 658491
+  },
+  {
+   "site": "getknservices.com",
+   "path": "templates/medical/script.js",
+   "sha256": "00f7991d88b0c80facff37a52f3984835bd6d925b3cc735fc6263a44ba0ee71a",
+   "size": 2467
+  },
+  {
+   "site": "getknservices.com",
+   "path": "templates/medical/style.css",
+   "sha256": "5943321113cfb579f14ffe12d5a32e61a818c868023269c48a7e5ccf4c41ae60",
+   "size": 20700
+  },
+  {
+   "site": "getknservices.com",
+   "path": "templates/plumber/fonts/PublicSans-var.ttf",
+   "sha256": "d75a7dc1a27eb9e336d5b33f55489d2ecb5621bf694d5c43b2415bce2ca830a8",
+   "size": 103316
+  },
+  {
+   "site": "getknservices.com",
+   "path": "templates/plumber/fonts/SchibstedGrotesk-var.ttf",
+   "sha256": "6ceeadf6be8e1fd7687011c7fa38ed0edd1abe967a0b73d97caec183552e823d",
+   "size": 176068
+  },
+  {
+   "site": "getknservices.com",
+   "path": "templates/plumber/index.html",
+   "sha256": "e7e64e3dbd5df9b4632b7e5a26dee0b55cdb9b44b492690a2ce484f5444e3d79",
+   "size": 7395
+  },
+  {
+   "site": "getknservices.com",
+   "path": "templates/plumber/plumber-website-template.zip",
+   "sha256": "ac4f48f8deba711bee586fc5b21ff26be2535b209a61780ffd51b59f2c81bdea",
+   "size": 155851
+  },
+  {
+   "site": "getknservices.com",
+   "path": "templates/plumber/script.js",
+   "sha256": "919c584c10e19a157048b23c52d1f99157d1850380bba8125ca98ddbc514512e",
+   "size": 4151
+  },
+  {
+   "site": "getknservices.com",
+   "path": "templates/plumber/style.css",
+   "sha256": "90f51bcf3f3fe486e57d1f03a4e7611cc8c2fa6e01c39703b3bf31be375d46d3",
+   "size": 19244
+  },
+  {
+   "site": "getknservices.com",
+   "path": "templates/restaurant/fonts/Archivo-var.ttf",
+   "sha256": "0e094a7d3c7c4c25cf1310c4b30014f1dae9332220b1c2c88f4fa996f0b05053",
+   "size": 658596
+  },
+  {
+   "site": "getknservices.com",
+   "path": "templates/restaurant/fonts/InstrumentSans-var.ttf",
+   "sha256": "b24f1812584816958afcf22e22d08e44318c5e51651e25d2438efdde389b33b1",
+   "size": 194336
+  },
+  {
+   "site": "getknservices.com",
+   "path": "templates/restaurant/index.html",
+   "sha256": "1b1bd3acfbf688f67e7d62b15d4052cbb851ca40f4702e05f35f4ab49938cca1",
+   "size": 8799
+  },
+  {
+   "site": "getknservices.com",
+   "path": "templates/restaurant/restaurant-website-template.zip",
+   "sha256": "04b90b7b29ab19bd1f375d6658be9991b69ea71bfc79ee9acf4544e37bf1b3a5",
+   "size": 381419
+  },
+  {
+   "site": "getknservices.com",
+   "path": "templates/restaurant/script.js",
+   "sha256": "20c6ae047458c43ce667ecd59bf32678bc03c705b1fac522a80604ae55514da2",
+   "size": 4708
+  },
+  {
+   "site": "getknservices.com",
+   "path": "templates/restaurant/style.css",
+   "sha256": "b94fb9ad4aad965b2a73cd0bfb5d509f374e6a47f2dfcc6b1bf0355eed330c74",
+   "size": 15122
+  },
+  {
+   "site": "getknservices.com",
+   "path": "templates/therapist/fonts/Figtree-var.ttf",
+   "sha256": "26ad3db9b31ff7dde67a91ff515d022d2f495cd506590699cf264f0bfe6fb714",
+   "size": 62712
+  },
+  {
+   "site": "getknservices.com",
+   "path": "templates/therapist/fonts/Fraunces-var.ttf",
+   "sha256": "177ff6c0f14e5550a3c624247cd1189611d4eb65d000b14944c63d967958abbb",
+   "size": 360440
+  },
+  {
+   "site": "getknservices.com",
+   "path": "templates/therapist/index.html",
+   "sha256": "97b2216d8c941ee040dae1ad926adf69375971475a1b24c95c95a9c2ac092d0d",
+   "size": 11962
+  },
+  {
+   "site": "getknservices.com",
+   "path": "templates/therapist/script.js",
+   "sha256": "2d5b55790a3bcae7a54027f8930a7514c6d32cdcf1a84b9b732127338e1c3818",
+   "size": 2499
+  },
+  {
+   "site": "getknservices.com",
+   "path": "templates/therapist/style.css",
+   "sha256": "dd700659ecf077aff772cef3dccf4c93e026dc62912031e184baae94cdb7f5d2",
+   "size": 19985
+  },
+  {
+   "site": "getknservices.com",
+   "path": "templates/therapist/therapist-website-template.zip",
+   "sha256": "e4b087191c7948e2f0dcdfdd080df9317ba6ffe24b4a394d386f3ff5451b5ef9",
+   "size": 297971
+  },
+  {
+   "site": "getknservices.com",
    "path": "terms.html",
    "sha256": "b733df15bc18b74d0bfc0256896c53d20b09a184db6ad0e40faa79eb5c5e4137",
    "size": 12035
@@ -1498,8 +1846,8 @@
   {
    "site": "getknservices.com",
    "path": "therapist-website-design.html",
-   "sha256": "e443224db8a73ff2653f283b5641b43ae726bba3b1ee4d6b0e5873847f65cb31",
-   "size": 24787
+   "sha256": "98fdb0dc7d5c0ca23d568e71f0159b3347e89004cbe4f2005f34524ac2bfb015",
+   "size": 24877
   },
   {
    "site": "getknservices.com",
