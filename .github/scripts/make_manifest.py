@@ -3,7 +3,7 @@ import hashlib, json, os, re, sys
 from pathlib import Path
 
 EXT = {"html", "htm", "css", "js", "mjs", "json", "xml", "txt", "svg", "png", "jpg", "jpeg", "webp", "avif", "gif", "ico",
-       "mp4", "webm", "woff", "woff2", "ttf", "otf", "pdf", "webmanifest", "map"}
+       "mp4", "webm", "woff", "woff2", "ttf", "otf", "pdf", "webmanifest", "map", "zip"}
 MAX = 80 * 1048576
 PATH_OK = re.compile(r"^[A-Za-z0-9_][A-Za-z0-9_.-]*(/[A-Za-z0-9_][A-Za-z0-9_.-]*)*$")
 root, files, bad = Path("deploy"), [], []
