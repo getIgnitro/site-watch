@@ -2,6 +2,15 @@
    The wall (canvas#stage) is the engine's. Everything here is motion-ready DOM. */
 
 
+/* Stand-in fonts sized to match the web fonts, so text does not reflow when they load. */
+@font-face { font-family: 'Archivo Fallback'; src: local('Arial Bold'), local('Arial-BoldMT'), local('Arimo Bold'), local('Liberation Sans Bold'), local('Roboto Bold'); font-weight: 100 900; font-stretch: 113% 125%; size-adjust: 131%; }
+@font-face { font-family: 'Archivo Fallback'; src: local('Arial Bold'), local('Arial-BoldMT'), local('Arimo Bold'), local('Liberation Sans Bold'), local('Roboto Bold'); font-weight: 100 900; font-stretch: 88% 112%; size-adjust: 105%; }
+@font-face { font-family: 'Archivo Fallback'; src: local('Arial Bold'), local('Arial-BoldMT'), local('Arimo Bold'), local('Liberation Sans Bold'), local('Roboto Bold'); font-weight: 100 900; font-stretch: 71% 87%; size-adjust: 80%; }
+@font-face { font-family: 'Archivo Fallback'; src: local('Arial Bold'), local('Arial-BoldMT'), local('Arimo Bold'), local('Liberation Sans Bold'), local('Roboto Bold'); font-weight: 100 900; font-stretch: 50% 70%; size-adjust: 69%; }
+@font-face { font-family: 'Instrument Sans Fallback'; src: local('Arial'), local('ArialMT'), local('Arimo'), local('Liberation Sans'), local('Roboto'); font-weight: 100 500; size-adjust: 102.5%; ascent-override: 94%; descent-override: 24%; line-gap-override: 0%; }
+@font-face { font-family: 'Instrument Sans Fallback'; src: local('Arial Bold'), local('Arial-BoldMT'), local('Arimo Bold'), local('Liberation Sans Bold'), local('Roboto Bold'); font-weight: 501 900; size-adjust: 97.2%; ascent-override: 94%; descent-override: 24%; line-gap-override: 0%; }
+@font-face { font-family: 'Instrument Serif Fallback'; src: local('Georgia'), local('Tinos'), local('Liberation Serif'), local('Noto Serif'); font-style: normal; size-adjust: 91%; }
+@font-face { font-family: 'Instrument Serif Fallback'; src: local('Georgia Italic'), local('Georgia-Italic'), local('Tinos Italic'), local('Liberation Serif Italic'), local('Noto Serif Italic'); font-style: italic; size-adjust: 79.2%; }
 :root {
   --ink: #0B0B0C;
   --ink-2: #161618;
@@ -14,9 +23,9 @@
   --bk-cream: #F4E9D6; --bk-crust: #4A2E17; --bk-terra: #C4532A; --bk-flour: #FFFDF8;
   --bb-green: #0E2A21; --bb-bone: #E8E0CC; --bb-brass: #C9A34E; --bb-black: #0A0A0A;
 
-  --f-display: 'Archivo', 'Arial Black', sans-serif;
-  --f-serif: 'Instrument Serif', Georgia, serif;
-  --f-body: 'Instrument Sans', 'Helvetica Neue', Arial, sans-serif;
+  --f-display: 'Archivo', 'Archivo Fallback', 'Arial Black', sans-serif;
+  --f-serif: 'Instrument Serif', 'Instrument Serif Fallback', Georgia, serif;
+  --f-body: 'Instrument Sans', 'Instrument Sans Fallback', 'Helvetica Neue', Arial, sans-serif;
   --f-mono: 'IBM Plex Mono', ui-monospace, Consolas, monospace;
   --f-fraunces: 'Fraunces', Georgia, serif;
   --f-shoulders: 'Big Shoulders Display', 'Arial Narrow', sans-serif;

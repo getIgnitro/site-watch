@@ -125,7 +125,7 @@ html { scroll-padding-top: var(--top); }
 .ph__t:hover { color: var(--paper); }
 .ph__t:focus-visible { outline: 2px solid var(--peri); outline-offset: 3px; }
 
-@keyframes ph-wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes ph-wipe { from { clip-path: inset(-.3em 100% -.3em -.2em); } to { clip-path: inset(-.3em -.2em -.3em -.2em); } }
 @keyframes ph-fill { to { transform: scaleX(1); } }
 /* build-in on load: CSS only, never waits for a script; the proof image is not hidden (it is the largest paint) */
 @media (prefers-reduced-motion: no-preference) {

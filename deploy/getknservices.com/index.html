@@ -23,9 +23,12 @@
 <meta name="twitter:image" content="https://getknservices.com/kn-share.jpg?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/archivo/v25/k3kQo8UDI-1M0wlSfdnoLg.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/instrumentsans/v4/pxiTypc9vsFDm051Uf6KVwgkfoSxQ0GsQv8ToedPibnr0SZe1Q.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/instrumentserif/v5/jizHRFtNs2ka5fXjeivQ4LroWlx-6zAjjH7M.woff2">
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Barlow+Semi+Condensed:wght@500;600;700&family=Big+Shoulders+Display:wght@600;800;900&family=DM+Mono:wght@400;500&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&family=IBM+Plex+Mono:wght@400;600&family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Barlow+Semi+Condensed:wght@500;600;700&family=Big+Shoulders+Display:wght@600;800;900&family=DM+Mono:wght@400;500&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&family=IBM+Plex+Mono:wght@400;600&family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap"></noscript>
-<link rel="stylesheet" href="css/site.css?v=1012">
+<link rel="stylesheet" href="css/site.css?v=1013">
 <link rel="stylesheet" href="css/packages.css?v=1005" media="print" onload="this.media=&#39;all&#39;"><noscript><link rel="stylesheet" href="css/packages.css?v=1005"></noscript>
 <link rel="stylesheet" href="css/plans.css?v=1005" media="print" onload="this.media=&#39;all&#39;"><noscript><link rel="stylesheet" href="css/plans.css?v=1005"></noscript>
 <link rel="stylesheet" href="css/samples2.css" media="print" onload="this.media=&#39;all&#39;"><noscript><link rel="stylesheet" href="css/samples2.css"></noscript>
@@ -111,10 +114,11 @@
         <span class="hl hl--1" aria-hidden="true">Watch it</span>
         <span class="hl hl--2" aria-hidden="true"><em>build.</em></span>
       </div>
+      <script>/* size the giant headline before first paint, same maths as fit() in js/main.js, so nothing below it jumps */(function(){try{var h=document.querySelector('.hero__h1');if(!h)return;var a=window.innerWidth-2*parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--m')||32),w=0,l=h.querySelectorAll('.hl');for(var i=0;i<l.length;i++){var r=document.createRange();r.selectNodeContents(l[i]);w=Math.max(w,r.getBoundingClientRect().width);}var f=parseFloat(getComputedStyle(h).fontSize);if(w>a*0.985)h.style.fontSize=Math.floor(f*(a*0.985)/w)+'px';}catch(e){}})();</script>
       <div class="hero__row">
         <p class="price js-snap">
           <span class="price__from">Website plans from</span>
-          <span class="price__big" aria-label="$499"><span class="cur">$</span><span class="js-roll" data-to="499"></span></span>
+          <span class="price__big" aria-label="$499"><span class="cur">$</span><span class="js-roll" data-to="499" aria-hidden="true"><span class="roll"><span class="roll__col" data-d="4"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span><span class="roll"><span class="roll__col" data-d="9"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span><span class="roll"><span class="roll__col" data-d="9"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span></span></span>
           <span class="price__rest"><b>once, or $99 a month.</b><span>Built and run for you.</span></span>
         </p>
         <div class="hero__side">
