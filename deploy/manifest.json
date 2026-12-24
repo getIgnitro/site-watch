@@ -1,5 +1,5 @@
 {
- "commit": "58fe6cb8f097f980b48d43b75b46ac073513758b",
+ "commit": "b63d59e50fc17c0179f8402a43aa94e99afd6325",
  "files": [
   {
    "site": "getignitro.com",
@@ -598,7 +598,7 @@
   {
    "site": "getknservices.com",
    "path": "about.html",
-   "sha256": "c200c5bd2ea330ba831a286cc4842e5945afd79d026081fda37a60abf93af9aa",
+   "sha256": "f1288a2137f4f52c0b175c85191e859fc2b40fc382f255d8a420c96982ad2d89",
    "size": 11779
   },
   {
@@ -1024,67 +1024,67 @@
   {
    "site": "getknservices.com",
    "path": "auto-repair-website-cost.html",
-   "sha256": "a915be4742b5b4f2b19b6415e22a08a9f93f700f057c163a2750c9ee452aa4c4",
+   "sha256": "c4131f8ca2ed550f0790022cb07cd9c4122d8230ff0cf7293c4aa671e17bb6d2",
    "size": 21601
   },
   {
    "site": "getknservices.com",
    "path": "auto-repair-website-study.html",
-   "sha256": "6eba4ddbb13ea633a6b39a0b2f67b3896e194a1585b27f4d4096ed9b314646a5",
+   "sha256": "f86b957d2b3d90c35524b29cae9283ef85dec6709adbb9528e11b1ed3785d40a",
    "size": 13192
   },
   {
    "site": "getknservices.com",
    "path": "blog/google-business-profile-or-website.html",
-   "sha256": "2e5b89925c5ecfd01410b09aacd0e77c6cc311a54439cb771c2b27b3e3215a5a",
+   "sha256": "07167b1164b36be629c57ac40345d968cce096d65bc55a47153cca8aa8e8dade",
    "size": 13335
   },
   {
    "site": "getknservices.com",
    "path": "blog/index.html",
-   "sha256": "b3b1e72fd3d9b6afc96962f7d88bb3b6bfb5d6779e1632d3ad51e8ca09746da7",
+   "sha256": "8fa7dbb2d285126dd30b8607266b28f6dd6cbdbfb1d52acb050df98941339631",
    "size": 17372
   },
   {
    "site": "getknservices.com",
    "path": "blog/pay-once-or-pay-monthly.html",
-   "sha256": "f8e516736f28d82f19c4d81e9ca2e82f80c0f2aaf51a1d13394ea8c5c3f44e79",
+   "sha256": "44d2cdcefd1e38e9caa1e10efa990b554a94ac41d438b5084b6c1883fb3bc1de",
    "size": 20596
   },
   {
    "site": "getknservices.com",
    "path": "blog/small-business-website-cost.html",
-   "sha256": "03422764ac2baaf44429e83ada033d58d81649c1c9275015400eb06d99d221fe",
+   "sha256": "faf8a4030b0d60536a42e8b2b06848266223dc9570017a53f82de2bbc3f6c82a",
    "size": 19988
   },
   {
    "site": "getknservices.com",
    "path": "blog/website-cost-per-month.html",
-   "sha256": "c9b8bc57f8f4ceb9d19405037238ae222e9f5c0594516595ff47ad206a035e4d",
+   "sha256": "f1d7040990dd10d3b5b9f7c4a260f9c195d9e410f910ba5232e55f6451c08a36",
    "size": 20476
   },
   {
    "site": "getknservices.com",
    "path": "blog/wix-or-hire-a-web-designer.html",
-   "sha256": "a3d4c790bb44718631829b40ae903caa7706bb78c486a58b542972c373a752da",
+   "sha256": "e732d8cc19bdb70beb8f667b173ea98ac0d7fcbf461819ae258442ade1088d58",
    "size": 15131
   },
   {
    "site": "getknservices.com",
    "path": "brief.html",
-   "sha256": "9b2d3f4ff323e22715257bf9d78dd14a6f9f8ba5c69d1a6e8a589bb691ab0df6",
+   "sha256": "40bc400ef4e4944aaf5951dfaa6133e4762863b02ce66ba5971eb642b3e97a1c",
    "size": 4270
   },
   {
    "site": "getknservices.com",
    "path": "contact.html",
-   "sha256": "1abb58f5a8957e3206df1893cf3111cf7b7a0b265613209bdcdf92e913ff179b",
+   "sha256": "351d872920e066849d995751b393cd4ca078d880da4630bbb4e97b87efa32feb",
    "size": 9926
   },
   {
    "site": "getknservices.com",
    "path": "contractor-website-design.html",
-   "sha256": "685e23c97b6177e9374f5707ba92380c0da0040c40634df35a3bd4fb10394f44",
+   "sha256": "0dda50a30db72e33a622b0853f18afc24037a479c14a204b8c8ad300b0d30eb2",
    "size": 25697
   },
   {
@@ -1174,13 +1174,13 @@
   {
    "site": "getknservices.com",
    "path": "custom-software.html",
-   "sha256": "32bcf8b4a537b6e44e0cd015408d69df15873b4c07df14e897d22ff3977b7232",
+   "sha256": "b24739d9d6b9aa008723140a418a599c67477c59826e03b6e8945e759869a9a0",
    "size": 17218
   },
   {
    "site": "getknservices.com",
    "path": "dental-website-cost.html",
-   "sha256": "70caa2435b94ff1f26de02a4529998526d3d6cc5718821abbd1b468063f38621",
+   "sha256": "e4839b01c6b80463ad2badc1efb00804bbf4106cf5474911a6ee49cd440750cc",
    "size": 19389
   },
   {
@@ -1198,43 +1198,43 @@
   {
    "site": "getknservices.com",
    "path": "free-contractor-website-template.html",
-   "sha256": "7de94bfa8b2f9782a67489cd98474aa014fc3ba35d9a033f42e6510e10e559ab",
+   "sha256": "c336390398c461422fd9db34b9828ffe032d261663922274eff46fdfa9a9a16b",
    "size": 10765
   },
   {
    "site": "getknservices.com",
    "path": "free-hvac-website-template.html",
-   "sha256": "dde538828a9d3421ffb0018a27c0358731d0b14d43dcbeb1677a1ed5593bbcae",
+   "sha256": "7621c9f6342e0aaaba81f341dea8ba90008d5d980ab2f29ce4e99f2b7943fedf",
    "size": 10752
   },
   {
    "site": "getknservices.com",
    "path": "free-medical-website-template.html",
-   "sha256": "6229ed266df2f4d2bd972db231bbc9dfbbccff3a3ccec56811ae6517fd6d5d7f",
+   "sha256": "693e3626c11b1987655bc6d6d934aedee919b191122f5c2f84f345b0f0e641bf",
    "size": 10818
   },
   {
    "site": "getknservices.com",
    "path": "free-plumber-website-template.html",
-   "sha256": "c59a0d623da39ea8c25378aea70cc430d2e1549564f3a88873f7ae19fb06c243",
+   "sha256": "359333c583ab723695cf86b6dfff1f0615cb265e8758e3a38cfd9653b48cd6f3",
    "size": 10820
   },
   {
    "site": "getknservices.com",
    "path": "free-restaurant-website-template.html",
-   "sha256": "a5f140a46e89241d168885ff5e61764c209c44b3e0c8ee194b3b173f170eb8ee",
+   "sha256": "8820f286d80f3419742efb969b3f9543a70688633a1ec7cdf725f6f4c348681a",
    "size": 10848
   },
   {
    "site": "getknservices.com",
    "path": "free-therapist-website-template.html",
-   "sha256": "0564677e2b7e5014e7968e25a67d3c6b7f7e172fdc7f5271775b5201ae186d41",
+   "sha256": "ae1d3cf1b903a13ef2422bcecef16d0f7d2ff18a9e89c69637874b0985576317",
    "size": 10729
   },
   {
    "site": "getknservices.com",
    "path": "free-website-templates.html",
-   "sha256": "c7f0b2eb531657cfe56d68e6a7e8c773041a1e0b7155c7f8354dc27aac4175dd",
+   "sha256": "2c6db5a01046080a8a0dae7d02d43082de3c2baedc043a4905c9f78e91f7f31d",
    "size": 12589
   },
   {
@@ -1246,13 +1246,13 @@
   {
    "site": "getknservices.com",
    "path": "hvac-website-design.html",
-   "sha256": "8fc3270922eaadd25174c7f0ce9419b9f02c6916f7674e18f05ffe7f96e7d983",
+   "sha256": "490cda21088f95897e5a5e8ce42f6ca19e214613276739475852c646db4bac58",
    "size": 25927
   },
   {
    "site": "getknservices.com",
    "path": "index.html",
-   "sha256": "3ab4d77dce442f9a67e321dd00f76c28e94fe6634013be5c27b3d5cbbf7a1b1c",
+   "sha256": "33baefe50fe9155e1f3b9b9043a9aa7f86a9c4b0c8e21e95c93e4d1b21f6bce0",
    "size": 53345
   },
   {
@@ -1420,43 +1420,43 @@
   {
    "site": "getknservices.com",
    "path": "medical-website-design.html",
-   "sha256": "a67a7153b2d60806a0978057dc0a0eea53e9697ef8a81a4a42257d5d78ab350e",
+   "sha256": "2db7b075ef33f18e8ebe54b2abc7cf7033098986a1fa7d86d0b05c0455943ea1",
    "size": 26360
   },
   {
    "site": "getknservices.com",
    "path": "online-store-website.html",
-   "sha256": "d78dbf554c39ed6b08d3a16a7236daf07442d64475243eec7b777cc0f5bdd368",
+   "sha256": "6ede22c9860f8f7d941d826ed94b44f5401b4ced36570197a1692be65c178177",
    "size": 18456
   },
   {
    "site": "getknservices.com",
    "path": "pay-monthly-websites.html",
-   "sha256": "230e3531a31837d80e3f237ee3447d4dd75b9fee1fb4fcccdf4bfc885c862eeb",
+   "sha256": "bb7be1837264827cd1252caa77b11b06889f7768c4eb000e2f9d11a0f7724583",
    "size": 24163
   },
   {
    "site": "getknservices.com",
    "path": "plumber-website-design.html",
-   "sha256": "c89a95e883e05f7e724e0ad6c16ec3926a877d848ae6506d443b68676accdfc0",
+   "sha256": "3bd815e71b534fe098e07cdbe83d00b575286344c26bb16bb31504a452bfba5f",
    "size": 27874
   },
   {
    "site": "getknservices.com",
    "path": "plumber-website-study.html",
-   "sha256": "96376aa5ae3a6b940377557b2073dc57165c88f79a63a49461e76fd249556f52",
+   "sha256": "6027c90a10c9815828758b622d54ebef0fa262ddc5435a3929326caef9c2ede8",
    "size": 14625
   },
   {
    "site": "getknservices.com",
    "path": "privacy.html",
-   "sha256": "c85f919633de443bca10b7112136dbd79ce1add1e9804c9eebc8aec35a645cd8",
+   "sha256": "345a0097e8afa3abce80fcdaf6d673e722d00a06ae6bbdff5e4bc6a65d9128a3",
    "size": 12529
   },
   {
    "site": "getknservices.com",
    "path": "restaurant-website-design.html",
-   "sha256": "d81e2b9ea3852ed0c31f9dd2ed444f5b343c444332e7bb60a9d596cc90f56d9b",
+   "sha256": "05b098645db4118b818728c0872cd8cc4317ff80f2477e8c5601790473523306",
    "size": 27793
   },
   {
@@ -1468,7 +1468,7 @@
   {
    "site": "getknservices.com",
    "path": "samples.html",
-   "sha256": "58ea6ea9694aec356149febf6cd87b61a19a001a0d5ee8e647e7c0e8fc1aa713",
+   "sha256": "d33baeb44048d61c92d61d9665f3c9d580814bbd35395fd0e32c874a627cfa2f",
    "size": 48040
   },
   {
@@ -1480,7 +1480,7 @@
   {
    "site": "getknservices.com",
    "path": "social-media.html",
-   "sha256": "8b834da055471017182be457822d8eb34bc51f36510dc0d45a7161c2b53f4354",
+   "sha256": "93d654f8383e537248951b79d1c1cd0707a468bc5acbee69562d30f19595b2ca",
    "size": 26066
   },
   {
@@ -1600,7 +1600,7 @@
   {
    "site": "getknservices.com",
    "path": "start.html",
-   "sha256": "a09b94c10ad34b3a1553bf8a6fab4dbc886756108d0dc54f290c7a6e49508c9a",
+   "sha256": "dc1f33c8e911cefa50c3949461e2c27375938140a9f2d515d99c07bc096fa0b7",
    "size": 21293
   },
   {
@@ -1834,25 +1834,25 @@
   {
    "site": "getknservices.com",
    "path": "terms.html",
-   "sha256": "ec66531cab648fa94dda1f21e707485e757ef5d700109763a0af4b7b92f14645",
+   "sha256": "c1b3cc932b85fb71f1f78edf865d702b42ab9de60a5fe293163f145f54be013e",
    "size": 12501
   },
   {
    "site": "getknservices.com",
    "path": "thanks.html",
-   "sha256": "82fe3397bfeec308a5febac5997922507ecd28f3a7a46b60a230d6293258b019",
+   "sha256": "156331a40ca9c9d170c190efe22bab07a249db1cbb464fcb2298cdadc304424a",
    "size": 9251
   },
   {
    "site": "getknservices.com",
    "path": "therapist-website-design.html",
-   "sha256": "c8f10c17d866e8e4a9b3cd08e96f5a42f46356a01274fcceec8afe8a30041de3",
+   "sha256": "b7fcc42668d1aac41baa54e2be4f58482eb6e96a8d44ef008f58d37619054dc5",
    "size": 25817
   },
   {
    "site": "getknservices.com",
    "path": "website-planning-guide.html",
-   "sha256": "d4393b1e4f4ba99c47cd59a62ebdfd00182c8b0c2dfa26b5b0e37cd3b2bb07b1",
+   "sha256": "4c405cbe1ef9ed779194857e47eb064934bab6af9dabd7344a9006d0068d0b53",
    "size": 18861
   },
   {
@@ -1864,7 +1864,7 @@
   {
    "site": "getknservices.com",
    "path": "website-scorecard.html",
-   "sha256": "8bc3db2b5bc7f1ebe03de1b79829db14c94990aa2ba7043c555cd3b1de626797",
+   "sha256": "27d7a846827082245fe59bbc1b9c743536946a9cd00629c5a80f0a7ab63a869a",
    "size": 26767
   },
   {
