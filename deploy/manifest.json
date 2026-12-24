@@ -1,5 +1,5 @@
 {
- "commit": "d95060d2fb35613d8ae8d03d48564278ac1ff846",
+ "commit": "74eed3f1036dea4611f2dd9b05a09db0910e2cb8",
  "files": [
   {
    "site": "getignitro.com",
@@ -172,8 +172,8 @@
   {
    "site": "getignitro.com",
    "path": "privacy-policy/index.html",
-   "sha256": "4eb228105d43f0a8119954ca4125c372f80ed5a6154b3ebd8ce63ac9ae21202a",
-   "size": 73059
+   "sha256": "29e05c90eb1f7a09b9c0ee6d097d85b80f7577109b22aaebebc9c56bf8c76b51",
+   "size": 44933
   },
   {
    "site": "getignitro.com",
