@@ -105,7 +105,7 @@
         <span class="hl hl--1" aria-hidden="true">Four shops.</span>
         <span class="hl hl--2" aria-hidden="true"><em>four websites.</em></span>
       </h1>
-      <script>/* size the giant headline before first paint, same maths as fit() in js/main.js, so nothing below it jumps */(function(){try{var h=document.querySelector('.hero__h1');if(!h)return;var a=window.innerWidth-2*parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--m')||32),w=0,l=h.querySelectorAll('.hl');for(var i=0;i<l.length;i++){var r=document.createRange();r.selectNodeContents(l[i]);w=Math.max(w,r.getBoundingClientRect().width);}var f=parseFloat(getComputedStyle(h).fontSize);if(w>a*0.985)h.style.fontSize=Math.floor(f*(a*0.985)/w)+'px';}catch(e){}})();</script>
+      <script>/* size the giant headline before first paint so nothing below it jumps. K = widest line width per 1px of font size in the real font (measured 24 Dec 2026); re-measure if the headline words change. Same result as fit() in js/main.js, without waiting for the font. */(function(){try{var K=8.8344,h=document.querySelector('.hero__h1');if(!h)return;var a=(window.innerWidth-2*parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--m')||32))*0.985,f=parseFloat(getComputedStyle(h).fontSize);if(f*K>a)h.style.fontSize=Math.floor(a/K)+'px';}catch(e){}})();</script>
       <div class="hero__row">
         <div class="hero__side">
           <p class="hero__sub js-snap">Fictional businesses, designed the way we design yours.</p>
