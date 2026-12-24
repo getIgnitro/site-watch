@@ -28,7 +28,7 @@
 <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/instrumentserif/v5/jizHRFtNs2ka5fXjeivQ4LroWlx-6zAjjH7M.woff2">
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Barlow+Semi+Condensed:wght@500;600;700&family=Big+Shoulders+Display:wght@600;800;900&family=DM+Mono:wght@400;500&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&family=IBM+Plex+Mono:wght@400;600&family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Barlow+Semi+Condensed:wght@500;600;700&family=Big+Shoulders+Display:wght@600;800;900&family=DM+Mono:wght@400;500&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&family=IBM+Plex+Mono:wght@400;600&family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap"></noscript>
-<link rel="stylesheet" href="css/site.css?v=1014">
+<link rel="stylesheet" href="css/site.css?v=1015">
 <link rel="stylesheet" href="css/packages.css?v=1005" media="print" onload="this.media=&#39;all&#39;"><noscript><link rel="stylesheet" href="css/packages.css?v=1005"></noscript>
 <link rel="stylesheet" href="css/plans.css?v=1005" media="print" onload="this.media=&#39;all&#39;"><noscript><link rel="stylesheet" href="css/plans.css?v=1005"></noscript>
 <link rel="stylesheet" href="css/samples2.css" media="print" onload="this.media=&#39;all&#39;"><noscript><link rel="stylesheet" href="css/samples2.css"></noscript>
@@ -72,7 +72,7 @@
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.3.11/dist/lenis.min.js"></script>
-<script type="module" src="js/main.js?v=1012"></script>
+<script type="module" src="js/main.js?v=1013"></script>
 <script defer src="js/track-config.js?v=3"></script>
 <script defer src="js/track.js?v=6"></script>
 <!-- seo-schema -->
@@ -110,11 +110,10 @@
     <!-- B1 HERO -->
     <section class="scene scene--hero" id="top" aria-labelledby="hero-h1">
       <p class="hero__fear js-snap">If customers can’t find you online, they find your competitor.</p>
-      <div class="hero__h1" role="img" aria-label="Watch it build.">
+      <div class="hero__h1" data-k="6.4013" style="--k:6.4013" role="img" aria-label="Watch it build.">
         <span class="hl hl--1" aria-hidden="true">Watch it</span>
         <span class="hl hl--2" aria-hidden="true"><em>build.</em></span>
       </div>
-      <script>/* size the giant headline before first paint so nothing below it jumps. K = widest line width per 1px of font size in the real font (measured 24 Dec 2026); re-measure if the headline words change. Same result as fit() in js/main.js, without waiting for the font. */(function(){try{var K=6.4013,h=document.querySelector('.hero__h1');if(!h)return;var a=(window.innerWidth-2*parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--m')||32))*0.985,f=parseFloat(getComputedStyle(h).fontSize);if(f*K>a)h.style.fontSize=Math.floor(a/K)+'px';}catch(e){}})();</script>
       <div class="hero__row">
         <p class="price js-snap">
           <span class="price__from">Website plans from</span>

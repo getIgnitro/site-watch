@@ -259,6 +259,7 @@ function fit() {
   [['.hero__h1', '.hl'], ['.end__h2', '.l']].forEach(([host, line]) => {
     const h = $(host, fin);
     h.style.fontSize = '';
+    if (h.dataset.k) return;   // fitted in css/site.css from --k: measuring here while a stand-in font shows gave another size
     const textW = (el) => { const rg = document.createRange(); rg.selectNodeContents(el); return rg.getBoundingClientRect().width; };
     const widest = Math.max(...$$(line, h).map(textW));
     const fs = parseFloat(getComputedStyle(h).fontSize);

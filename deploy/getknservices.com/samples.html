@@ -28,7 +28,7 @@
 <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/instrumentserif/v5/jizHRFtNs2ka5fXjeivQ4LroWlx-6zAjjH7M.woff2">
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Barlow+Semi+Condensed:wght@500;600;700&family=Big+Shoulders+Display:wght@600;800;900&family=DM+Mono:wght@400;500&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&family=IBM+Plex+Mono:wght@400;600&family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Barlow+Semi+Condensed:wght@500;600;700&family=Big+Shoulders+Display:wght@600;800;900&family=DM+Mono:wght@400;500&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&family=IBM+Plex+Mono:wght@400;600&family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap"></noscript>
-<link rel="stylesheet" href="css/site.css?v=1014">
+<link rel="stylesheet" href="css/site.css?v=1015">
 <link rel="stylesheet" href="css/packages.css?v=1005" media="print" onload="this.media=&#39;all&#39;"><noscript><link rel="stylesheet" href="css/packages.css?v=1005"></noscript>
 <link rel="stylesheet" href="css/samples2.css" media="print" onload="this.media=&#39;all&#39;"><noscript><link rel="stylesheet" href="css/samples2.css"></noscript>
 <link rel="stylesheet" href="css/s-bakery.css" media="print" onload="this.media=&#39;all&#39;"><noscript><link rel="stylesheet" href="css/s-bakery.css"></noscript>
@@ -49,7 +49,7 @@
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.3.11/dist/lenis.min.js"></script>
-<script type="module" src="js/main.js?v=1012"></script>
+<script type="module" src="js/main.js?v=1013"></script>
 <script defer src="js/track-config.js?v=3"></script>
 <script defer src="js/track.js?v=6"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "CollectionPage", "name": "Website examples: bakery, barbershop, auto repair, dental", "description": "Four sample websites for fictional small businesses, designed the way KN Services designs a customer's site.", "url": "https://getknservices.com/samples.html", "publisher": {"@type": "Organization", "name": "KN Services Group LLC", "url": "https://getknservices.com/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://getknservices.com/"}, {"@type": "ListItem", "position": 2, "name": "Website examples", "item": "https://getknservices.com/samples.html"}]}]}</script>
@@ -101,11 +101,10 @@
     <!-- S0 OPENING (chat 23): the four sample builds, moved here from the home page -->
     <section class="scene scene--hero" id="top" aria-labelledby="hero-h1">
       <p class="hero__fear js-snap">Sample builds</p>
-      <h1 class="hero__h1" id="hero-h1" aria-label="Four shops. Four websites.">
+      <h1 class="hero__h1" data-k="8.8344" style="--k:8.8344" id="hero-h1" aria-label="Four shops. Four websites.">
         <span class="hl hl--1" aria-hidden="true">Four shops.</span>
         <span class="hl hl--2" aria-hidden="true"><em>four websites.</em></span>
       </h1>
-      <script>/* size the giant headline before first paint so nothing below it jumps. K = widest line width per 1px of font size in the real font (measured 24 Dec 2026); re-measure if the headline words change. Same result as fit() in js/main.js, without waiting for the font. */(function(){try{var K=8.8344,h=document.querySelector('.hero__h1');if(!h)return;var a=(window.innerWidth-2*parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--m')||32))*0.985,f=parseFloat(getComputedStyle(h).fontSize);if(f*K>a)h.style.fontSize=Math.floor(a/K)+'px';}catch(e){}})();</script>
       <div class="hero__row">
         <div class="hero__side">
           <p class="hero__sub js-snap">Fictional businesses, designed the way we design yours.</p>
