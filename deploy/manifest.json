@@ -1,17 +1,17 @@
 {
- "commit": "8998a2bf3316d0dd20a24e84c49afe576fe2d830",
+ "commit": "d95060d2fb35613d8ae8d03d48564278ac1ff846",
  "files": [
   {
    "site": "getignitro.com",
    "path": "case-studies.html",
-   "sha256": "bcc9f14a3f2f100af4060e38cf261e88539c31ce0d2577452060d895d46711f9",
-   "size": 50170
+   "sha256": "403959e381ab3f8d33a31f084515f7c6b415db05922f3b9462999263ccacdbb6",
+   "size": 50042
   },
   {
    "site": "getignitro.com",
    "path": "index.html",
-   "sha256": "aaa86a4d11c55a4d870f11edf6191b5116c77d32a7e80411c87210b49a6b7d40",
-   "size": 84345
+   "sha256": "7a609382102b883208e1064db6ae193fda0ce2b4de7a28b5f1e7e3ef2751885f",
+   "size": 83790
   },
   {
    "site": "getignitro.com",
@@ -574,13 +574,13 @@
   {
    "site": "getignitro.com",
    "path": "review/sail-survey/index.html",
-   "sha256": "b274d04878a83d48bf4d3b7810f1b7b086c32ceb9da29bb6e9be82000dff893d",
-   "size": 183549
+   "sha256": "c295de9b5cef1fcc19d55bfb6e1b4f95e88f7d16afeb24a8683ef8347989e0cb",
+   "size": 183597
   },
   {
    "site": "getignitro.com",
    "path": "sitemap.xml",
-   "sha256": "5fea09bfdfccc58542b2e4a390525ec82aed05b048d986b0448b23a2ebbae27d",
+   "sha256": "29e63d60c61054d6009b62e4db72bac5e58a6f8c7291066cc86d92d66a1d2545",
    "size": 539
   },
   {
