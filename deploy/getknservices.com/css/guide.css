@@ -3,7 +3,7 @@
 
 /* Arial set to the width of Instrument Sans (measured 1.0316), so text does not re-wrap when the web font lands */
 @font-face { font-family: 'KN Body Fallback'; src: local('Arial'), local('Roboto'), local('Helvetica'); size-adjust: 103.2%; ascent-override: 94%; descent-override: 24%; line-gap-override: 0%; }
-.gd, .post { --f-body: 'Instrument Sans', 'KN Body Fallback', Arial, sans-serif; }
+.gd, .post { --f-body: 'Instrument Sans', 'Instrument Sans Fallback', 'KN Body Fallback', Arial, sans-serif; }
 .gd { --w: 1240px; color: var(--paper); }
 .gd__in { max-width: calc(var(--w) + 2 * var(--m)); margin: 0 auto; padding: 0 var(--m); }
 
