@@ -35,7 +35,8 @@ gsap.config({ nullTargetWarn: false });   // chat 23: shared selectors name scen
 const HAS = (k) => !!document.querySelector(`.scene--${k}`);
 const SAMPLE_KEYS = ['bakery', 'barber', 'garage', 'dental'].filter(HAS);
 const PK_KEYS = ['plans', 'social', 'software'].filter(HAS);
-const ORDER = ['hero', ...PK_KEYS, ...SAMPLE_KEYS, ...(HAS('more') ? ['more'] : []), 'end'];
+const ORDER = ['hero', ...PK_KEYS.flatMap((k) => (k === 'plans' && HAS('trade') ? [k, 'trade'] : [k])), ...SAMPLE_KEYS,   // 26 Dec: Pick your trade follows the plans
+  ...(HAS('more') ? ['more'] : []), 'end'];
 const SHORT = { bakery: 'bak', barber: 'bar', garage: 'gar', dental: 'den' };   // build zones: bak1 / bak2 ...
 const MQ = { bakery: 'A', barber: 'B', garage: 'C', dental: 'D' };              // marquee band before each sample
 
@@ -48,6 +49,7 @@ window.scrollTo(0, 0);
 const SCENE_DEFS = [
   { id: 'opening',  video: 'assets/scenes/opening.mp4', videoPhone: 'assets/scenes/m/opening.mp4',  poster: 'assets/scenes/opening.jpg',  color: '#0B0B0C', dim: 0.35 },
   { id: 'plans',    video: 'assets/scenes/opening.mp4', videoPhone: 'assets/scenes/m/opening.mp4',  poster: 'assets/scenes/opening.jpg',  color: '#0B0B0C', dim: 0.8 },
+  { id: 'trade',    video: 'assets/scenes/opening.mp4', videoPhone: 'assets/scenes/m/opening.mp4',  poster: 'assets/scenes/opening.jpg',  color: '#0B0B0C', dim: 0.8 },
   { id: 'social',   color: '#E4DDD0', dim: 0 },   // 5 Oct: warm stone ground (was periwinkle #9CBEFE); = --ground in site.css
   { id: 'software', video: 'assets/scenes/software.mp4', videoPhone: 'assets/scenes/m/software.mp4', poster: 'assets/scenes/software.jpg', color: '#0B0B0C', dim: 0.55 },
   { id: 'bakery',   video: 'assets/scenes/bakery.mp4', videoPhone: 'assets/scenes/m/bakery.mp4',   poster: 'assets/scenes/bakery.jpg',   color: '#4A2E17', dim: 0.30 },
@@ -77,8 +79,8 @@ let SEG, FLIPS, FLIP_AT, FI, HOLD, TOTAL, Z, REST, PLAN_REST, SOC_R, BUILD_R, PA
 // Hold lengths (vh) and the flip INTO each scene [style, vh]. Home today: hero > rows > plans > diagonal >
 // social > radial > software > diagonal > bakery > rows > more > diagonal > end. Samples page: hero > diagonal >
 // bakery > rows > barber > diagonal > garage > rows > dental > diagonal > end (the sample flips as they were).
-const HOLD_VH = { hero: 30, plans: 260, social: 140, software: 140, bakery: 150, barber: 150, garage: 150, dental: 150, more: 140, end: 50 };
-const FLIP_IN = { plans: ['rows', 50], social: ['diagonal', 70], software: ['radial', 70], bakery: ['diagonal', 80], barber: ['rows', 80],
+const HOLD_VH = { hero: 30, plans: 260, trade: 140, social: 140, software: 140, bakery: 150, barber: 150, garage: 150, dental: 150, more: 140, end: 50 };
+const FLIP_IN = { plans: ['rows', 50], trade: ['radial', 70], social: ['diagonal', 70], software: ['radial', 70], bakery: ['diagonal', 80], barber: ['rows', 80],
   garage: ['diagonal', 80], dental: ['rows', 80], more: ['rows', 80], end: ['diagonal', 50] };
 function script(len = {}) {
   SEG = [];
@@ -91,7 +93,7 @@ function script(len = {}) {
   }
   // Build zones: content builds once its flip is half done and leaves as the next flip starts.
   Z = { heroOut: FLIP_AT[0][0] - 4, end: mid(FI.end) };
-  [...PK_KEYS, 'more'].forEach((k) => { if (HOLD[k]) Z[k] = [mid(FI[k]), FLIP_AT[FI[k] + 1][0] + 2]; });
+  [...PK_KEYS, 'trade', 'more'].forEach((k) => { if (HOLD[k]) Z[k] = [mid(FI[k]), FLIP_AT[FI[k] + 1][0] + 2]; });
   SAMPLE_KEYS.forEach((k) => {
     const f = FI[k], s = SHORT[k];
     Z['mq' + MQ[k]] = [FLIP_AT[f][0] - 4, FLIP_AT[f][1] - 14];
@@ -103,7 +105,7 @@ function script(len = {}) {
   // Resting positions (vh) for the nav links and the shot list.
   REST = { top: 0, end: TOTAL };
   if (HOLD.plans) REST.plans = PLAN_REST[0];
-  ['social', 'software', 'more'].forEach((k) => { if (HOLD[k]) REST[k] = HOLD[k][0] + 70; });
+  ['trade', 'social', 'software', 'more'].forEach((k) => { if (HOLD[k]) REST[k] = HOLD[k][0] + 70; });
   SAMPLE_KEYS.forEach((k) => { REST[k] = HOLD[k][0] + 110; });
   // Header and ground ranges: the stone social screen, the slim build bar over the samples, the paper from
   // the light dental room (or the end panel) on.
@@ -297,15 +299,14 @@ function fitPackages() {
 const PK = '.scene--plans, .scene--social, .scene--software';
 function initialStates() {
   gsap.set('.logo', { opacity: 0 });
-  hideSnap('.bar__nav, .bar__right .pill, .bar__right .btn', RM);
   gsap.set('.bar__build', { autoAlpha: 0 });
   gsap.set('.bar__bg', { scaleY: 0 });
   if (RM) gsap.set('.hero__h1', { autoAlpha: 0 });
   else if (!FAST) gsap.set('.ch', { clipPath: 'inset(0% 100% 0% 0%)' });
   if (!FAST) hideSnap('.scene--hero .js-snap', RM);
   setRolls('.scene--hero', FAST || RM);
-  gsap.set([...PK_KEYS, ...SAMPLE_KEYS, 'more', 'end'].filter(HAS).map((k) => `.scene--${k}`).concat('.marquee').join(', '), { autoAlpha: 0 });
-  hideSnap('.scene--more .js-snap', RM);
+  gsap.set([...PK_KEYS, 'trade', ...SAMPLE_KEYS, 'more', 'end'].filter(HAS).map((k) => `.scene--${k}`).concat('.marquee').join(', '), { autoAlpha: 0 });
+  hideSnap('.scene--more .js-snap, .scene--trade .js-snap', RM);
   hideSnap(`.scene--plans .js-snap, .scene--plans .js-c, .scene--social .js-snap, .scene--social .js-c, .scene--software .js-snap, .scene--software .js-c`, RM);
   gsap.set('.card__tiles i, .tiles i', { opacity: RM ? 1 : 0 });
   gsap.set('.reel__tiles i', { opacity: RM ? 0 : 1 });
@@ -400,8 +401,6 @@ function runIntro(stage) {
     const rect = new DOMRect(r.left, r.top, r.width || 64, r.height || 30);
     const heroTl = gsap.timeline({ paused: true });
     heroBuild(heroTl);
-    const barTl = gsap.timeline({ paused: true });
-    snapIn(barTl, '.bar__nav, .bar__right .pill, .bar__right .btn', 0, { d: 0.1, st: 0.07, rm: RM });
 
     let wallDone = false, typeDone = false, live = false, ended = false, logged = 0;
     const order = () => {
@@ -413,7 +412,7 @@ function runIntro(stage) {
     };
     const showLogo = () => gsap.set('.logo--paper', { opacity: 1 });
     heroTl.eventCallback('onComplete', () => { typeDone = true; order(); });
-    stage.on('logo-done', () => { showLogo(); barTl.play(); });
+    stage.on('logo-done', () => { showLogo(); });
     stage.on('wall-start', () => heroTl.play());
     stage.on('wall-done', () => { wallDone = true; order(); });
 
@@ -423,7 +422,7 @@ function runIntro(stage) {
     const finish = () => {
       if (ended) return;
       ended = true; live = true; off();
-      heroTl.progress(1); barTl.progress(1); showLogo();
+      heroTl.progress(1); showLogo();
       order();
       resolve();
     };
@@ -550,6 +549,12 @@ function moreTl() {
   snapIn(tl, '.scene--more .js-snap', 0, { d: 0.07, st: 0.05, rm: RM });
   return tl;
 }
+function tradeTl() {
+  const tl = T();
+  showScene(tl, '.scene--trade');
+  snapIn(tl, '.scene--trade .js-snap', 0, { d: 0.07, st: 0.05, rm: RM });
+  return tl;
+}
 function endTl() {
   const tl = T();
   showScene(tl, '.scene--end');
@@ -589,7 +594,7 @@ function buildScroll(stage) {
   }
   ScrollTrigger.create({ animation: tl, trigger: '#track', start: 0, end: () => ScrollTrigger.maxScroll(window), scrub: RM ? true : 0.5 });
 
-  const SCENE_TL = { plans: plansTl, social: socialTl, software: softwareTl, more: moreTl };
+  const SCENE_TL = { plans: plansTl, social: socialTl, software: softwareTl, trade: tradeTl, more: moreTl };
   const zones = [{ tl: heroOutTl(), on: (t) => t >= Z.heroOut, back: 1.6 }];
   ORDER.forEach((k) => {
     if (SCENE_TL[k]) zones.push({ tl: SCENE_TL[k](), on: (t) => inRange(t, Z[k]), back: 2.4 });
@@ -648,7 +653,6 @@ function setMode(m) {
   html.dataset.mode = m;
   const d = RM ? 0 : 0.26;
   gsap.to('.bar__bg', { scaleY: m === 'build' ? 1 : 0, duration: d, ease: 'steps(4)', overwrite: true });
-  gsap.to('.bar__nav', { clipPath: m === 'build' ? 'inset(0% 0% 0% 100%)' : 'inset(0% 0% 0% 0%)', duration: d, ease: 'steps(4)', overwrite: true });
   gsap.to('.logo--ink', { opacity: m === 'ink' ? 1 : 0, duration: d, ease: 'steps(2)', overwrite: true });
   gsap.to('.logo--paper', { opacity: m === 'ink' ? 0 : 1, duration: d, ease: 'steps(2)', overwrite: true });
 }
@@ -694,6 +698,7 @@ function createStepper() {
       PLAN_REST.forEach((t, i) => add(`Website plans: ${PLAN_NAMES[i]}`, 'plans', t, { sub: i > 0, plan: i }));
       if (HOLD.social) add('Social media', 'social', REST.social);
     }
+    if (HOLD.trade) { L.splice(L.findIndex((s) => s.scene === 'social'), 0, { name: 'Pick your trade', scene: 'trade', t: REST.trade }); }
     if (HOLD.software) add('Software', 'software', REST.software);
     SAMPLE_KEYS.forEach((k) => add(`Sample build: ${k}`, k, REST[k]));
     if (HOLD.more) add('More sample builds', 'more', REST.more);

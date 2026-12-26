@@ -28,7 +28,7 @@
 <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/instrumentserif/v5/jizHRFtNs2ka5fXjeivQ4LroWlx-6zAjjH7M.woff2">
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Barlow+Semi+Condensed:wght@500;600;700&family=Big+Shoulders+Display:wght@600;800;900&family=DM+Mono:wght@400;500&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&family=IBM+Plex+Mono:wght@400;600&family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Barlow+Semi+Condensed:wght@500;600;700&family=Big+Shoulders+Display:wght@600;800;900&family=DM+Mono:wght@400;500&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&family=IBM+Plex+Mono:wght@400;600&family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap"></noscript>
-<link rel="stylesheet" href="css/site.css?v=1016">
+<link rel="stylesheet" href="css/site.css?v=1017">
 <link rel="stylesheet" href="css/packages.css?v=1005" media="print" onload="this.media=&#39;all&#39;"><noscript><link rel="stylesheet" href="css/packages.css?v=1005"></noscript>
 <link rel="stylesheet" href="css/plans.css?v=1005" media="print" onload="this.media=&#39;all&#39;"><noscript><link rel="stylesheet" href="css/plans.css?v=1005"></noscript>
 <link rel="stylesheet" href="css/samples2.css" media="print" onload="this.media=&#39;all&#39;"><noscript><link rel="stylesheet" href="css/samples2.css"></noscript>
@@ -57,6 +57,36 @@
   .mo__u { display: none; }
   .mo__btn.btn--xl { height: 52px; padding: 0 18px; font-size: 16px; }
 }
+/* 26 Dec 2026: Pick your trade, with the free tools band at its foot. Written here, not in a late sheet, like the screen above. */
+.scene--trade { color: var(--paper); padding: calc(var(--bar-h) + clamp(12px, 2.4vh, 30px)) var(--m) clamp(16px, 3.2vh, 36px); display: flex; flex-direction: column; gap: clamp(14px, 2.6vh, 30px); }
+.tr__h { font-family: var(--f-display); font-weight: 900; font-stretch: 125%; text-transform: uppercase; letter-spacing: -0.02em; line-height: .86; font-size: clamp(36px, 4.4vw, 96px); margin: 0; align-self: flex-start; }
+.tr__h em { font-family: var(--f-serif); font-style: italic; font-weight: 400; text-transform: lowercase; font-stretch: 100%; letter-spacing: -0.01em; font-size: 1.12em; line-height: .7; }
+.tr__grid { flex: 1 1 0; min-height: 0; display: grid; grid-template: repeat(2, minmax(0, 1fr)) / repeat(3, minmax(0, 1fr)); gap: clamp(10px, .75vw, 16px); }
+.tr__grid li { min-height: 0; }
+.tr__grid a { display: flex; flex-direction: column; height: 100%; color: inherit; text-decoration: none; background: var(--ink-2); box-shadow: inset 0 0 0 1px rgba(243,238,228,.24); }
+.tr__p { flex: 1 1 0; min-height: 0; overflow: hidden; margin: 1px 1px 0; }
+.tr__p img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: left top; }
+html:not([data-state="live"]) .tr__p img { display: none; }   /* the pictures load after the first screen is up */
+.tr__n { flex: none; display: flex; align-items: center; justify-content: space-between; padding: clamp(10px, 1.7vh, 20px) clamp(14px, 1.3vw, 26px); font-family: var(--f-display); font-weight: 900; font-stretch: 125%; text-transform: uppercase; letter-spacing: -0.01em; line-height: 1; font-size: clamp(20px, 1.8vw, 36px); transition: background .2s steps(4, end), color .2s steps(4, end); }
+.tr__n::after { content: ''; flex: none; width: .36em; height: .36em; background: var(--peri); }
+.tr__grid a:hover .tr__n, .tr__grid a:focus-visible .tr__n { background: var(--paper); color: var(--ink); }
+.tr__grid a:focus-visible, .tr__tools a:focus-visible { outline: 3px solid var(--peri); outline-offset: -3px; }
+.tr__band { flex: none; display: flex; align-items: stretch; background: var(--paper); color: var(--ink); --blk: var(--ink); }
+.tr__bh { flex: none; display: flex; align-items: center; margin: 0; padding: 0 clamp(18px, 2.4vw, 48px) 0 clamp(14px, 1.3vw, 26px); font-family: var(--f-display); font-weight: 900; font-stretch: 125%; text-transform: uppercase; letter-spacing: -0.01em; line-height: 1; font-size: clamp(20px, 1.8vw, 36px); color: var(--peri-deep); }
+.tr__tools { flex: 1 1 auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.tr__tools a { display: flex; align-items: center; height: clamp(60px, 9vh, 96px); padding: 0 clamp(12px, 1.3vw, 26px); font: 600 clamp(16px, 1.36vw, 28px)/1.15 var(--f-body); text-decoration: none; box-shadow: inset 2px 0 0 rgba(11,11,12,.2); transition: background .2s steps(4, end), color .2s steps(4, end); }
+.tr__tools a:hover, .tr__tools a:focus-visible { background: var(--ink); color: var(--paper); }
+@media (max-width: 700px) {
+  .scene--trade { padding: calc(var(--bar-h) + 12px) var(--m) 18px; gap: 14px; }
+  .tr__h { font-size: 9.4vw; }
+  .tr__grid { grid-template: repeat(3, minmax(0, 1fr)) / repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .tr__n { padding: 10px 12px; font-size: min(16px, 4.1vw); }
+  .tr__n::after { display: none; }
+  .tr__band { display: block; }
+  .tr__bh { padding: 14px 14px 8px; font-size: 20px; }
+  .tr__tools { grid-template-columns: minmax(0, 1fr); }
+  .tr__tools a { height: 46px; padding: 0 14px; font-size: 17px; box-shadow: inset 0 1px 0 rgba(11,11,12,.2); }
+}
 </style>
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -72,11 +102,14 @@
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.3.11/dist/lenis.min.js"></script>
-<script type="module" src="js/main.js?v=1013"></script>
+<script type="module" src="js/main.js?v=1014"></script>
 <script defer src="js/track-config.js?v=3"></script>
 <script defer src="js/track.js?v=6"></script>
 <!-- seo-schema -->
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://getknservices.com/#org", "name": "KN Services Group LLC", "sameAs": ["https://www.facebook.com/getknservices", "https://www.instagram.com/getknservices/", "https://www.linkedin.com/company/getknservices/"], "alternateName": "KN Services Group", "url": "https://getknservices.com/", "logo": "https://getknservices.com/apple-touch-icon.png", "image": "https://getknservices.com/kn-share.jpg", "email": "hello@getknservices.com", "priceRange": "$$", "description": "KN Services Group builds and runs websites, social media and custom software at a fixed price.", "address": {"@type": "PostalAddress", "addressRegion": "WY", "addressCountry": "US"}, "areaServed": {"@type": "Country", "name": "United States"}, "contactPoint": {"@type": "ContactPoint", "email": "hello@getknservices.com", "contactType": "sales", "availableLanguage": "English"}}, {"@type": "WebSite", "@id": "https://getknservices.com/#website", "url": "https://getknservices.com/", "name": "KN Services Group", "publisher": {"@id": "https://getknservices.com/#org"}}]}</script>
+<noscript><style>.mn__d:hover > .mn__s, .mn__d:focus-within > .mn__s { display: block; } @media (max-width: 980px) { .mn:hover .mn__l, .mn:focus-within .mn__l, .mn .mn__s { display: block; } }</style></noscript>
+<script defer src="js/ref.js?v=1"></script>
+<script defer src="js/menu.js?v=1"></script>
 </head>
 <body>
 
@@ -91,8 +124,30 @@
       <img class="logo logo--paper" src="assets/logo/kn-build-mark.svg" alt="KN Services" width="64" height="30">
       <img class="logo logo--ink" src="assets/logo/kn-build-mark-ink.svg" alt="" aria-hidden="true" width="64" height="30">
     </a>
-    <nav class="bar__nav js-snap" aria-label="Main">
-      <a href="#plans">Websites</a><a href="#social">Social media</a><a href="#software">Software</a><a href="samples.html">Work</a><a href="contact.html">Contact</a>
+    <nav class="mn" aria-label="Main">
+      <button class="mn__btn" type="button" aria-expanded="false" aria-controls="mn-list"><span class="mn__i" aria-hidden="true"></span><span class="mn__w">Menu</span></button>
+      <ul class="mn__l" id="mn-list">
+        <li><a href="/website-plans.html">Websites</a></li>
+        <li><a href="/social-media.html">Social media</a></li>
+        <li><a href="/custom-software.html">Software</a></li>
+        <li class="mn__d"><button type="button" aria-expanded="false" aria-controls="mn-trade">Your trade</button>
+          <ul class="mn__s" id="mn-trade">
+            <li><a href="/restaurant-website-design.html">Restaurant</a></li>
+            <li><a href="/contractor-website-design.html">Contractor</a></li>
+            <li><a href="/hvac-website-design.html">HVAC</a></li>
+            <li><a href="/plumber-website-design.html">Plumber</a></li>
+            <li><a href="/medical-website-design.html">Medical</a></li>
+            <li><a href="/therapist-website-design.html">Therapist</a></li>
+          </ul></li>
+        <li class="mn__d"><button type="button" aria-expanded="false" aria-controls="mn-tools">Free tools</button>
+          <ul class="mn__s" id="mn-tools">
+            <li><a href="/website-scorecard.html">Website scorecard</a></li>
+            <li><a href="/free-website-templates.html">Free website templates</a></li>
+            <li><a href="/website-planning-guide.html">Website planning guide</a></li>
+          </ul></li>
+        <li><a href="/website-plans.html#plans">Prices</a></li>
+        <li><a href="/contact.html">Contact</a></li>
+      </ul>
     </nav>
     <div class="bar__build bar__build--1 mono" aria-hidden="true">
       <span class="bar__chap">Sample build</span>
@@ -100,8 +155,7 @@
       <span class="bar__tag">Sample design</span>
     </div>
     <div class="bar__right">
-      <a class="pill js-snap" href="#plans" data-cursor="click"><span><span class="pl">Pay once</span><span class="pl-m">Once</span> or monthly</span></a>
-      <a class="btn btn--bar js-snap" href="#plans" data-cursor="click">Start now</a>
+      <a class="btn btn--bar btn--line" href="#plans" data-cursor="click">Start now</a>
     </div>
   </header>
 
@@ -224,6 +278,27 @@
           </div>
           <i class="pv__placer" aria-hidden="true"></i>
         </figure>
+      </div>
+    </section>
+
+    <!-- T PICK YOUR TRADE + FREE TOOLS BAND (26 Dec 2026): the six trade pages and the three free things -->
+    <section class="scene scene--trade" id="trade" aria-labelledby="trade-h">
+      <h2 class="tr__h js-snap" id="trade-h">Pick your <em>trade.</em></h2>
+      <ul class="tr__grid" aria-label="Website pages by trade">
+        <li class="js-snap"><a href="/restaurant-website-design.html"><span class="tr__p"><img src="/assets/proof/restaurant-720.webp" width="720" height="432" loading="lazy" decoding="async" alt="Sample restaurant website"></span><span class="tr__n">Restaurant</span></a></li>
+        <li class="js-snap"><a href="/contractor-website-design.html"><span class="tr__p"><img src="/assets/proof/contractor-720.webp" width="720" height="432" loading="lazy" decoding="async" alt="Sample contractor website"></span><span class="tr__n">Contractor</span></a></li>
+        <li class="js-snap"><a href="/hvac-website-design.html"><span class="tr__p"><img src="/assets/proof/hvac-720.webp" width="720" height="432" loading="lazy" decoding="async" alt="Sample HVAC website"></span><span class="tr__n">HVAC</span></a></li>
+        <li class="js-snap"><a href="/plumber-website-design.html"><span class="tr__p"><img src="/assets/proof/plumber-720.webp" width="720" height="432" loading="lazy" decoding="async" alt="Sample plumber website"></span><span class="tr__n">Plumber</span></a></li>
+        <li class="js-snap"><a href="/medical-website-design.html"><span class="tr__p"><img src="/assets/proof/medical-720.webp" width="720" height="432" loading="lazy" decoding="async" alt="Sample medical website"></span><span class="tr__n">Medical</span></a></li>
+        <li class="js-snap"><a href="/therapist-website-design.html"><span class="tr__p"><img src="/assets/proof/therapist-720.webp" width="720" height="432" loading="lazy" decoding="async" alt="Sample therapist website"></span><span class="tr__n">Therapist</span></a></li>
+      </ul>
+      <div class="tr__band js-snap">
+        <h3 class="tr__bh" id="tools-h">Free tools</h3>
+        <ul class="tr__tools" aria-labelledby="tools-h">
+          <li><a href="/website-scorecard.html">Website scorecard</a></li>
+          <li><a href="/free-website-templates.html">Free website templates</a></li>
+          <li><a href="/website-planning-guide.html">Website planning guide</a></li>
+        </ul>
       </div>
     </section>
 
@@ -417,6 +492,8 @@
           <a class="btn btn--xl btn--ink js-e" href="https://wa.me/13074359384" target="_blank" rel="noopener" data-cursor="click">Chat now</a>
         </div>
         <p class="end__rf js-e">Don't like your first draft? <b>Full refund</b> within 5 days, on Launch, Business and Pro website plans. <a href="terms.html#first-draft-refund">Refund terms</a></p>
+        <p class="end__legal end__more js-e"><span>Your trade</span><a href="/restaurant-website-design.html">Restaurant</a><a href="/contractor-website-design.html">Contractor</a><a href="/hvac-website-design.html">HVAC</a><a href="/plumber-website-design.html">Plumber</a><a href="/medical-website-design.html">Medical</a><a href="/therapist-website-design.html">Therapist</a></p>
+        <p class="end__legal end__more js-e"><span>Free tools</span><a href="/website-scorecard.html">Website scorecard</a><a href="/free-website-templates.html">Free website templates</a><a href="/website-planning-guide.html">Website planning guide</a></p>
         <p class="end__legal js-e"><span>KN Services Group LLC</span><a href="pay-monthly-websites.html">Pay monthly websites</a><a href="/blog/">Website cost guides</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="https://www.facebook.com/getknservices" target="_blank" rel="noopener me">Facebook</a><a href="https://www.instagram.com/getknservices/" target="_blank" rel="noopener me">Instagram</a><a href="https://www.linkedin.com/company/getknservices/" target="_blank" rel="noopener me">LinkedIn</a><a href="mailto:hello@getknservices.com">hello@getknservices.com</a></p>
       </div>
     </section>

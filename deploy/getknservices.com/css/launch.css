@@ -15,6 +15,10 @@ button.btn { border: 0; cursor: pointer; font-family: var(--f-body); }
 .cb + .ft, .ok + .ft { margin-top: 0; }
 .ft__name { font: 600 var(--rd)/1.2 var(--f-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--paper); }
 .ft__links { display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 0 0 0 auto; padding: 0; list-style: none; }
+/* 26 Dec 2026: the trade pages and the free things, two short rows under the main links */
+.ft__more { flex: 0 0 100%; display: flex; flex-wrap: wrap; gap: 14px 64px; }
+.ft__g { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 22px; margin: 0; padding: 0; list-style: none; }
+.ft__g li:first-child { color: var(--paper); font-weight: 700; }
 .ft__rf { flex: 0 0 100%; margin: 0; }
 .ft__rf b { color: var(--paper); font-weight: 700; }
 .ft__rf a { white-space: nowrap; }
@@ -115,7 +119,7 @@ button.btn { border: 0; cursor: pointer; font-family: var(--f-body); }
   .fm { grid-template-columns: minmax(0, 1fr); }
   .ft { flex-direction: column; align-items: flex-start; }
   .ft__links { margin-left: 0; }
-  .ft__rf { flex: none; }
+  .ft__rf, .ft__more { flex: none; }
   .pk__price { font-size: 44px; }
   .or .btn--xl, .fm__send .btn { width: 100%; }
 }

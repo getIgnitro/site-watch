@@ -28,7 +28,7 @@
 <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/instrumentserif/v5/jizHRFtNs2ka5fXjeivQ4LroWlx-6zAjjH7M.woff2">
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Barlow+Semi+Condensed:wght@500;600;700&family=Big+Shoulders+Display:wght@600;800;900&family=DM+Mono:wght@400;500&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&family=IBM+Plex+Mono:wght@400;600&family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Barlow+Semi+Condensed:wght@500;600;700&family=Big+Shoulders+Display:wght@600;800;900&family=DM+Mono:wght@400;500&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&family=IBM+Plex+Mono:wght@400;600&family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap"></noscript>
-<link rel="stylesheet" href="css/site.css?v=1016">
+<link rel="stylesheet" href="css/site.css?v=1017">
 <link rel="stylesheet" href="css/packages.css?v=1005" media="print" onload="this.media=&#39;all&#39;"><noscript><link rel="stylesheet" href="css/packages.css?v=1005"></noscript>
 <link rel="stylesheet" href="css/samples2.css" media="print" onload="this.media=&#39;all&#39;"><noscript><link rel="stylesheet" href="css/samples2.css"></noscript>
 <link rel="stylesheet" href="css/s-bakery.css" media="print" onload="this.media=&#39;all&#39;"><noscript><link rel="stylesheet" href="css/s-bakery.css"></noscript>
@@ -49,10 +49,13 @@
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.3.11/dist/lenis.min.js"></script>
-<script type="module" src="js/main.js?v=1013"></script>
+<script type="module" src="js/main.js?v=1014"></script>
 <script defer src="js/track-config.js?v=3"></script>
 <script defer src="js/track.js?v=6"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "CollectionPage", "name": "Website examples: bakery, barbershop, auto repair, dental", "description": "Four sample websites for fictional small businesses, designed the way KN Services designs a customer's site.", "url": "https://getknservices.com/samples.html", "publisher": {"@type": "Organization", "name": "KN Services Group LLC", "url": "https://getknservices.com/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://getknservices.com/"}, {"@type": "ListItem", "position": 2, "name": "Website examples", "item": "https://getknservices.com/samples.html"}]}]}</script>
+<noscript><style>.mn__d:hover > .mn__s, .mn__d:focus-within > .mn__s { display: block; } @media (max-width: 980px) { .mn:hover .mn__l, .mn:focus-within .mn__l, .mn .mn__s { display: block; } }</style></noscript>
+<script defer src="js/ref.js?v=1"></script>
+<script defer src="js/menu.js?v=1"></script>
 </head>
 <body>
 
@@ -67,8 +70,30 @@
       <img class="logo logo--paper" src="assets/logo/kn-build-mark.svg" alt="KN Services" width="64" height="30">
       <img class="logo logo--ink" src="assets/logo/kn-build-mark-ink.svg" alt="" aria-hidden="true" width="64" height="30">
     </a>
-    <nav class="bar__nav js-snap" aria-label="Main">
-      <a href="website-plans.html">Websites</a><a href="social-media.html">Social media</a><a href="/#software">Software</a><a href="samples.html" aria-current="page">Work</a><a href="contact.html">Contact</a>
+    <nav class="mn" aria-label="Main">
+      <button class="mn__btn" type="button" aria-expanded="false" aria-controls="mn-list"><span class="mn__i" aria-hidden="true"></span><span class="mn__w">Menu</span></button>
+      <ul class="mn__l" id="mn-list">
+        <li><a class="is-here" href="/website-plans.html">Websites</a></li>
+        <li><a href="/social-media.html">Social media</a></li>
+        <li><a href="/custom-software.html">Software</a></li>
+        <li class="mn__d"><button type="button" aria-expanded="false" aria-controls="mn-trade">Your trade</button>
+          <ul class="mn__s" id="mn-trade">
+            <li><a href="/restaurant-website-design.html">Restaurant</a></li>
+            <li><a href="/contractor-website-design.html">Contractor</a></li>
+            <li><a href="/hvac-website-design.html">HVAC</a></li>
+            <li><a href="/plumber-website-design.html">Plumber</a></li>
+            <li><a href="/medical-website-design.html">Medical</a></li>
+            <li><a href="/therapist-website-design.html">Therapist</a></li>
+          </ul></li>
+        <li class="mn__d"><button type="button" aria-expanded="false" aria-controls="mn-tools">Free tools</button>
+          <ul class="mn__s" id="mn-tools">
+            <li><a href="/website-scorecard.html">Website scorecard</a></li>
+            <li><a href="/free-website-templates.html">Free website templates</a></li>
+            <li><a href="/website-planning-guide.html">Website planning guide</a></li>
+          </ul></li>
+        <li><a href="/website-plans.html#plans">Prices</a></li>
+        <li><a href="/contact.html">Contact</a></li>
+      </ul>
     </nav>
     <div class="bar__build bar__build--1 mono" aria-hidden="true">
       <span class="bar__chap">Sample build 01 of 04</span>
@@ -91,8 +116,7 @@
       <span class="bar__tag">Sample design</span>
     </div>
     <div class="bar__right">
-      <a class="pill js-snap" href="website-plans.html" data-cursor="click"><span><span class="pl">Pay once</span><span class="pl-m">Once</span> or monthly</span></a>
-      <a class="btn btn--bar js-snap" href="start.html" data-cursor="click">Start now</a>
+      <a class="btn btn--bar btn--line" href="start.html" data-cursor="click">Start now</a>
     </div>
   </header>
 
@@ -421,6 +445,8 @@
           <a class="btn btn--xl btn--ink js-e" href="https://wa.me/13074359384" target="_blank" rel="noopener" data-cursor="click">Chat now</a>
         </div>
         <p class="end__rf js-e">Don't like your first draft? <b>Full refund</b> within 5 days, on Launch, Business and Pro website plans. <a href="terms.html#first-draft-refund">Refund terms</a></p>
+        <p class="end__legal end__more js-e"><span>Your trade</span><a href="/restaurant-website-design.html">Restaurant</a><a href="/contractor-website-design.html">Contractor</a><a href="/hvac-website-design.html">HVAC</a><a href="/plumber-website-design.html">Plumber</a><a href="/medical-website-design.html">Medical</a><a href="/therapist-website-design.html">Therapist</a></p>
+        <p class="end__legal end__more js-e"><span>Free tools</span><a href="/website-scorecard.html">Website scorecard</a><a href="/free-website-templates.html">Free website templates</a><a href="/website-planning-guide.html">Website planning guide</a></p>
         <p class="end__legal js-e"><span>KN Services Group LLC</span><a href="pay-monthly-websites.html">Pay monthly websites</a><a href="/blog/">Website cost guides</a><a href="free-website-templates.html">Free website templates</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="https://www.facebook.com/getknservices" target="_blank" rel="noopener me">Facebook</a><a href="https://www.instagram.com/getknservices/" target="_blank" rel="noopener me">Instagram</a><a href="https://www.linkedin.com/company/getknservices/" target="_blank" rel="noopener me">LinkedIn</a><a href="mailto:hello@getknservices.com">hello@getknservices.com</a></p>
       </div>
     </section>
