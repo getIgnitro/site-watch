@@ -5,7 +5,7 @@
   var d = document, root = d.documentElement, nav = d.querySelector('.mn');
   if (!nav) return;
   var bar = nav.closest('.bar'), btn = nav.querySelector('.mn__btn'), word = btn.querySelector('.mn__w');
-  var subs = Array.prototype.slice.call(nav.querySelectorAll('.mn__d > button')), small = matchMedia('(max-width: 980px)'), timer = 0;
+  var subs = Array.prototype.slice.call(nav.querySelectorAll('.mn__d > button')), small = matchMedia('(max-width: 1099px)'), timer = 0;
   function isOpen(b) { return b.getAttribute('aria-expanded') === 'true'; }
   function set(b, v) { b.setAttribute('aria-expanded', String(v)); }
   function sub(b, v) { clearTimeout(timer); subs.forEach(function (s) { set(s, s === b && v); }); }

@@ -187,6 +187,7 @@ html[data-mode="ink"] .pill:hover { color: var(--ink); }
 .mn a:focus-visible, .mn button:focus-visible { outline: 2px solid var(--peri); outline-offset: 2px; }
 .mn__s a:focus-visible { outline-offset: -2px; }
 .mn__btn { display: none; }
+@media (min-width: 1100px) and (max-width: 1199px) { .bar { gap: 16px; } .mn { margin-left: 0; } .mn__l { gap: 16px; } }
 .layer .mn__l, .layer .mn__s { pointer-events: auto; }
 .bar .btn--line { background: rgba(11,11,12,.35); }
 /* home and samples: ink menu on the stone and paper screens */
@@ -195,7 +196,7 @@ html[data-mode="ink"] .mn a.is-here::after, html[data-mode="ink"] .mn button.is-
 html[data-mode="ink"] .bar .btn--line { background: var(--ink); color: var(--paper); box-shadow: none; }
 html[data-mode="ink"] .bar .btn--line:hover, html[data-mode="ink"] .bar .btn--line:focus-visible { color: var(--ink); }
 html[data-mode="ink"] .mn a:focus-visible, html[data-mode="ink"] .mn button:focus-visible { outline-color: var(--peri-deep); }
-@media (max-width: 980px) {
+@media (max-width: 1099px) {   /* 26 Dec: was 980; eight menu items need the width */
   .bar { gap: 10px; }
   .mn { order: 3; margin-left: 0; }
   .mn:last-child { margin-left: auto; }
@@ -1014,9 +1015,9 @@ html:not(.dt-anim) .tl, .js-tiles.is-done .tl { display: none; }
 <!-- seo-schema -->
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://getknservices.com/#org", "name": "KN Services Group LLC", "sameAs": ["https://www.facebook.com/getknservices", "https://www.instagram.com/getknservices/", "https://www.linkedin.com/company/getknservices/"], "alternateName": "KN Services Group", "url": "https://getknservices.com/", "logo": "https://getknservices.com/apple-touch-icon.png", "image": "https://getknservices.com/kn-share.jpg", "email": "hello@getknservices.com", "priceRange": "$$", "description": "KN Services Group builds and runs websites, social media and custom software at a fixed price, paid once or monthly.", "address": {"@type": "PostalAddress", "addressRegion": "WY", "addressCountry": "US"}, "areaServed": {"@type": "Country", "name": "United States"}, "contactPoint": {"@type": "ContactPoint", "email": "hello@getknservices.com", "contactType": "sales", "availableLanguage": "English"}}, {"@type": "Service", "serviceType": "Website design, hosting and management", "provider": {"@id": "https://getknservices.com/#org"}, "areaServed": {"@type": "Country", "name": "United States"}, "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Website plans", "itemListElement": [{"@type": "Offer", "name": "Launch", "price": "99", "priceCurrency": "USD", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "99", "priceCurrency": "USD", "unitText": "per month", "referenceQuantity": {"@type": "QuantitativeValue", "value": 1, "unitCode": "MON"}}}, {"@type": "Offer", "name": "Business", "price": "179", "priceCurrency": "USD", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "179", "priceCurrency": "USD", "unitText": "per month", "referenceQuantity": {"@type": "QuantitativeValue", "value": 1, "unitCode": "MON"}}}, {"@type": "Offer", "name": "Pro", "price": "329", "priceCurrency": "USD", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "329", "priceCurrency": "USD", "unitText": "per month", "referenceQuantity": {"@type": "QuantitativeValue", "value": 1, "unitCode": "MON"}}}, {"@type": "Offer", "name": "Store", "price": "499", "priceCurrency": "USD", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "499", "priceCurrency": "USD", "unitText": "per month", "referenceQuantity": {"@type": "QuantitativeValue", "value": 1, "unitCode": "MON"}}}, {"@type": "Offer", "name": "Launch, pay once", "price": "499", "priceCurrency": "USD", "description": "One payment. The first year of hosting, domain, mailbox, Google setup and small updates is included. From year two, optional maintenance at $39 a month.", "priceSpecification": {"@type": "PriceSpecification", "price": "499", "priceCurrency": "USD"}}, {"@type": "Offer", "name": "Business, pay once", "price": "899", "priceCurrency": "USD", "description": "One payment. The first year of hosting, domain, mailboxes, Google setup and small updates is included. From year two, optional maintenance at $59 a month.", "priceSpecification": {"@type": "PriceSpecification", "price": "899", "priceCurrency": "USD"}}, {"@type": "Offer", "name": "Pro, pay once", "price": "1650", "priceCurrency": "USD", "description": "One payment. The first year of hosting, domain, mailboxes, Google setup and small updates is included. From year two, optional maintenance at $89 a month.", "priceSpecification": {"@type": "PriceSpecification", "price": "1650", "priceCurrency": "USD"}}, {"@type": "Offer", "name": "Store, pay once", "price": "2490", "priceCurrency": "USD", "description": "One payment. The first year of hosting, domain, mailboxes, Google setup and small updates is included. From year two, optional maintenance at $129 a month.", "priceSpecification": {"@type": "PriceSpecification", "price": "2490", "priceCurrency": "USD"}}]}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://getknservices.com/"}, {"@type": "ListItem", "position": 2, "name": "Website plans", "item": "https://getknservices.com/website-plans.html"}]}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much is a website plan?", "acceptedAnswer": {"@type": "Answer", "text": "Launch is $499 once or $99 a month, Business $899 once or $179 a month, Pro $1,650 once or $329 a month, and Store $2,490 once or $499 a month, nothing upfront. Pay once is the cheaper total; pay monthly is the nothing-upfront route."}}, {"@type": "Question", "name": "What does paying once include?", "acceptedAnswer": {"@type": "Answer", "text": "One payment, and the site and domain are yours from day one. The first year of hosting, domain, mailbox and small updates is included; from year two keep us running it from $39 a month, or take your files."}}, {"@type": "Question", "name": "How does paying monthly work?", "acceptedAnswer": {"@type": "Answer", "text": "Pay monthly: $0 setup, cancel anytime. Stay 12 paid months and the site and domain are yours; cancel earlier and the site comes down."}}, {"@type": "Question", "name": "How do my customers pay me?", "acceptedAnswer": {"@type": "Answer", "text": "Invoices and store orders are paid into your own Stripe account, in your business name, and paid out to your bank. Stripe's fees are yours: currently 0.4% per paid invoice, plus Stripe's card processing fees. We never hold your money."}}, {"@type": "Question", "name": "Do you promise a position on Google?", "acceptedAnswer": {"@type": "Answer", "text": "No. We do the search work and send the report. Nobody can promise a position on Google, and we do not."}}]}</script>
-<noscript><style>.mn__d:hover > .mn__s, .mn__d:focus-within > .mn__s { display: block; } @media (max-width: 980px) { .mn:hover .mn__l, .mn:focus-within .mn__l, .mn .mn__s { display: block; } }</style></noscript>
+<noscript><style>.mn__d:hover > .mn__s, .mn__d:focus-within > .mn__s { display: block; } @media (max-width: 1099px) { .mn:hover .mn__l, .mn:focus-within .mn__l, .mn .mn__s { display: block; } }</style></noscript>
 <script defer src="js/ref.js?v=1"></script>
-<script defer src="js/menu.js?v=1"></script>
+<script defer src="js/menu.js?v=2"></script>
 </head>
 <body class="dt dt--web">
 
@@ -1045,6 +1046,7 @@ html:not(.dt-anim) .tl, .js-tiles.is-done .tl { display: none; }
         </ul></li>
       <li><a href="/website-plans.html#plans">Prices</a></li>
       <li><a href="/contact.html">Contact</a></li>
+      <li><a href="/partners.html">Earn with KN</a></li>
     </ul>
   </nav>
   <div class="bar__right">
@@ -1337,6 +1339,7 @@ html:not(.dt-anim) .tl, .js-tiles.is-done .tl { display: none; }
     <li><a href="/blog/">Website cost guides</a></li>
     <li><a href="about.html">About</a></li>
     <li><a href="contact.html">Contact</a></li>
+    <li><a href="partners.html">Earn with KN</a></li>
     <li><a href="privacy.html">Privacy</a></li>
     <li><a href="terms.html">Terms</a></li>
     <li><a href="https://www.facebook.com/getknservices" target="_blank" rel="noopener me">Facebook</a></li>

@@ -1,0 +1,78 @@
+/* partners.css - the Earn with KN page only (26 Dec 2026). Loads after guide.css; tokens come from site.css. */
+.pr .gh h1 { font-size: clamp(26px, 3.4vw, 56px); line-height: .98; }
+.pr .gh h1 em { display: block; margin-top: .16em; line-height: .95; }
+.pr .gw > div:last-child { box-shadow: inset 0 4px 0 var(--peri); }
+.pr .pc__c li::before { background: var(--peri-deep); }
+.pr section[id] { scroll-margin-top: 72px; }
+
+/* one client, both deals */
+.pe { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); background: var(--paper); color: var(--ink); }
+.pe p { margin: 0; font: 500 17px/1.35 var(--f-body); }
+.pe .pe__t { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; padding: 16px 22px; box-shadow: inset 0 -1px 0 rgba(11,11,12,.18); }
+.pe__h { padding: 24px 22px 26px; }
+.pe__h--b { background: var(--peri); }
+.pe .pe__k { font-weight: 700; font-size: 19px; }
+.pe .pe__n { margin: 14px 0 10px; font: 900 clamp(38px, 3.7vw, 58px)/.95 var(--f-display); font-stretch: 100%; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.pe .pe__a { margin-top: 16px; padding-top: 14px; box-shadow: inset 0 1px 0 rgba(11,11,12,.3); }
+
+.pc--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.pr .pc__c ul { margin-bottom: 0; }
+
+/* the dollar tables, two by two */
+.pr__t { row-gap: clamp(36px, 6vh, 60px); }
+.pr__t > div { display: flex; flex-direction: column; min-width: 0; }
+.pr__t h3 + .gnote { margin-top: 6px; }
+.pr__t .gt { margin-top: 12px; }
+.pr__t td:not(:first-child) { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pr__t td:nth-child(n+3) { font-weight: 700; }
+.pr__t .pr__g { margin-top: 14px; }
+.pr .nb { white-space: nowrap; }
+.pr .gh__p { text-wrap: pretty; }
+.pr .gw .gk { margin: 0 0 10px; font: 600 15px/1.2 var(--f-mono); }
+.pr__l { margin-top: clamp(24px, 4vh, 40px); max-width: 900px; }
+.pr .hm__steps { margin-top: clamp(24px, 4vh, 40px); }
+
+/* clients, founding partners */
+.pr__c { background: var(--peri); color: var(--ink); }
+.pr__c .gd__in { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(20px, 4vw, 64px); align-items: start; }
+.pr__c p + p { margin-top: 14px; }
+.gd.pr .pr__c a { text-decoration-color: var(--ink); }
+.pr .pr__f p { font-size: clamp(20px, 1.8vw, 26px); line-height: 1.4; }
+
+/* application form */
+.pf { margin-top: clamp(24px, 4vh, 40px); max-width: 980px; }
+.pf[hidden], .pf [hidden] { display: none !important; }
+.pf fieldset { margin: 0; padding: 0; border: 0; min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; align-content: start; }
+.pf legend { padding: 0; margin-bottom: 8px; font: 600 var(--rd)/1.2 var(--f-mono); letter-spacing: .04em; text-transform: uppercase; }
+.fm .pf__o { flex-direction: row; align-items: center; gap: 12px; min-height: 60px; padding: 10px 14px; cursor: pointer; background: var(--ink-2); box-shadow: inset 0 0 0 1px rgba(243,238,228,.4); font: 500 var(--rd22)/1.35 var(--f-body); letter-spacing: 0; text-transform: none; }
+.fm .pf__o input { flex: none; width: 24px; height: 24px; padding: 0; margin: 0; background: transparent; box-shadow: inset 0 0 0 2px rgba(243,238,228,.7); cursor: pointer; }
+.fm .pf__o input:checked { background: var(--peri); box-shadow: inset 0 0 0 2px var(--peri), inset 0 0 0 5px var(--ink-2); }
+.fm .pf__o:focus-within { box-shadow: inset 0 0 0 2px var(--peri); }
+.pf .pf__ticks { grid-template-columns: minmax(0, 1fr); }
+.pf__ticks .pf__o { padding-block: 14px; }
+.pr .fm__fine, .pr .fm__msg { font: 500 var(--rd)/1.45 var(--f-body); }
+.pr .fm__msg { font-weight: 600; }
+.pr .ok { margin-top: clamp(24px, 4vh, 40px); }
+.pr .ok:focus { outline: none; }
+.pr .ok .ok__h { font: 900 clamp(36px, 4vw, 84px)/.95 var(--f-display); font-stretch: 125%; }
+.pr .ok .ok__p { font: 600 var(--rd26)/1.3 var(--f-body); }
+
+@media (max-width: 860px) {
+  .pr__c .gd__in, .pc--2 { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 700px) {
+  .pr .gh h1 { font-size: 7.4vw; }
+  .pr__2 { display: none; }   /* the dollar example is right under the button */
+  .pe__h { padding: 18px 14px 20px; }
+  .pe .pe__t { padding: 14px; }
+  .pe .pe__n { font-size: clamp(32px, 9.6vw, 44px); }
+  .pf fieldset { grid-template-columns: minmax(0, 1fr); }
+  /* short rows: keep the dollar tables as tables on a phone */
+  .pr__t .gt table { display: table; }
+  .pr__t .gt tbody { display: table-row-group; }
+  .pr__t .gt thead { position: static; width: auto; height: auto; overflow: visible; clip: auto; display: table-header-group; }
+  .pr__t .gt tr { display: table-row; }
+  .pr__t .gt th, .pr__t .gt td, .pr__t .gt td:first-child { display: table-cell; padding: 13px 8px 13px 0; font-size: 16px; box-shadow: inset 0 -1px 0 rgba(243,238,228,.18); }
+  .pr__t .gt th { font-size: 12px; letter-spacing: .02em; }
+  .pr__t .gt td::before { content: none; }
+}
