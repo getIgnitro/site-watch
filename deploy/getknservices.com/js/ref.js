@@ -1,4 +1,4 @@
-/* ref.js - carries a partner's code (26 Dec 2026). A visit to any page with ?ref=CODE keeps CODE for 90 days (localStorage
+/* ref.js - carries a partner's code (26 Dec 2026). A visit to any page with ?partner=CODE keeps CODE for 90 days (localStorage
    and the cookie kn_ref). The first code stays until it expires. It is then added to the question and order forms, and to
    the reference on a Stripe payment link. With no code stored, nothing on the page changes. */
 (function () {
@@ -16,7 +16,7 @@
   }
   var code = read(), got = '';
   if (!code) {
-    try { got = new URLSearchParams(location.search).get('ref') || ''; } catch (e) {}
+    try { got = new URLSearchParams(location.search).get('partner') || ''; } catch (e) {}
     if (OK.test(got)) {
       code = got;
       try { localStorage.setItem('kn_ref', JSON.stringify({ code: code, exp: Date.now() + DAYS * 864e5 })); } catch (e) {}
