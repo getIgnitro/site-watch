@@ -67,7 +67,7 @@
 .sn--light .fs { --strike: var(--ink); }
 .sn--light .fs__fear { color: rgba(11,11,12,.6); }
 
-/* ---------- 1. first screen (version A: three doors in a row under the headline) ---------- */
+/* ---------- 1. first screen (doors stacked beside the headline; phones: stacked under it) ---------- */
 .scene--hero.sn { padding: calc(var(--bar-h) + clamp(4px, 1.4vh, 22px)) var(--m) clamp(28px, 4.4vh, 46px); justify-content: flex-start; }
 .scene--hero .in { justify-content: space-between; gap: clamp(10px, 1.9vh, 24px); }
 .fx { display: flex; flex-direction: column; gap: clamp(8px, 1.7vh, 20px); }
@@ -115,6 +115,19 @@
 .door--1 { background: var(--signal); color: var(--ink); box-shadow: none; }
 .door--1 .door__t { color: var(--ink); }
 .scene--end .door { box-shadow: none; }
+/* desktop and tablet: the doors stand as a list beside the headline, the wall keeps the middle and the foot of the screen */
+@media (min-width: 701px) {
+  .scene--hero { --dw: clamp(320px, 30vw, 600px); --dg: clamp(20px, 3vw, 64px); }
+  .scene--hero .in { display: grid; grid-template-columns: minmax(0, 1fr) var(--dw); column-gap: var(--dg); align-items: center; }
+  .scene--hero .hx { --hw: calc(100vw - 2 * var(--m) - var(--dw) - var(--dg)); --k: 12.3; }
+  .scene--hero .hx br.p { display: inline; }
+  .scene--hero .hx br.d { display: none; }
+  .scene--hero .fx { gap: clamp(12px, 2.6vh, 32px); }
+  .scene--hero .facts { flex-direction: column; align-items: flex-start; }
+  .scene--hero .doors { grid-template-columns: minmax(0, 1fr); }
+  .scene--hero .door { background: rgba(22,22,24,.92); }
+  .scene--hero .door--1 { background: var(--signal); }
+}
 
 /* ---------- 2. the problem ---------- */
 .tri { flex: 1 1 0; min-height: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--cg); margin: 0; padding: 0; list-style: none; }
