@@ -1,6 +1,18 @@
 {
- "commit": "4395c5e41b4c29139da37576fd418d44ce58067e",
+ "commit": "015f613d1535f93e2ff38be1b5dd9f0a8d567344",
  "files": [
+  {
+   "site": "getignitro.com",
+   "path": "35818c6d58d9660f1265cd946fec222a.txt",
+   "sha256": "8f8c298f3dc96e5a85c9b6c62436e222c93c02ebd771a1679bc3e27d7c5569a2",
+   "size": 32
+  },
+  {
+   "site": "getignitro.com",
+   "path": "404.html",
+   "sha256": "20cca90c666c90e8db87d3c1bfc31a45974d5f71bec594f64be45aa7e9ab7b8d",
+   "size": 37978
+  },
   {
    "site": "getignitro.com",
    "path": "ads-management-qatar/index.html",
@@ -34,8 +46,8 @@
   {
    "site": "getignitro.com",
    "path": "index.html",
-   "sha256": "c11daf8865cda856fa3fb12d564a570a90892173ade8bf07ba0e4bd211eaff92",
-   "size": 127192
+   "sha256": "7b999d2d8263eab7b9a284854775973c61514e58480778306b2bd0f2a6a7808a",
+   "size": 131940
   },
   {
    "site": "getignitro.com",
@@ -603,8 +615,14 @@
   },
   {
    "site": "getignitro.com",
+   "path": "robots.txt",
+   "sha256": "0eb820aaef690d797efb071a1362a14db7c6c4427d86a1e4a73259ed502a8440",
+   "size": 237
+  },
+  {
+   "site": "getignitro.com",
    "path": "sitemap.xml",
-   "sha256": "7a3d89c36e34f428c2c6c2101b844bbf3d21cc6e7e93ae5fc73ba64bb0f79ac7",
+   "sha256": "7030574b0c9577231b8bc89e16e46837e665a24ea872dca81f3fb18b5d23367b",
    "size": 1483
   },
   {
