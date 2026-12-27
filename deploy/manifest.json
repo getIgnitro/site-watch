@@ -1,5 +1,5 @@
 {
- "commit": "2ea21645975fb150bf6d28597d209cc6e3591c18",
+ "commit": "4395c5e41b4c29139da37576fd418d44ce58067e",
  "files": [
   {
    "site": "getignitro.com",
@@ -2208,6 +2208,24 @@
    "path": "portfolio_assets/photos/photo_34.jpg",
    "sha256": "733531542fdca74f33b9fde0528069e14d4bb0f019bd30636ac942089987bec7",
    "size": 333514
+  },
+  {
+   "site": "portfolio.getignitro.com",
+   "path": "portfolio_assets/photos_web/photo_02-600.webp",
+   "sha256": "f4272d920f8e1ecbce71538fb062960342baa4dd1d4d8c596b595c7c3e655e9c",
+   "size": 36052
+  },
+  {
+   "site": "portfolio.getignitro.com",
+   "path": "portfolio_assets/photos_web/photo_16-600.webp",
+   "sha256": "c6b2b02c1b5df3a9bdec4e8d531c4a4592d694ea7ba37fa7dad7db40a4d59f36",
+   "size": 82168
+  },
+  {
+   "site": "portfolio.getignitro.com",
+   "path": "portfolio_assets/photos_web/photo_24-600.webp",
+   "sha256": "4f0d4b9b4fee515b1e44358304e14fe6fc34ff3dde5dd84e4d67e3355ecfbff4",
+   "size": 38892
   },
   {
    "site": "portfolio.getignitro.com",
