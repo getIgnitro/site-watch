@@ -1,5 +1,5 @@
 {
- "commit": "91eef00396374f72bf1ab3f03e131b66610f9b62",
+ "commit": "8d9a27eb8136410511f0bfb97ef6cafa069e247b",
  "files": [
   {
    "site": "getignitro.com",
@@ -10,8 +10,8 @@
   {
    "site": "getignitro.com",
    "path": "case-studies.html",
-   "sha256": "403959e381ab3f8d33a31f084515f7c6b415db05922f3b9462999263ccacdbb6",
-   "size": 50042
+   "sha256": "0a026010a144a606df66c5f59d34901627a7383a6c893148e492b63f82487442",
+   "size": 75395
   },
   {
    "site": "getignitro.com",
@@ -34,8 +34,8 @@
   {
    "site": "getignitro.com",
    "path": "index.html",
-   "sha256": "d042158c9c45c714848f10452129837e0e5d5298a38584b710b5f579a48c996e",
-   "size": 127243
+   "sha256": "1591d731895a6eb8caf9fa8b94623901565542fba856ac8921c86e67060206dd",
+   "size": 127307
   },
   {
    "site": "getignitro.com",
