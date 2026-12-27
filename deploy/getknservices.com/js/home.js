@@ -1,11 +1,13 @@
 // home.js - the home page engine (27 Dec 2026): nine scenes, one gesture = one scene, forward and back.
 // The other scene page (samples.html) keeps js/main.js. Shared parts: ./ui/build.js (block builds), hud, lens, feed, type,
 // and the wall itself, ./stage.js (phones and reduced motion: ./stage-stub.js, or ?stub=1).
-// There is one number: S.t, the scene position (0 = first screen, 8 = close). A step plays it from one whole number to
+// Phones (700 px and under) have ten scenes: "See it for your trade" leaves the plans screen and gets its own. Their
+// choices are sideways rows of cards (.deck): up and down changes the subject, sideways shows the next card.
+// There is one number: S.t, the scene position (0 = first screen, the last = close). A step plays it from one whole number to
 // the next; the wall flips with it, the old scene's content leaves at once and the new content builds at half way.
 // The page's own scroll position follows it, so scroll-depth statistics keep working. When something else moves the
 // page (the scrollbar, a script, the browser itself) it is the other way round: the scene follows the scroll position.
-import { prepareDom, setRoots, hideSnap, snapIn, snapOut, rollIn, setRolls, shuffled } from './ui/build.js';
+import { prepareDom, setRoots, hideSnap, showSnap, snapIn, snapOut, rollIn, setRolls, shuffled } from './ui/build.js';
 import { createLensGate } from './ui/lens.js?v=2';
 import { createHud } from './ui/hud.js?v=1005';
 import { createFeed } from './ui/feed.js?v=1007';
@@ -29,35 +31,55 @@ html.classList.add('is-locked');
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 window.scrollTo(0, 0);
 
-// ---------- the nine scenes ----------
+// ---------- the scenes ----------
 const FILM = { video: 'assets/scenes/opening.mp4', videoPhone: 'assets/scenes/m/opening.mp4', poster: 'assets/scenes/opening.jpg', color: '#0B0B0C' };
-const DEFS = [   // key, name (step indicator, for screen readers), the wall behind it, the flip into it
+const ALL = [   // key, name (step indicator, for screen readers), the wall behind it, the flip into it
   { k: 'hero',     name: 'Start',                  wall: { ...FILM, dim: 0.42 } },
   { k: 'problem',  name: 'The problem',            wall: { ...FILM, dim: 0.8 }, flip: 'rows' },
   { k: 'tools',    name: 'Free tools and guides',  wall: { color: '#E4DDD0', dim: 0 }, flip: 'diagonal', light: 'stone' },
   { k: 'build',    name: 'What we build',          wall: { ...FILM, dim: 0.8 }, flip: 'radial' },
   { k: 'plans',    name: 'Website plans',          wall: { ...FILM, dim: 0.8 }, flip: 'rows' },
+  { k: 'trade',    name: 'See it for your trade',  wall: { ...FILM, dim: 0.8 }, flip: 'radial', phone: true },
   { k: 'social',   name: 'Social media',           wall: { color: '#E4DDD0', dim: 0 }, flip: 'diagonal', light: 'stone' },
   { k: 'software', name: 'Software and CRM',       wall: { video: 'assets/scenes/software.mp4', videoPhone: 'assets/scenes/m/software.mp4', poster: 'assets/scenes/software.jpg', color: '#0B0B0C', dim: 0.55 }, flip: 'radial' },
   { k: 'earn',     name: 'Earn with KN',           wall: { ...FILM, dim: 0.5 }, flip: 'rows' },
   { k: 'end',      name: 'Get started',            wall: { color: '#F3EEE4', dim: 0 }, flip: 'diagonal', light: 'paper' },
 ];
-const N = DEFS.length;
+const WALLS = ALL.filter((d) => !d.phone || PHONE_MQ.matches);   // the walls are made once, for the window the page opened in
+let DEFS = ALL, N = 0, small = null;   // the scenes of this window: ten on a phone, nine from 701 px
+const at = (k) => Math.max(0, DEFS.findIndex((d) => d.k === k));
+function listScenes() {
+  small = PHONE_MQ.matches;
+  DEFS = ALL.filter((d) => !d.phone || small); N = DEFS.length;
+  const tw = $('.tw'), home = $(small ? '.scene--trade .in' : '.scene--plans .sp');
+  if (tw.parentNode !== home) home.appendChild(tw);
+  $('#track').style.height = `${N * 100}vh`;
+}
+// the wall's own position for a scene position: the same number unless the window crossed 700 px after the page opened
+function wallAt(t) {
+  const w = (i) => { const k = WALLS.findIndex((d) => d.k === DEFS[i].k); return k < 0 ? WALLS.findIndex((d) => d.k === 'plans') : k; };
+  const i = Math.floor(t), f = t - i, a = w(i);
+  if (!f) return a;
+  const b = w(Math.min(N - 1, i + 1));
+  return b === a ? a : b - 1 + f;
+}
 const sel = (i) => `.scene--${DEFS[i].k}`;
 // every address that ever pointed at a screen of this page still lands on the right scene
-const ADDRESS = { top: 0, problem: 1, tools: 2, build: 3, plans: 4, trade: 4, work: 4, bakery: 4, more: 4, social: 5, software: 6, earn: 7, end: 8 };
+const ADDRESS = { top: 'hero', problem: 'problem', tools: 'tools', build: 'build', plans: 'plans', trade: 'trade', work: 'trade', bakery: 'trade', more: 'trade', social: 'social', software: 'software', earn: 'earn', end: 'end' };
+const sceneOf = (id) => at(DEFS.some((d) => d.k === ADDRESS[id]) ? ADDRESS[id] : 'plans');   // the trade samples sit on the plans screen on desktop
 
 // ---------- DOM ----------
 const fin = $('#layer');
-blockPictures();
+listScenes();
+if (small) $('.hero__one', fin).classList.add('js-snap');
 splitHeadline();
 prepareDom(fin);
 setRoots(fin, null);
-$('#track').style.height = `${N * 100}vh`;
 const hud = createHud({ fine: FINE, rm: RM });
 const feed = createFeed(fin, { rm: RM, late: true });   // the reel wall's pictures and films wait until they are near
 initType(fin, { rm: RM });
 initTrades();
+$$('.deck', fin).forEach(initDeck);
 
 // The first screen's headline, letter by letter for the build. The words stay plain text in the page itself.
 function splitHeadline() {
@@ -76,27 +98,33 @@ function splitHeadline() {
   walk(h);
 }
 
-// Wordless pictures made of the logo's blocks. The counts are real: 143 of the 150 shops showed no price.
-function blockPictures() {
-  const fill = (el, n, cls) => { const f = document.createDocumentFragment(); for (let i = 0; i < n; i++) { const b = document.createElement('i'); const c = cls(i); if (c) b.className = c; f.appendChild(b); } el.appendChild(f); };
-  const gl = (k) => $(`[data-gl="${k}"]`, fin), g = (k) => $(`[data-g="${k}"]`, fin);
-  fill(gl('sites'), 150, (i) => (i < 143 ? '' : 'o'));
-  // posts that thin out and stop; the last one is far behind
-  const post = [0, 1, 2, 3, 4, 6, 15, 16, 17, 18, 20, 30, 31, 32, 33, 34, 45, 46, 48, 49, 52, 60, 61, 62, 64, 75, 76, 77, 78, 80, 90, 91, 93, 105, 106, 107, 108, 110, 120, 121, 122, 135, 136, 138, 140];
-  fill(gl('posts'), 150, (i) => (post.includes(i) ? '' : 'o'));
-  // a full sheet, and the one block it all hangs on
-  fill(gl('sheet'), 150, (i) => (i === 68 ? 's' : i < 15 || i % 15 === 0 ? '' : 'o'));
-  fill(g('score'), 12, (i) => ([2, 7, 9].includes(i) ? 's' : ''));
-  const six = g('six'); for (let i = 0; i < 6; i++) { const s = document.createElement('span'); fill(s, 4, (j) => (j === 0 ? '' : 'o')); six.appendChild(s); }
-  const plan = g('plan');
-  [['3', '1', ''], ['1 / -1', '3', 'o'], ['3', '2', 'o'], ['3', '4', 'o'], ['1', '5', ''], ['3', '5', ''], ['5', '5', '']].forEach(([c, r, cls], i) => {
-    const b = document.createElement('i'); b.style.gridColumn = c; b.style.gridRow = r; if (cls) b.className = cls;
-    if (i === 1) b.style.height = '.35em';
-    if (i === 2 || i === 3) { b.style.width = '.35em'; b.style.justifySelf = 'center'; }
-    plan.appendChild(b);
+// ---------- decks (phones): one card per view, the next one showing at the edge, dots underneath ----------
+// The row is the browser's own sideways scrolling with snap points (css/home.css). From 701 px up the same elements are
+// the grids they always were and the dots are not shown.
+function initDeck(deck) {
+  const cards = Array.from(deck.children), dots = document.createElement('div');
+  dots.className = 'dots'; dots.setAttribute('role', 'group'); dots.setAttribute('aria-label', 'Cards');
+  cards.forEach((c, i) => {
+    const b = document.createElement('button'), t = $('h3', c) || $('p', c);
+    b.type = 'button'; b.setAttribute('aria-label', t.textContent.trim());
+    b.addEventListener('click', () => deck.scrollTo({ left: c.offsetLeft - cards[0].offsetLeft, behavior: RM ? 'auto' : 'smooth' }));
+    dots.appendChild(b);
   });
-  fill(g('cost'), 13, () => '');
-  fill(g('dots'), 300, (i) => (i % 30 < 15 ? '' : 'o'));
+  deck.after(dots);
+  let on = -1, raf = 0;
+  const paint = () => {
+    raf = 0;
+    const x = deck.scrollLeft, max = deck.scrollWidth - deck.clientWidth;
+    let j = 0;
+    if (max > 4 && x >= max - 2) j = cards.length - 1;
+    else cards.forEach((c, i) => { if (Math.abs(c.offsetLeft - cards[0].offsetLeft - x) < Math.abs(cards[j].offsetLeft - cards[0].offsetLeft - x)) j = i; });
+    if (j === on) return;
+    on = j;
+    cards.forEach((c, i) => c.classList.toggle('is-on', i === j));
+    Array.from(dots.children).forEach((b, i) => { if (i === j) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+  };
+  deck.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(paint); }, { passive: true });
+  paint();
 }
 
 // ---------- "See it for your trade": a tap changes the sample beside the prices ----------
@@ -119,12 +147,21 @@ function initTrades() {
     if (im.complete && im.naturalWidth) show(); else im.addEventListener('load', show, { once: true });
   }));
 }
-// Pictures of a scene load when the visitor is one scene away from it.
+// Pictures of a scene load before the visitor gets there: the next two scenes and the one before.
+const feedShown = () => $('.feed', fin).offsetParent !== null;   // phones drop the reel strip when there is no room for it
 function loadNear(i) {
-  for (let k = Math.max(0, i - 1); k <= Math.min(N - 1, i + 1); k++) {
-    $$(`${sel(k)} img[data-src]`, fin).forEach((im) => { im.src = (PHONE_MQ.matches && im.dataset.srcS) || im.dataset.src; im.removeAttribute('data-src'); });
-    if (DEFS[k].k === 'social') feed.load();
-  }
+  for (let k = Math.max(0, i - 1); k <= Math.min(N - 1, i + 2); k++) loadScene(k);
+}
+function loadScene(k) {
+  $$(`${sel(k)} img[data-src]`, fin).forEach((im) => {
+    im.loading = 'eager';   // the cards further along a deck are outside the window; they must be there before the swipe
+    if (im.closest('.art')) {   // until a picture is there (or if it is missing) its panel shows the quiet glow
+      im.addEventListener('load', () => im.classList.add('is-in'), { once: true });
+      im.addEventListener('error', () => im.classList.remove('is-in'), { once: true });
+    }
+    im.src = (PHONE_MQ.matches && im.dataset.srcS) || im.dataset.src; im.removeAttribute('data-src');
+  });
+  if (DEFS[k].k === 'social' && feedShown()) feed.load();
 }
 
 // ---------- fit: every scene inside the window ----------
@@ -137,7 +174,7 @@ function fit() {
       const r = box.getBoundingClientRect();
       if (box.scrollHeight > box.clientHeight + 1 || box.scrollWidth > box.clientWidth + 1) return true;
       return $$('.bx, .door, .rws, .tw, .tl, .tri, .sp, .er, .stp, .swp', box).some((e) => {
-        if (e.scrollHeight > e.clientHeight + 1 || e.scrollWidth > e.clientWidth + 1) return true;
+        if (e.scrollHeight > e.clientHeight + 1 || (e.scrollWidth > e.clientWidth + 1 && !(small && !e.matches('.bx, .door')))) return true;   // a deck is wider than the window on purpose
         return e.getBoundingClientRect().bottom > r.bottom + 1.5;
       });
     };
@@ -153,16 +190,23 @@ function fit() {
 // ---------- unbuilt states ----------
 function initialStates() {
   gsap.set('.logo', { opacity: 0 });
+  heroUnbuilt();
+  scenesUnbuilt();
+}
+function heroUnbuilt() {
   if (RM) gsap.set('.hx', { autoAlpha: 0 });
   else if (!FAST) gsap.set('.hx .ch', { clipPath: 'inset(-10% 110% -20% -10%)' });
   if (!FAST) hideSnap('.scene--hero .js-snap', RM);
+}
+function scenesUnbuilt() {
+  gsap.set('.scene--trade', { autoAlpha: 0 });
   DEFS.forEach((d, i) => {
     if (!i) return;
     gsap.set(sel(i), { autoAlpha: 0 });
     hideSnap(`${sel(i)} .js-snap, ${sel(i)} .js-c, ${sel(i)} .js-e`, RM);
     setRolls(sel(i), RM);
   });
-  gsap.set('.tiles i, .gl i, .g i', { opacity: RM ? 1 : 0 });
+  gsap.set('.tiles i', { opacity: RM ? 1 : 0 });
   gsap.set('.reel__tiles i', { opacity: RM ? 0 : 1 });
   gsap.set('.fs__t', { '--sk': RM ? 1 : 0 });
 }
@@ -175,7 +219,7 @@ function logoUrl() {   // the logo geometry is inlined in the page, so the intro
 async function makeStage() {
   let canvas = $('#stage');
   const LITE = !FINE || PHONE_MQ.matches || window.innerWidth < 900;   // lighter films and canvas for phones and touch screens
-  const scenes = DEFS.map(({ k, wall }) => ({ id: k, ...wall, ...(LITE && wall.videoPhone ? { video: wall.videoPhone } : {}) }));
+  const scenes = WALLS.map(({ k, wall }) => ({ id: k, ...wall, ...(LITE && wall.videoPhone ? { video: wall.videoPhone } : {}) }));
   const cfg = { scenes, logo: logoUrl(), ink: '#0B0B0C', peri: '#9CBEFE', signal: '#EB7E3B', reducedMotion: RM, dprCap: LITE ? 1.5 : 2, idleSkip: !FINE, fastIntro: FAST };
   if (!params.has('stub') && !PHONE_MQ.matches && !RM) {   // phones and reduced motion get the stills, never the film engine
     try {
@@ -255,8 +299,6 @@ function buildBlock(tl, box, at, seed) {
   if (!RM && tiles.length) {
     const t = pop(tl, tiles, at, 0.005, seed), surf = getComputedStyle(tiles[0]).backgroundColor;
     tl.fromTo(box, { backgroundColor: 'rgba(0,0,0,0)' }, { backgroundColor: surf, duration: 0.02, ease: 'steps(1)', immediateRender: false }, t);
-    const pic = $$('.gl i, .g i', box);
-    if (pic.length) pop(tl, pic, at + 0.16, Math.min(0.03, 0.62 / pic.length), seed + 5);
   }
   snapIn(tl, $$('.js-c', box), at + 0.1, { d: 0.055, st: 0.035, rm: RM });
   rollIn(tl, box, at + 0.16, { d: 0.6, st: 0.06, rm: RM });
@@ -294,9 +336,9 @@ const FLIP_S = 0.8;
 function createStepper(stage) {
   const S = { t: 0 };
   let cur = 0, tl = null, lockUntil = 0, queued = null, qTimer = 0;
-  const seen = new Set([0]), shown = new Array(N).fill(false);
+  let seen = new Set([0]), shown = new Array(N).fill(false);
   shown[0] = true;
-  const tls = DEFS.map((d, i) => (i ? sceneTl(i) : heroOutTl()));
+  let tls = DEFS.map((d, i) => (i ? sceneTl(i) : heroOutTl()));
 
   // content: a scene is up while it is the target and the wall is at least half way to it
   function content() {
@@ -306,18 +348,22 @@ function createStepper(stage) {
       shown[i] = on;
       const play = i ? on : !on, z = tls[i];
       if (play) z.timeScale(1).play(); else z.timeScale(Math.max(2, z.time() / 0.34)).reverse();
-      if (DEFS[i].k === 'social') feed.setOn(on);
+      if (DEFS[i].k === 'social') feed.setOn(on && feedShown());
     }
   }
   const nav = document.createElement('nav');   // the indicator: blue = seen, one orange = current; each block jumps to its scene
   nav.className = 'stepnav'; nav.setAttribute('aria-label', 'Sections');
-  DEFS.forEach((d, i) => {
-    const b = document.createElement('button');
-    b.type = 'button'; b.setAttribute('aria-label', d.name);
-    b.appendChild(document.createElement('i'));
-    b.addEventListener('click', () => goTo(i));
-    nav.appendChild(b);
-  });
+  function fillNav() {
+    nav.textContent = '';
+    DEFS.forEach((d, i) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.setAttribute('aria-label', d.name);
+      b.appendChild(document.createElement('i'));
+      b.addEventListener('click', () => goTo(i));
+      nav.appendChild(b);
+    });
+  }
+  fillNav();
   document.body.appendChild(nav);
   function paint() {
     Array.from(nav.children).forEach((b, i) => {
@@ -344,7 +390,7 @@ function createStepper(stage) {
     wroteY = window.scrollY; wroteH = window.innerHeight;
   }
   function put() {
-    stage.setScenePosition(S.t);
+    stage.setScenePosition(wallAt(S.t));
     if (!following) align();
     hud.scrollAt(S.t * 100);
     dress(); content();
@@ -364,6 +410,23 @@ function createStepper(stage) {
       lockUntil = performance.now() + d * 1000 + 40;
     }
     qTimer = setTimeout(() => { const q = queued; queued = null; if (q) { if ('to' in q) goTo(q.to); else step(q.dir); } }, lockUntil - performance.now() + 20);
+  }
+  // The window crossed 700 px (a phone turned on its side): the other list of scenes, resting on the same subject.
+  function relist() {
+    if (tl) { tl.kill(); tl = null; }
+    clearTimeout(qTimer); queued = null; following = false;
+    const k = DEFS[cur].k;
+    tls.forEach((z) => z.kill());
+    listScenes(); fillNav();
+    cur = at(k === 'trade' && !small ? 'plans' : k); S.t = cur;
+    seen = new Set(DEFS.map((d, i) => i).filter((i) => i <= cur));
+    shown = new Array(N).fill(false); shown[cur] = true;
+    gsap.set('.scene--hero', { autoAlpha: 1 }); showSnap('.scene--hero .js-snap'); gsap.set('.hx', { autoAlpha: 1 }); gsap.set('.hx .ch', { clipPath: 'none' });
+    scenesUnbuilt();
+    tls = DEFS.map((d, i) => (i ? sceneTl(i) : heroOutTl()));
+    if (cur) { tls[0].progress(1); tls[cur].progress(1); }
+    feed.setOn(DEFS[cur].k === 'social' && feedShown());
+    paint(); loadNear(cur);
   }
   // One step forward or back. While a scene change plays the input is locked; one step is kept for after it.
   function step(dir) {
@@ -398,6 +461,7 @@ function createStepper(stage) {
   let wAt = 0, wPrev = 0, wS = 0, wLow = 0;
   window.addEventListener('wheel', (e) => {
     if (e.ctrlKey) return;
+    if (small && Math.abs(e.deltaY) < Math.abs(e.deltaX) && e.target.closest && e.target.closest('.deck')) return;   // a trackpad moves the cards itself
     if (e.cancelable) e.preventDefault();
     if (Math.abs(e.deltaY) < Math.abs(e.deltaX)) return;
     const now = performance.now(), d = Math.abs(e.deltaY) * (e.deltaMode === 1 ? 32 : 1), fresh = now - wAt > 200;
@@ -432,16 +496,17 @@ function createStepper(stage) {
   });
 
   // Touch: one vertical swipe = one scene, however long or fast. It starts as the finger passes 30 px; a short quick
-  // flick counts on the lift. The page itself never pans, so it cannot rest between two scenes.
+  // flick counts on the lift. The page itself never pans, so it cannot rest between two scenes. The angle decides: on a
+  // deck a swipe flatter than about 50 degrees belongs to the cards (the browser scrolls them), anything steeper to the scenes.
   let tch = null;
   window.addEventListener('touchstart', (e) => {
-    tch = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY, at: performance.now(), dir: '', done: false } : null;
+    tch = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY, at: performance.now(), dir: '', done: false, flat: small && e.target.closest && e.target.closest('.deck') ? 1.2 : 1 } : null;
   }, { passive: true });
   window.addEventListener('touchmove', (e) => {
     if (!tch) return;
     if (e.touches.length > 1) { tch = null; return; }   // a pinch is not a swipe
     const dx = e.touches[0].clientX - tch.x, dy = e.touches[0].clientY - tch.y;
-    if (!tch.dir) { if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return; tch.dir = Math.abs(dy) >= Math.abs(dx) ? 'y' : 'x'; }
+    if (!tch.dir) { if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return; tch.dir = Math.abs(dy) >= Math.abs(dx) * tch.flat ? 'y' : 'x'; }
     if (tch.dir === 'x') return;
     if (e.cancelable) e.preventDefault();
     if (!tch.done && Math.abs(dy) > 30) { tch.done = true; step(dy < 0 ? 1 : -1); }
@@ -455,7 +520,7 @@ function createStepper(stage) {
   window.addEventListener('touchcancel', () => { tch = null; }, { passive: true });
 
   paint(); loadNear(0); put();
-  return { step, goTo, put, index: () => cur, busy: () => !!tl || performance.now() < lockUntil, list: () => DEFS.map((d) => d.k) };
+  return { step, goTo, put, relist, index: () => cur, busy: () => !!tl || performance.now() < lockUntil, list: () => DEFS.map((d) => d.k) };
 }
 
 // ---------- boot ----------
@@ -464,7 +529,7 @@ async function boot() {
   fit();
   initialStates();
   const stage = await makeStage();
-  DEFS.forEach((d, i) => { if (i) stage.setFlipStyle(i - 1, d.flip); });
+  WALLS.forEach((d, i) => { if (i) stage.setFlipStyle(i - 1, d.flip); });
   stage.setScenePosition(0);
   stage.setLensEnabled(false);
   await runIntro(stage);
@@ -484,9 +549,10 @@ async function boot() {
     gsap.ticker.add(() => { at.x += (to.x - at.x) * 0.05; at.y += (to.y - at.y) * 0.05; sx(at.x); sy(at.y); });
   }
   html.dataset.state = 'live';
+  setTimeout(() => ['tools', 'build'].forEach((k) => loadScene(at(k))), 1200);   // the first screen's doors jump straight to these
 
   // in-page links, links from other pages (/#plans) and the address bar all land on their scene
-  const land = (h) => { const k = decodeURIComponent(h.replace(/^#/, '')); if (k in ADDRESS) stepper.goTo(ADDRESS[k]); };
+  const land = (h) => { const k = decodeURIComponent(h.replace(/^#/, '')); if (k in ADDRESS) stepper.goTo(sceneOf(k)); };
   document.addEventListener('click', (e) => {
     const a = e.target.closest && e.target.closest('a[href^="#"]');
     if (!a) return;
@@ -499,6 +565,7 @@ async function boot() {
   let rz = 0;
   const relayout = () => { clearTimeout(rz); rz = setTimeout(function again() {
     if (stepper.busy()) { rz = setTimeout(again, 300); return; }
+    if (small !== PHONE_MQ.matches) stepper.relist();
     fit(); stepper.put();
   }, 150); };
   window.addEventListener('resize', relayout);

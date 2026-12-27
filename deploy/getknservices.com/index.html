@@ -29,7 +29,7 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Barlow+Semi+Condensed:wght@500;600;700&family=Big+Shoulders+Display:wght@600;800;900&family=DM+Mono:wght@400;500&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&family=IBM+Plex+Mono:wght@400;600&family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Barlow+Semi+Condensed:wght@500;600;700&family=Big+Shoulders+Display:wght@600;800;900&family=DM+Mono:wght@400;500&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&family=IBM+Plex+Mono:wght@400;600&family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap"></noscript>
 <link rel="stylesheet" href="css/site.css?v=1018">
-<link rel="stylesheet" href="css/home.css?v=2">
+<link rel="stylesheet" href="css/home.css?v=3">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -42,7 +42,7 @@
 } }
 </script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
-<script type="module" src="js/home.js?v=2"></script>
+<script type="module" src="js/home.js?v=3"></script>
 <script defer src="js/track-config.js?v=3"></script>
 <script defer src="js/track.js?v=6"></script>
 <!-- seo-schema -->
@@ -97,7 +97,8 @@
 
   <main class="scenes">
 
-    <!-- The nine scenes (approved order and words, 27 Dec 2026). One scroll = one scene: js/home.js. Each scene fits one screen: css/home.css. -->
+    <!-- The nine scenes (approved order and words, 27 Dec 2026). One scroll = one scene: js/home.js. Each scene fits one screen: css/home.css.
+         Phones (700 px and under) have their own design: ten scenes, and every group of choices is a sideways row of cards (.deck). -->
 
     <!-- 1 FIRST SCREEN, three doors -->
     <section class="scene sn scene--hero" id="top" aria-labelledby="hero-h1">
@@ -105,6 +106,7 @@
         <div class="fx">
           <p class="hero__fear js-snap">If customers can’t find you online, they find your competitor.</p>
           <h1 class="hx" id="hero-h1">Small business <br>websites, social <br class="p">media <br class="d">and <br class="p">software, <br><em>at a fixed price.</em></h1>
+          <p class="hero__one"><span>Websites from $99 a month</span><i class="mid"> · </i><span>Social media from $499 a month</span><i class="mid"> · </i><span>Software and CRM, priced before we build</span></p>
           <div class="facts">
             <ul class="badges factb"><li class="badge js-snap">$0 setup<i class="dotsep" aria-hidden="true">·</i></li><li class="badge js-snap">Pay once or monthly<i class="dotsep" aria-hidden="true">·</i></li><li class="badge js-snap">We build it and run it</li></ul>
             <a class="btn btn--paper fx__chat js-snap" href="https://wa.me/13074359384" target="_blank" rel="noopener" data-cursor="click">Chat now</a>
@@ -122,24 +124,24 @@
     <section class="scene sn scene--problem" id="problem" aria-labelledby="problem-h">
       <div class="in">
         <h2 class="hh js-snap" id="problem-h">Three ways a good business loses customers <em>it never sees.</em></h2>
-        <ul class="tri">
+        <ul class="tri deck">
           <li class="bx pb js-tiles">
+            <div class="art js-c"><img data-src="assets/art/problem-websites-1600.webp" data-src-s="assets/art/problem-websites-800.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="Websites"></div>
             <h3 class="lb js-c">Websites</h3>
-            <div class="gl gl--w" data-gl="sites" aria-hidden="true"></div>
             <p class="pb__a js-c">We opened 150 auto repair shop websites on a phone.</p>
             <p class="pb__n js-c"><b>95%</b> <span>showed no price for any service.</span> <b>40%</b> <span>had no call button on the first screen.</span></p>
             <a class="see js-c" href="auto-repair-website-study.html" data-cursor="click">Read the study</a>
           </li>
           <li class="bx pb js-tiles">
+            <div class="art js-c"><img data-src="assets/art/problem-social-1600.webp" data-src-s="assets/art/problem-social-800.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="Social media"></div>
             <h3 class="lb js-c">Social media</h3>
-            <div class="gl gl--w" data-gl="posts" aria-hidden="true"></div>
             <p class="pb__b js-c">Your doors are open. Does your page say so?</p>
             <p class="pb__a js-c">A last post from months ago reads as closed.</p>
             <a class="see js-c" href="#social" data-cursor="click">See social media plans</a>
           </li>
           <li class="bx pb js-tiles">
+            <div class="art js-c"><img data-src="assets/art/problem-software-1600.webp" data-src-s="assets/art/problem-software-800.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="Software and CRM"></div>
             <h3 class="lb js-c">Software and CRM</h3>
-            <div class="gl gl--w" data-gl="sheet" aria-hidden="true"></div>
             <p class="pb__b js-c">One person knows how the spreadsheet works.</p>
             <p class="pb__a js-c">Friday is their day off.</p>
             <a class="see js-c" href="contact.html?need=software" data-cursor="click">Send one workflow, get a free prototype</a>
@@ -154,11 +156,13 @@
       <div class="in">
         <div class="tl">
           <div class="tl__h"><h2 class="hh js-snap" id="tools-h">Free tools <em>and guides.</em></h2><p class="lede js-snap">Use them whether you hire us or not.</p></div>
-          <div class="bx tc js-tiles"><div class="tc__g" aria-hidden="true"><div class="g g--score" data-g="score"></div></div><h3 class="js-c"><a class="st" href="website-scorecard.html">Website scorecard</a></h3><p class="js-c">12 questions, two minutes, the three fixes to start with.</p></div>
-          <div class="bx tc js-tiles"><div class="tc__g" aria-hidden="true"><div class="g g--six" data-g="six"></div></div><h3 class="js-c"><a class="st" href="free-website-templates.html">Free website templates</a></h3><p class="js-c">Six layouts you can copy.</p></div>
-          <div class="bx tc js-tiles"><div class="tc__g" aria-hidden="true"><div class="g g--plan" data-g="plan"></div></div><h3 class="js-c"><a class="st" href="website-planning-guide.html">Website planning guide</a></h3><p class="js-c">Plan your pages before anyone builds them.</p></div>
-          <div class="bx tc js-tiles"><div class="tc__g" aria-hidden="true"><div class="g g--cost" data-g="cost"></div></div><h3 class="js-c"><a class="st" href="/blog/">Cost guides</a></h3><p class="js-c">What a small business website costs, once or monthly.</p></div>
-          <div class="bx tc js-tiles"><div class="tc__g" aria-hidden="true"><div class="g g--dots" data-g="dots"></div></div><h3 class="js-c">Our studies</h3><p class="js-c"><a href="auto-repair-website-study.html">150 auto repair shops</a> and <a href="plumber-website-study.html">150 plumbers</a>, opened on a phone.</p></div>
+          <div class="tl__c deck">
+          <div class="bx tc js-tiles"><div class="art js-c"><img data-src="assets/art/tool-scorecard-1600.webp" data-src-s="assets/art/tool-scorecard-800.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="Website scorecard"></div><h3 class="js-c"><a class="st" href="website-scorecard.html">Website scorecard</a></h3><p class="js-c">12 questions, two minutes, the three fixes to start with.</p></div>
+          <div class="bx tc js-tiles"><div class="art js-c"><img data-src="assets/art/tool-templates-1600.webp" data-src-s="assets/art/tool-templates-800.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="Free website templates"></div><h3 class="js-c"><a class="st" href="free-website-templates.html">Free website templates</a></h3><p class="js-c">Six layouts you can copy.</p></div>
+          <div class="bx tc js-tiles"><div class="art js-c"><img data-src="assets/art/tool-planning-1600.webp" data-src-s="assets/art/tool-planning-800.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="Website planning guide"></div><h3 class="js-c"><a class="st" href="website-planning-guide.html">Website planning guide</a></h3><p class="js-c">Plan your pages before anyone builds them.</p></div>
+          <div class="bx tc js-tiles"><div class="art js-c"><img data-src="assets/art/tool-cost-1600.webp" data-src-s="assets/art/tool-cost-800.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="Cost guides"></div><h3 class="js-c"><a class="st" href="/blog/">Cost guides</a></h3><p class="js-c">What a small business website costs, once or monthly.</p></div>
+          <div class="bx tc js-tiles"><div class="art js-c"><img data-src="assets/art/tool-studies-1600.webp" data-src-s="assets/art/tool-studies-800.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="Our studies"></div><h3 class="js-c">Our studies</h3><p class="js-c"><a href="auto-repair-website-study.html">150 auto repair shops</a> and <a href="plumber-website-study.html">150 plumbers</a>, opened on a phone.</p></div>
+          </div>
         </div>
       </div>
     </section>
@@ -167,7 +171,7 @@
     <section class="scene sn scene--build" id="build" aria-labelledby="build-h">
       <div class="in">
         <div class="hd hd--b"><h2 class="hh js-snap" id="build-h">The only company your business <em>needs online.</em></h2><p class="lede js-snap">Fixed prices. Done for you.</p></div>
-        <div class="tri">
+        <div class="tri deck">
           <article class="bx sv js-tiles">
             <div class="sv__v sv__v--l js-c" aria-hidden="true"><img data-src="assets/proof/barber-1120.webp" data-src-s="assets/proof/barber-720.webp" alt=""></div>
             <div class="sv__b">
@@ -214,7 +218,7 @@
           </div>
         </div>
         <div class="sp">
-          <div class="rws">
+          <div class="rws deck">
             <article class="bx bx--p rw js-tiles">
               <div class="rw__id"><h3 class="rw__n js-c">Launch</h3><p class="rw__d js-c">Get your business online.</p></div>
               <div class="rw__pr" data-pay-plan="launch"><p class="fig rw__p js-c" aria-label="$499 once"><span class="cur">$</span><span class="js-roll" data-to="499">499</span></p><p class="rw__u js-c"><span class="plc__per">once</span> <span class="plc__alt">or $99 a month</span></p></div>
@@ -245,11 +249,16 @@
               <span class="tw__bar"><span class="tw__tag">Sample design</span><span class="tw__url">yourbakery.com</span></span>
               <span class="tw__s"><i class="ld" aria-hidden="true"></i><img class="is-on" data-src="assets/proof/bakery-1120.webp" data-src-s="assets/proof/bakery-720.webp" width="1120" height="672" alt="Sample Bakery website"><img data-tap="assets/proof/barber-1120.webp" data-tap-s="assets/proof/barber-720.webp" width="1120" height="672" alt="Sample Barbershop website"><img data-tap="assets/proof/garage-1120.webp" data-tap-s="assets/proof/garage-720.webp" width="1120" height="672" alt="Sample Auto repair website"><img data-tap="assets/proof/dental-1120.webp" data-tap-s="assets/proof/dental-720.webp" width="1120" height="672" alt="Sample Dentist website"></span>
             </a>
-            <p class="tw__l js-snap" id="trade"><b>Your trade:</b> <a href="/restaurant-website-design.html">Restaurant</a> · <a href="/contractor-website-design.html">Contractor</a> · <a href="/hvac-website-design.html">HVAC</a> · <a href="/plumber-website-design.html">Plumber</a> · <a href="/medical-website-design.html">Medical</a> · <a href="/therapist-website-design.html">Therapist</a></p>
+            <p class="tw__l js-snap" id="trade"><b>Your trade:</b> <a href="/restaurant-website-design.html">Restaurant</a><i class="mid"> · </i><a href="/contractor-website-design.html">Contractor</a><i class="mid"> · </i><a href="/hvac-website-design.html">HVAC</a><i class="mid"> · </i><a href="/plumber-website-design.html">Plumber</a><i class="mid"> · </i><a href="/medical-website-design.html">Medical</a><i class="mid"> · </i><a href="/therapist-website-design.html">Therapist</a></p>
           </div>
         </div>
         <p class="note rf js-snap">Don't like your first draft? <a href="terms.html#first-draft-refund">Full refund</a> within 5 days, on Launch, Business and Pro.</p>
       </div>
+    </section>
+
+    <!-- 5b PHONES ONLY: "See it for your trade" on a screen of its own (js/home.js moves the .tw block of scene 5 in here) -->
+    <section class="scene sn scene--trade" aria-labelledby="trade-h">
+      <div class="in"><h2 class="hh js-snap" id="trade-h">See it for <em>your trade</em></h2></div>
     </section>
 
     <!-- 6 SOCIAL MEDIA -->
@@ -266,7 +275,7 @@
           </div>
         </div>
         <div class="sp">
-          <div class="rws">
+          <div class="rws deck">
             <article class="bx bx--p rw js-tiles">
               <div class="rw__id"><h3 class="rw__n js-c">Essential</h3><p class="rw__d js-c">Be present on Facebook and Instagram.</p></div>
               <div class="rw__pr"><p class="fig rw__p js-c" aria-label="$499 a month"><span class="cur">$</span><span class="js-roll" data-to="499">499</span></p><p class="rw__u js-c"><b>a month</b></p></div>
@@ -297,7 +306,7 @@
           <p class="fs__fear js-snap"><span class="fs__t">Vague quotes. Growing bills. Months before you see anything.</span></p>
           <p class="fs__sol js-snap">Free prototype in 72 hours. Fixed quote. Pay by milestone.</p>
         </div>
-        <ol class="stp">
+        <ol class="stp deck">
           <li class="bx step js-tiles"><b class="js-c" aria-hidden="true">01</b><p class="js-c">Send one workflow.</p></li>
           <li class="bx step js-tiles"><b class="js-c" aria-hidden="true">02</b><p class="js-c">Clickable prototype in 72 hours, free.</p></li>
           <li class="bx step js-tiles"><b class="js-c" aria-hidden="true">03</b><p class="js-c">One fixed quote, split into milestones.</p></li>
