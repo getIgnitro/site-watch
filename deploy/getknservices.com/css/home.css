@@ -97,6 +97,8 @@
 .door::after { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--paper); clip-path: inset(0 100% 0 0); transition: clip-path .26s steps(7, end); }
 .door:hover::after, .door:focus-visible::after { clip-path: inset(0 0 0 0); }
 .door:hover, .door:focus-visible { color: var(--ink); }
+.scene--end .door::after { background: var(--peri); }   /* paper on paper would lose the card */
+.scene--end .door:hover .door__t, .scene--end .door:focus-visible .door__t { color: var(--ink); }
 .door:focus-visible { outline: 3px solid var(--peri); outline-offset: 3px; }
 .door__t {
   display: flex; align-items: center; justify-content: space-between; gap: 12px; font-family: var(--f-display); font-weight: 900; font-stretch: 125%;
@@ -434,7 +436,9 @@
   .rf { font-size: 15px; padding-right: 62px; }
 
   .scene--social .foot { margin: 0; padding-right: 62px; min-height: 48px; order: 4; }
-  .scene--social .sp { flex: 1.25 1 0; }
+  .scene--social .sp, .scene--social .rws { flex: none; }
+  .scene--social .rws { grid-auto-rows: auto; }
+  .scene--social .rw { padding: 7px 10px 9px 12px; }
   .scene--social .rw__p, .scene--social .rw__p.is-long { font-size: 25px; }
   .scene--social .rw__n { font-size: 19px; }
   .scene--social .rw__d { font-size: 16px; }
@@ -447,7 +451,7 @@
   .feed__col { position: absolute; inset: 0; }
   .feed__col + .feed__col { display: none; }
   .feed__track { flex-direction: row; height: 100%; gap: 8px; }
-  .reel { height: 100%; width: auto; }
+  .reel { height: 100%; width: auto; min-width: 118px; }
 
   .stp { grid-template-columns: repeat(2, minmax(0, 1fr)); flex: 1.2 1 0; }
   .step { padding: 10px 12px; gap: 4px; justify-content: center; }
@@ -496,9 +500,8 @@
   .scene--plans .sp { gap: 6px; }
   .tw__f { height: 88px; }
   .tw__t button { height: 31px; }
-  .scene--social .sp, .scene--social .rws { flex: none; }
-  .scene--social .rws { grid-auto-rows: auto; }
   .scene--social .rw { padding: 4px 10px 6px 12px; }
+  .reel { aspect-ratio: auto; width: 118px; }
   .scene--social .rw__p, .scene--social .rw__p.is-long { font-size: 22px; }
   .scene--social .foot { min-height: 44px; }
   .scene--end .door { padding: 7px 14px 8px; gap: 3px; }
