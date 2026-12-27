@@ -107,11 +107,23 @@ function initDeck(deck) {
   cards.forEach((c, i) => {
     const b = document.createElement('button'), t = $('h3', c) || $('p', c);
     b.type = 'button'; b.setAttribute('aria-label', t.textContent.trim());
-    b.addEventListener('click', () => deck.scrollTo({ left: c.offsetLeft - cards[0].offsetLeft, behavior: RM ? 'auto' : 'smooth' }));
+    b.addEventListener('click', () => show(i));
     dots.appendChild(b);
   });
   deck.after(dots);
+  const show = (i) => deck.scrollTo({ left: cards[i].offsetLeft - cards[0].offsetLeft, behavior: RM ? 'auto' : 'smooth' });
   let on = -1, raf = 0;
+  // A short swipe turns the card too. The browser's own momentum does it as a rule; only when the row is on its way
+  // back 60 ms after the lift does this send it on, always one card from where the finger went down.
+  let g = null;
+  deck.addEventListener('touchstart', (e) => { g = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY, i: on } : null; }, { passive: true });
+  deck.addEventListener('touchend', (e) => {
+    const s = g; g = null;
+    if (!s || !small || !e.changedTouches.length) return;
+    const dx = e.changedTouches[0].clientX - s.x, dy = e.changedTouches[0].clientY - s.y, j = s.i + (dx < 0 ? 1 : -1), x = deck.scrollLeft;
+    if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy) || !cards[j]) return;
+    setTimeout(() => { if (!g && (deck.scrollLeft - x) * dx >= 0) show(j); }, 60);
+  }, { passive: true });
   const paint = () => {
     raf = 0;
     const x = deck.scrollLeft, max = deck.scrollWidth - deck.clientWidth;
