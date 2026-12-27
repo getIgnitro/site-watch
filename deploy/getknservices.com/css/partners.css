@@ -72,7 +72,7 @@
 .eh__bg::before { content: ''; position: absolute; inset: 0; z-index: 1; background: var(--peri-deep); mix-blend-mode: color; }
 .eh__bg::after { content: ''; position: absolute; inset: 0; z-index: 2; background: linear-gradient(0deg, #0B0B0C 0, rgba(11,11,12,.86) 26%, rgba(11,11,12,.3) 62%, rgba(11,11,12,.45) 100%), linear-gradient(90deg, rgba(11,11,12,.7), rgba(11,11,12,.1) 75%); }
 .pr .eh h1 { margin-top: 14px; font-size: clamp(34px, min(5.4vw, 9.4vh), 96px); line-height: .92; text-wrap: initial; }
-.pr .eh .eh__n { font-size: min(20.4vw, 33vh, 300px); line-height: .84; letter-spacing: -.045em; margin-left: -.035em; font-variant-numeric: tabular-nums; }
+.pr .eh .eh__n { font-size: min(11.5vw, 20vh, 168px); line-height: .9; letter-spacing: -.045em; margin-left: -.035em; font-variant-numeric: tabular-nums; }
 .pr .eh h1 em { display: block; margin-top: .3em; font-size: 1.12em; line-height: 1.05; }
 .eh__q { margin-top: 8px; font: 600 clamp(17px, 1.5vw, 22px)/1.35 var(--f-body); }
 .eh__r { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 20px clamp(32px, 5vw, 80px); align-items: start; margin-top: clamp(20px, 3.4vh, 36px); }
@@ -193,7 +193,7 @@
   .eh__bg { background-position: 62% 50%; }
   .eh__bg::after { background: linear-gradient(0deg, #0B0B0C 0, rgba(11,11,12,.88) 30%, rgba(11,11,12,.76) 58%, rgba(11,11,12,.46) 100%); }
   .pr .eh h1 { font-size: 10.2vw; margin-top: 12px; }
-  .pr .eh .eh__n { font-size: 21.6vw; line-height: .88; }
+  .pr .eh .eh__n { font-size: 17vw; line-height: .92; }
   .pr .eh h1 em { font-size: 1.16em; margin-top: .2em; }
   .mc { display: block; }
   .mc thead, .mc tbody { display: block; }
