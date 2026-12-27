@@ -3,7 +3,8 @@
 // and the wall itself, ./stage.js (phones and reduced motion: ./stage-stub.js, or ?stub=1).
 // There is one number: S.t, the scene position (0 = first screen, 8 = close). A step plays it from one whole number to
 // the next; the wall flips with it, the old scene's content leaves at once and the new content builds at half way.
-// The page's own scroll position only follows it, so scroll-depth statistics keep working.
+// The page's own scroll position follows it, so scroll-depth statistics keep working. When something else moves the
+// page (the scrollbar, a script, the browser itself) it is the other way round: the scene follows the scroll position.
 import { prepareDom, setRoots, hideSnap, snapIn, snapOut, rollIn, setRolls, shuffled } from './ui/build.js';
 import { createLensGate } from './ui/lens.js?v=2';
 import { createHud } from './ui/hud.js?v=1005';
@@ -337,21 +338,27 @@ function createStepper(stage) {
     gsap.to('.logo--ink', { opacity: m === 'ink' ? 1 : 0, duration: d, ease: 'steps(2)', overwrite: true });
     gsap.to('.logo--paper', { opacity: m === 'ink' ? 0 : 1, duration: d, ease: 'steps(2)', overwrite: true });
   }
+  let following = false, wroteY = 0, wroteH = 0, alignTimer = 0;
+  function align() {   // the page's scroll position onto the scene; what was written is kept, to know our own scroll events
+    window.scrollTo(0, Math.round(S.t * window.innerHeight));
+    wroteY = window.scrollY; wroteH = window.innerHeight;
+  }
   function put() {
     stage.setScenePosition(S.t);
-    window.scrollTo(0, Math.round(S.t * window.innerHeight));
+    if (!following) align();
     hud.scrollAt(S.t * 100);
     dress(); content();
   }
 
-  function run(j) {
+  function run(j, follow = false) {
     if (tl) { tl.kill(); tl = null; }
+    following = follow;
     clearTimeout(qTimer); queued = null;
     const n = Math.abs(j - S.t);
     cur = j; seen.add(j); paint(); loadNear(j);
     if (RM) { S.t = j; put(); lockUntil = performance.now() + 250; }
     else {
-      const d = n > 1.01 ? Math.min(2, 0.75 + 0.2 * n) : FLIP_S;
+      const d = follow ? 0.6 : n > 1.01 ? Math.min(2, 0.75 + 0.2 * n) : FLIP_S;
       if (stage.holdFilms) stage.holdFilms(n > 1.01);   // scenes only passed on the way do not start their films
       tl = gsap.to(S, { t: j, duration: d, ease: n > 1.01 ? 'power2.inOut' : 'none', onUpdate: put, onComplete: () => { tl = null; if (stage.holdFilms) stage.holdFilms(false); put(); } });
       lockUntil = performance.now() + d * 1000 + 40;
@@ -368,6 +375,22 @@ function createStepper(stage) {
     if (performance.now() < lockUntil) { queued = { to: j }; return; }
     if (j !== cur && j >= 0 && j < N) run(j);
   }
+
+  // The page was moved by something other than a step: go to the scene nearest to where it is now. It is never pulled
+  // back while it still moves (a scrollbar in the hand); once it rests, it is set exactly onto the scene.
+  let restY = -1;
+  function settle() {   // at rest = the same position on two looks in a row (a busy page can deliver its scroll events late)
+    if (tl || window.scrollY !== restY) { restY = window.scrollY; alignTimer = setTimeout(settle, 90); return; }
+    following = false; align();
+  }
+  window.addEventListener('scroll', () => {
+    if (window.innerHeight !== wroteH) return;   // the window is changing size: boot's relayout sets the position again
+    if (Math.abs(window.scrollY - wroteY) <= 2) return;   // our own
+    const j = Math.max(0, Math.min(N - 1, Math.round(window.scrollY / window.innerHeight)));
+    if (j !== cur || (tl && !following)) run(j, true); else following = true;
+    wroteY = window.scrollY;
+    clearTimeout(alignTimer); restY = -1; alignTimer = setTimeout(settle, 120);
+  }, { passive: true });
 
   // Wheel and trackpad. A new gesture starts after 200 ms of silence. Inside one unbroken stream a second step needs
   // the lock to be over AND a clear rise out of the tail (a second swipe) or equal wheel notches (a wheel kept turning),
