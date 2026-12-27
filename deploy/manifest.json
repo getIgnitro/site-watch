@@ -1,11 +1,35 @@
 {
- "commit": "5cfbb30b8237069f885e1930953610fe0c031de2",
+ "commit": "8b55d3ad934c6d66cd5a76e1ce572e375c249037",
  "files": [
+  {
+   "site": "getignitro.com",
+   "path": "ads-management-qatar/index.html",
+   "sha256": "72d85d5361c92c68af4602361de43d67985763c0d99b74b41715962175e27b1c",
+   "size": 97756
+  },
   {
    "site": "getignitro.com",
    "path": "case-studies.html",
    "sha256": "403959e381ab3f8d33a31f084515f7c6b415db05922f3b9462999263ccacdbb6",
    "size": 50042
+  },
+  {
+   "site": "getignitro.com",
+   "path": "content-production-qatar/index.html",
+   "sha256": "be1748fd2c44ee395983d69cb3e1c6e777c8565682f1c2aa9467662b0b7a9b6c",
+   "size": 104518
+  },
+  {
+   "site": "getignitro.com",
+   "path": "food-photography-qatar/index.html",
+   "sha256": "91b0cc23372690d1fbc9e418a6f7fdab6be1fe33999afb3459d77989f07ac51a",
+   "size": 105638
+  },
+  {
+   "site": "getignitro.com",
+   "path": "google-business-profile-qatar/index.html",
+   "sha256": "4e6c1e7e06857651ee12dcf2684b491f964fd963b458d13cef69c264abe90964",
+   "size": 102080
   },
   {
    "site": "getignitro.com",
@@ -582,6 +606,42 @@
    "path": "sitemap.xml",
    "sha256": "29e63d60c61054d6009b62e4db72bac5e58a6f8c7291066cc86d92d66a1d2545",
    "size": 539
+  },
+  {
+   "site": "getignitro.com",
+   "path": "social-media-management-qatar/index.html",
+   "sha256": "1051dc4f755524614c2510a4e5d1f79dfc41c4d9fec458025127f3f6a2479ca5",
+   "size": 96918
+  },
+  {
+   "site": "getignitro.com",
+   "path": "web-design-qatar/index.html",
+   "sha256": "d61f5bd084ae67f147a50fd8dcd76252f33dfe4bf96d11c5978f0d323a2ff003",
+   "size": 102771
+  },
+  {
+   "site": "getignitro.com",
+   "path": "web-design-qatar/site-audit.webp",
+   "sha256": "001289733331d60c4b0e8bbca71a098359a65cda668767ee51f64cc98c7ee8f2",
+   "size": 52408
+  },
+  {
+   "site": "getignitro.com",
+   "path": "web-design-qatar/site-brief.webp",
+   "sha256": "5b86a85eb3f35224e6ee4b95dd4a38f6a8f3d3d7975ff2ffb9724c88028272e7",
+   "size": 25524
+  },
+  {
+   "site": "getignitro.com",
+   "path": "web-design-qatar/site-home.webp",
+   "sha256": "0cffb489553bfa73343f7dce825832ff7e35083f299567cd4130a0cbb4bb3012",
+   "size": 56068
+  },
+  {
+   "site": "getignitro.com",
+   "path": "web-design-qatar/site-portfolio.webp",
+   "sha256": "aee4dae30992bc32f561720410e35c40633ddf668031bbe2622e3caf2c82152b",
+   "size": 54660
   },
   {
    "site": "getknservices.com",
