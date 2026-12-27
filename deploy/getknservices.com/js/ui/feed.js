@@ -3,10 +3,10 @@
 // loop is seamless. Only reels inside the viewport play, and only while the social screen is on.
 // Each reel carries a grid of ground-coloured cover tiles that main.js pops off to build it.
 
-export function createFeed(root, { rm }) {
+export function createFeed(root, { rm, late = false }) {   // late: the posters wait for load() (home page)
   const gsap = window.gsap;
   const feed = root.querySelector('.feed');
-  if (!feed) return { setOn() {}, setVelocity() {}, measure() {}, tiles: () => [] };
+  if (!feed) return { setOn() {}, setVelocity() {}, measure() {}, load() {}, tiles: () => [] };
   const chip = feed.querySelector('.feed__chip');
   const cols = (feed.dataset.cols || '1,2,3|4,5,6').split('|').map((s) => s.split(','));
   const tracks = [];
@@ -26,7 +26,7 @@ export function createFeed(root, { rm }) {
       ['muted', 'loop', 'playsinline'].forEach((a) => v.setAttribute(a, ''));
       v.setAttribute('preload', 'none');
       v.setAttribute('disablepictureinpicture', '');
-      v.poster = `assets/reels/reel-${n}.jpg`;
+      if (late) v.dataset.poster = `assets/reels/reel-${n}.jpg`; else v.poster = `assets/reels/reel-${n}.jpg`;
       v.dataset.src = `assets/reels/reel-${n}.mp4`;   // speed: attached when the reel first plays
       v.tabIndex = -1;
       r.appendChild(v);
@@ -97,6 +97,7 @@ export function createFeed(root, { rm }) {
     setOn(b) { if (b !== on) { on = b; if (b) holdUntil = performance.now() + 2700; sync(); } },
     setVelocity(v) { vel = v; },
     measure,
+    load() { videos.forEach((v) => { if (v.dataset.poster) { v.poster = v.dataset.poster; delete v.dataset.poster; } }); },
     tiles: () => Array.from(feed.querySelectorAll('.reel__tiles')),
   };
 }

@@ -538,6 +538,7 @@ export async function createStage(canvas, options = {}) {
     for (const m of films.values()) {
       if (m.failed) continue;
       const v = m.video, on = want.has(m);
+      if (on && st.hold && !m.started) continue;   // a scene only passed on the way keeps its still
       if (on) m.start();
       if (on && v.paused && !m.blocked) {
         const p = v.play();
@@ -736,6 +737,7 @@ export async function createStage(canvas, options = {}) {
     },
     setFlipStyle(i, style) { if (STYLE_ID[style] != null && i >= 0) st.styles[i] = style; },
     setLensEnabled(b) { st.lensOn = !!b; },
+    holdFilms(b) { st.hold = !!b; },   // true: no new film starts downloading (home page, long jumps)
     get lens() { return lens; },
     get tileCount() { return st.L ? st.L.cols * st.L.rows : 0; },
     get introTime() { return st.introT; },

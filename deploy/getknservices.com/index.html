@@ -29,69 +29,49 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Barlow+Semi+Condensed:wght@500;600;700&family=Big+Shoulders+Display:wght@600;800;900&family=DM+Mono:wght@400;500&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&family=IBM+Plex+Mono:wght@400;600&family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Barlow+Semi+Condensed:wght@500;600;700&family=Big+Shoulders+Display:wght@600;800;900&family=DM+Mono:wght@400;500&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&family=IBM+Plex+Mono:wght@400;600&family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap"></noscript>
 <link rel="stylesheet" href="css/site.css?v=1018">
-<link rel="stylesheet" href="css/packages.css?v=1005" media="print" onload="this.media=&#39;all&#39;"><noscript><link rel="stylesheet" href="css/packages.css?v=1005"></noscript>
-<link rel="stylesheet" href="css/plans.css?v=1005" media="print" onload="this.media=&#39;all&#39;"><noscript><link rel="stylesheet" href="css/plans.css?v=1005"></noscript>
-<link rel="stylesheet" href="css/samples2.css" media="print" onload="this.media=&#39;all&#39;"><noscript><link rel="stylesheet" href="css/samples2.css"></noscript>
-<link rel="stylesheet" href="css/s-bakery.css" media="print" onload="this.media=&#39;all&#39;"><noscript><link rel="stylesheet" href="css/s-bakery.css"></noscript>
+<link rel="stylesheet" href="css/home.css?v=1">
+<!-- PREVIEW ONLY - remove before publish (from here to the matching END line). Two other compositions of the first screen: ?fs=b and ?fs=c. No flag = version A. -->
+<script>(function () { var m = /[?&]fs=([bc])(&|$)/.exec(location.search); if (m) document.documentElement.setAttribute('data-fs', m[1]); })();</script>
 <style>
-/* chat 23: the screen after the bakery sample points to the four builds on samples.html */
-.scene--more { color: var(--paper); padding: calc(var(--bar-h) + clamp(12px, 3vh, 40px)) var(--m) clamp(28px, 5vh, 64px); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: clamp(12px, 2.2vh, 24px); }
-.mo__k { color: var(--peri); font-size: 13px; margin: 0; }
-.mo__h { font-family: var(--f-display); font-weight: 900; font-stretch: 125%; text-transform: uppercase; letter-spacing: -0.02em; line-height: .9; font-size: clamp(30px, min(5.4vw, 8.6vh), 104px); margin: 0; }
-.mo__h em { display: block; margin-top: .06em; font-family: var(--f-serif); font-style: italic; font-weight: 400; text-transform: lowercase; font-stretch: 100%; letter-spacing: -0.01em; font-size: 1.12em; line-height: .95; }
-.mo__sub { font: 500 clamp(17px, 1.3vw, 24px)/1.3 var(--f-body); max-width: 30.87em; color: rgba(243,238,228,.88); margin: 0; text-wrap: balance; }
-.mo__grid { list-style: none; margin: clamp(2px, .8vh, 10px) 0 0; padding: 0; width: 100%; max-width: 1560px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(10px, 1.2vw, 20px); }
-.mo__grid a { display: block; color: inherit; text-decoration: none; }
-.mo__grid img { display: block; width: 100%; height: auto; aspect-ratio: 5 / 3; object-fit: cover; object-position: top; border: 1px solid rgba(243,238,228,.22); background: #16161a; transition: border-color .2s steps(2, end); }
-.mo__grid a:hover img, .mo__grid a:focus-visible img { border-color: var(--signal); }
-.mo__cap { display: grid; grid-template-columns: auto 1fr; column-gap: 10px; align-items: baseline; margin-top: 10px; }
-.mo__n { color: var(--peri); }
-.mo__t { font: 600 clamp(16px, 1.2vw, 20px)/1.2 var(--f-body); }
-.mo__u { grid-column: 2; color: rgba(243,238,228,.68); margin-top: 2px; text-transform: none; letter-spacing: .02em; }
-.mo__arr { margin-left: .45em; }
-.mo__btn { margin-top: clamp(2px, .8vh, 10px); }
-@media (max-width: 700px) {
-  .scene--more { padding: calc(var(--bar-h) + 10px) var(--m) 24px; gap: 12px; }
-  .mo__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-  .mo__cap { margin-top: 6px; }
-  .mo__u { display: none; }
-  .mo__btn.btn--xl { height: 52px; padding: 0 18px; font-size: 16px; }
+/* B: the doors as a stacked list beside the headline; the wall keeps the middle and the foot of the screen */
+@media (min-width: 701px) {
+  html[data-fs="b"] .scene--hero .in { display: grid; grid-template-columns: minmax(0, 1fr) clamp(320px, 30vw, 600px); column-gap: clamp(20px, 3vw, 64px); align-items: center; }
+  html[data-fs="b"] .hx { --hw: calc(100vw - 2 * var(--m) - clamp(320px, 30vw, 600px) - clamp(20px, 3vw, 64px)); --k: 12.3; }
+  html[data-fs="b"] .hx br.p { display: inline; }
+  html[data-fs="b"] .hx br.d { display: none; }
+  html[data-fs="b"] .fx { gap: clamp(12px, 2.6vh, 32px); }
+  html[data-fs="b"] .facts { flex-direction: column; align-items: flex-start; }
+  html[data-fs="b"] .doors { grid-template-columns: minmax(0, 1fr); }
+  html[data-fs="b"] .door { background: rgba(22,22,24,.92); }
+  html[data-fs="b"] .door--1 { background: var(--signal); }
 }
-/* 26 Dec 2026: Pick your trade, with the free tools band at its foot. Written here, not in a late sheet, like the screen above. */
-.scene--trade { color: var(--paper); padding: calc(var(--bar-h) + clamp(12px, 2.4vh, 30px)) var(--m) clamp(16px, 3.2vh, 36px); display: flex; flex-direction: column; gap: clamp(14px, 2.6vh, 30px); }
-.tr__h { font-family: var(--f-display); font-weight: 900; font-stretch: 125%; text-transform: uppercase; letter-spacing: -0.02em; line-height: .86; font-size: clamp(36px, 4.4vw, 96px); margin: 0; align-self: flex-start; }
-.tr__h em { font-family: var(--f-serif); font-style: italic; font-weight: 400; text-transform: lowercase; font-stretch: 100%; letter-spacing: -0.01em; font-size: 1.12em; line-height: .7; }
-.tr__grid { flex: 1 1 0; min-height: 0; display: grid; grid-template: repeat(2, minmax(0, 1fr)) / repeat(3, minmax(0, 1fr)); gap: clamp(10px, .75vw, 16px); }
-.tr__grid li { min-height: 0; }
-.tr__grid a { display: flex; flex-direction: column; height: 100%; color: inherit; text-decoration: none; background: var(--ink-2); box-shadow: inset 0 0 0 1px rgba(243,238,228,.24); }
-.tr__p { flex: 1 1 0; min-height: 0; overflow: hidden; margin: 1px 1px 0; }
-.tr__p img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: left top; }
-html:not([data-state="live"]) .tr__p img { display: none; }   /* the pictures load after the first screen is up */
-.tr__n { flex: none; display: flex; align-items: center; justify-content: space-between; padding: clamp(10px, 1.7vh, 20px) clamp(14px, 1.3vw, 26px); font-family: var(--f-display); font-weight: 900; font-stretch: 125%; text-transform: uppercase; letter-spacing: -0.01em; line-height: 1; font-size: clamp(20px, 1.8vw, 36px); transition: background .2s steps(4, end), color .2s steps(4, end); }
-.tr__n::after { content: ''; flex: none; width: .36em; height: .36em; background: var(--peri); }
-.tr__grid a:hover .tr__n, .tr__grid a:focus-visible .tr__n { background: var(--paper); color: var(--ink); }
-.tr__grid a:focus-visible, .tr__tools a:focus-visible { outline: 3px solid var(--peri); outline-offset: -3px; }
-.tr__band { flex: none; display: flex; align-items: stretch; background: var(--paper); color: var(--ink); --blk: var(--ink); }
-.tr__bh { flex: none; display: flex; align-items: center; margin: 0; padding: 0 clamp(18px, 2.4vw, 48px) 0 clamp(14px, 1.3vw, 26px); font-family: var(--f-display); font-weight: 900; font-stretch: 125%; text-transform: uppercase; letter-spacing: -0.01em; line-height: 1; font-size: clamp(20px, 1.8vw, 36px); color: var(--peri-deep); }
-.tr__tools { flex: 1 1 auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.tr__tools a { display: flex; align-items: center; height: clamp(60px, 9vh, 96px); padding: 0 clamp(12px, 1.3vw, 26px); font: 600 clamp(16px, 1.36vw, 28px)/1.15 var(--f-body); text-decoration: none; box-shadow: inset 2px 0 0 rgba(11,11,12,.2); transition: background .2s steps(4, end), color .2s steps(4, end); }
-.tr__tools a:hover, .tr__tools a:focus-visible { background: var(--ink); color: var(--paper); }
+/* C: the doors as one slim bar along the bottom edge; the headline has the screen to itself */
+html[data-fs="c"] .scene--hero.sn { padding-bottom: 0; }
+html[data-fs="c"] .scene--hero .doors { margin: 0 calc(-1 * var(--m)); gap: 0; background: var(--ink); box-shadow: 0 -1px 0 rgba(243,238,228,.3); }
+html[data-fs="c"] .scene--hero .door { background: var(--ink); box-shadow: inset 1px 0 0 rgba(243,238,228,.24); }
+html[data-fs="c"] .scene--hero .door--1 { background: var(--signal); box-shadow: none; }
+@media (min-width: 701px) {
+  html[data-fs="c"] .fx { margin: auto 0; gap: clamp(12px, 2.8vh, 34px); }
+  html[data-fs="c"] .scene--hero .door { padding: 16px clamp(14px, 1.5vw, 30px) 18px var(--m); gap: .4em; }
+  html[data-fs="c"] .scene--hero .door__t { font-size: clamp(19px, 1.7vw, 34px); }
+  html[data-fs="c"] .scene--hero .door__d { font-size: clamp(15px, 1.08vw, 21px); }
+  html[data-fs="c"] .scene--hero .doors li:last-child .door { padding-right: 96px; }
+  html[data-fs="c"] .cue { display: none; }
+}
 @media (max-width: 700px) {
-  .scene--trade { padding: calc(var(--bar-h) + 12px) var(--m) 18px; gap: 14px; }
-  .tr__h { font-size: 9.4vw; }
-  .tr__grid { grid-template: repeat(3, minmax(0, 1fr)) / repeat(2, minmax(0, 1fr)); gap: 10px; }
-  .tr__n { padding: 10px 12px; font-size: min(16px, 4.1vw); }
-  .tr__n::after { display: none; }
-  .tr__band { display: block; }
-  .tr__bh { padding: 14px 14px 8px; font-size: 20px; }
-  .tr__tools { grid-template-columns: minmax(0, 1fr); }
-  .tr__tools a { height: 46px; padding: 0 14px; font-size: 17px; box-shadow: inset 0 1px 0 rgba(11,11,12,.2); }
+  html[data-fs="b"] .scene--hero .doors { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  html[data-fs="b"] .scene--hero .doors li:first-child { grid-column: 1 / -1; }
+  html[data-fs="b"] .scene--hero .doors li + li .door__t { font-size: 16px; }
+  html[data-fs="b"] .scene--hero .doors li + li .door__d { font-size: 15px; }
+  html[data-fs="b"] .scene--hero .doors li + li .door__s { font-size: 14px; }
+  html[data-fs="c"] .scene--hero .door { box-shadow: inset 0 1px 0 rgba(243,238,228,.24); padding-left: var(--m); padding-right: var(--m); }
 }
 </style>
+<!-- END PREVIEW ONLY -->
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<!-- inline copy of assets/logo/kn-build-mark.json: the intro logo must not wait on the network (see js/main.js logoUrl) -->
+<!-- inline copy of assets/logo/kn-build-mark.json: the intro logo must not wait on the network (see js/home.js logoUrl) -->
 <script type="application/json" id="kn-logo-data">{"viewBox":[0,0,797.52,372.46],"k":{"polygons":[[[0.0,0.0],[81.06,0.0],[81.06,372.46],[0.0,372.46]],[[80.79,186.23],[223.54,0.0],[322.82,0.0],[180.09,186.23]],[[80.79,186.23],[180.09,186.23],[322.81,372.46],[223.54,372.46]]],"fill":{"type":"linear","x1":0,"y1":186.23,"x2":322.82,"y2":186.23,"stops":[[0,"#FDFDFE"],[1,"#A9C6FE"]]},"outline":[[0.0,0.0],[81.06,0.0],[81.06,185.878],[223.54,0.0],[322.82,0.0],[180.09,186.23],[322.81,372.46],[223.54,372.46],[81.06,186.582],[81.06,372.46],[0.0,372.46]]},"n":{"pitch":37.236,"blocks":[{"x":356.9,"y":226.49,"s":31.03,"r":4.56,"fill":"#9CBEFE","order":0},{"x":394.13,"y":189.25,"s":31.03,"r":4.56,"fill":"#92B6FD","order":1},{"x":356.9,"y":3.07,"s":31.03,"r":4.56,"fill":"#9CBEFE","order":2},{"x":356.9,"y":114.78,"s":31.03,"r":4.56,"fill":"#9CBEFE","order":3},{"x":394.13,"y":3.07,"s":31.03,"r":4.56,"fill":"#92B6FD","order":4},{"x":394.13,"y":77.54,"s":31.03,"r":4.56,"fill":"#92B6FD","order":5},{"x":356.9,"y":40.31,"s":31.03,"r":4.56,"fill":"#9CBEFE","order":6},{"x":356.9,"y":152.01,"s":31.03,"r":4.56,"fill":"#9CBEFE","order":7},{"x":356.9,"y":189.25,"s":31.03,"r":4.56,"fill":"#9CBEFE","order":8},{"x":356.9,"y":263.72,"s":31.03,"r":4.56,"fill":"#9CBEFE","order":9},{"x":394.13,"y":40.31,"s":31.03,"r":4.56,"fill":"#92B6FD","order":10},{"x":431.37,"y":40.31,"s":31.03,"r":4.56,"fill":"#89AEFD","order":11},{"x":356.9,"y":300.96,"s":31.03,"r":4.56,"fill":"#9CBEFE","order":12},{"x":431.37,"y":3.07,"s":31.03,"r":4.56,"fill":"#89AEFD","order":13},{"x":356.9,"y":77.54,"s":31.03,"r":4.56,"fill":"#9CBEFE","order":14},{"x":356.9,"y":338.19,"s":31.03,"r":4.56,"fill":"#9CBEFE","order":15},{"x":394.13,"y":152.01,"s":31.03,"r":4.56,"fill":"#92B6FD","order":16},{"x":394.13,"y":300.96,"s":31.03,"r":4.56,"fill":"#92B6FD","order":17},{"x":394.13,"y":338.19,"s":31.03,"r":4.56,"fill":"#92B6FD","order":18},{"x":468.61,"y":40.31,"s":31.03,"r":4.56,"fill":"#7FA8FD","order":19},{"x":468.61,"y":152.01,"s":31.03,"r":4.56,"fill":"#7FA8FD","order":20},{"x":394.13,"y":114.78,"s":31.03,"r":4.56,"fill":"#92B6FD","order":21},{"x":431.37,"y":77.54,"s":31.03,"r":4.56,"fill":"#89AEFD","order":22},{"x":468.61,"y":77.54,"s":31.03,"r":4.56,"fill":"#7FA8FD","order":23},{"x":468.61,"y":114.78,"s":31.03,"r":4.56,"fill":"#7FA8FD","order":24},{"x":394.13,"y":226.49,"s":31.03,"r":4.56,"fill":"#92B6FD","order":25},{"x":394.13,"y":263.72,"s":31.03,"r":4.56,"fill":"#92B6FD","order":26},{"x":505.84,"y":77.54,"s":31.03,"r":4.56,"fill":"#76A0FE","order":27},{"x":505.84,"y":114.78,"s":31.03,"r":4.56,"fill":"#76A0FE","order":28},{"x":505.84,"y":189.25,"s":31.03,"r":4.56,"fill":"#76A0FE","order":29},{"x":505.84,"y":152.01,"s":31.03,"r":4.56,"fill":"#76A0FE","order":30},{"x":543.08,"y":189.25,"s":31.03,"r":4.56,"fill":"#6D9AFD","order":31},{"x":543.08,"y":152.01,"s":31.03,"r":4.56,"fill":"#6D9AFD","order":32},{"x":543.08,"y":226.49,"s":31.03,"r":4.56,"fill":"#6D9AFD","order":33},{"x":580.31,"y":226.49,"s":31.03,"r":4.56,"fill":"#6393FD","order":34},{"x":580.31,"y":189.25,"s":31.03,"r":4.56,"fill":"#6393FD","order":35},{"x":729.26,"y":152.01,"s":31.03,"r":4.56,"fill":"#23428F","order":36},{"x":766.49,"y":77.54,"s":31.03,"r":4.56,"fill":"#172F6B","order":37},{"x":617.55,"y":338.19,"s":31.03,"r":4.56,"fill":"#5A8CFD","order":38},{"x":654.79,"y":77.54,"s":31.03,"r":4.56,"fill":"#5285FE","order":39},{"x":654.79,"y":338.19,"s":31.03,"r":4.56,"fill":"#5285FE","order":40},{"x":729.26,"y":114.78,"s":31.03,"r":4.56,"fill":"#23428E","order":41},{"x":654.79,"y":3.07,"s":31.03,"r":4.56,"fill":"#5285FE","order":42},{"x":654.79,"y":40.31,"s":31.03,"r":4.56,"fill":"#5285FE","order":43},{"x":580.31,"y":263.72,"s":31.03,"r":4.56,"fill":"#6393FD","order":44},{"x":617.55,"y":300.96,"s":31.03,"r":4.56,"fill":"#5A8CFD","order":45},{"x":654.79,"y":152.01,"s":31.03,"r":4.56,"fill":"#5285FE","order":46},{"x":654.79,"y":226.49,"s":31.03,"r":4.56,"fill":"#5285FE","order":47},{"x":692.02,"y":189.25,"s":31.03,"r":4.56,"fill":"#487DFF","order":48},{"x":617.55,"y":263.72,"s":31.03,"r":4.56,"fill":"#5A8CFD","order":49},{"x":692.02,"y":3.07,"s":31.03,"r":4.56,"fill":"#487DFF","order":50},{"x":692.02,"y":263.72,"s":31.03,"r":4.56,"fill":"#487DFF","order":51},{"x":617.55,"y":226.49,"s":31.03,"r":4.56,"fill":"#5A8CFD","order":52},{"x":654.79,"y":114.78,"s":31.03,"r":4.56,"fill":"#5285FE","order":53},{"x":654.79,"y":189.25,"s":31.03,"r":4.56,"fill":"#5285FE","order":54},{"x":654.79,"y":300.96,"s":31.03,"r":4.56,"fill":"#5285FE","order":55},{"x":692.02,"y":40.31,"s":31.03,"r":4.56,"fill":"#487DFF","order":56},{"x":692.02,"y":226.49,"s":31.03,"r":4.56,"fill":"#487DFF","order":57},{"x":692.02,"y":338.19,"s":31.03,"r":4.56,"fill":"#487DFF","order":58},{"x":654.79,"y":263.72,"s":31.03,"r":4.56,"fill":"#5285FE","order":59},{"x":692.02,"y":300.96,"s":31.03,"r":4.56,"fill":"#487DFF","order":60}]},"colors":{"white":"#FDFDFE","periLight":"#9CBEFE","peri":"#729DFD","periDeep":"#487DFF"}}</script>
 <script type="importmap">
 { "imports": {
@@ -100,9 +80,7 @@ html:not([data-state="live"]) .tr__p img { display: none; }   /* the pictures lo
 } }
 </script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
-<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/lenis@1.3.11/dist/lenis.min.js"></script>
-<script type="module" src="js/main.js?v=1014"></script>
+<script type="module" src="js/home.js?v=1"></script>
 <script defer src="js/track-config.js?v=3"></script>
 <script defer src="js/track.js?v=6"></script>
 <!-- seo-schema -->
@@ -150,11 +128,6 @@ html:not([data-state="live"]) .tr__p img { display: none; }   /* the pictures lo
         <li><a href="/partners.html">Earn with KN</a></li>
       </ul>
     </nav>
-    <div class="bar__build bar__build--1 mono" aria-hidden="true">
-      <span class="bar__chap">Sample build</span>
-      <span class="bar__url"><i></i>yourbakery.com</span>
-      <span class="bar__tag">Sample design</span>
-    </div>
     <div class="bar__right">
       <a class="btn btn--bar btn--line" href="#plans" data-cursor="click">Start now</a>
     </div>
@@ -162,153 +135,167 @@ html:not([data-state="live"]) .tr__p img { display: none; }   /* the pictures lo
 
   <main class="scenes">
 
-    <!-- B1 HERO -->
-    <section class="scene scene--hero" id="top" aria-labelledby="hero-h1">
-      <p class="hero__fear js-snap">If customers can’t find you online, they find your competitor.</p>
-      <div class="hero__h1" data-k="6.4013" style="--k:6.4013" role="img" aria-label="Watch it build.">
-        <span class="hl hl--1" aria-hidden="true">Watch it</span>
-        <span class="hl hl--2" aria-hidden="true"><em>build.</em></span>
-      </div>
-      <div class="hero__row">
-        <p class="price js-snap">
-          <span class="price__from">Website plans from</span>
-          <span class="price__big" aria-label="$499"><span class="cur">$</span><span class="js-roll" data-to="499" aria-hidden="true"><span class="roll"><span class="roll__col" data-d="4"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span><span class="roll"><span class="roll__col" data-d="9"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span><span class="roll"><span class="roll__col" data-d="9"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span></span></span>
-          <span class="price__rest"><b>once, or $99 a month.</b><span>Built and run for you.</span></span>
-        </p>
-        <div class="hero__side">
-          <h1 class="hero__sub js-snap" id="hero-h1">Small business websites, social media and software, at a fixed price.</h1>
-          <ul class="badges hero__badges"><li class="badge js-snap">$0 setup</li><li class="badge js-snap">Pay once or monthly</li><li class="badge js-snap">We build it and run it</li></ul>
-          <a class="hero__rf js-snap" href="terms.html#first-draft-refund" data-cursor="click"><span class="hero__rfh"><span class="hero__rfq">Don't like your first draft?</span> <span class="hero__rfa">Full refund.</span></span> <span class="hero__rfp">Within 5 days. Launch, Business and Pro plans.</span></a>
-          <div class="hero__btns">
-            <a class="btn btn--xl js-snap" href="#plans" data-cursor="click">See website plans</a>
-            <a class="btn btn--xl btn--paper js-snap" href="https://wa.me/13074359384" target="_blank" rel="noopener" data-cursor="click">Chat now</a>
+    <!-- The nine scenes (approved order and words, 27 Dec 2026). One scroll = one scene: js/home.js. Each scene fits one screen: css/home.css. -->
+
+    <!-- 1 FIRST SCREEN, three doors -->
+    <section class="scene sn scene--hero" id="top" aria-labelledby="hero-h1">
+      <div class="in">
+        <div class="fx">
+          <p class="hero__fear js-snap">If customers can’t find you online, they find your competitor.</p>
+          <h1 class="hx" id="hero-h1">Small business <br>websites, social <br class="p">media <br class="d">and <br class="p">software, <br><em>at a fixed price.</em></h1>
+          <div class="facts">
+            <ul class="badges factb"><li class="badge js-snap">$0 setup<i class="dotsep" aria-hidden="true">·</i></li><li class="badge js-snap">Pay once or monthly<i class="dotsep" aria-hidden="true">·</i></li><li class="badge js-snap">We build it and run it</li></ul>
+            <a class="btn btn--paper fx__chat js-snap" href="https://wa.me/13074359384" target="_blank" rel="noopener" data-cursor="click">Chat now</a>
           </div>
         </div>
-      </div>
-    </section>
-
-    <!-- P WEBSITE PLANS -->
-    <section class="scene scene--plans pk" id="plans" aria-labelledby="plans-h">
-      <div class="pk__head">
-        <h2 class="pk__h js-snap" id="plans-h">Website plans</h2>
-        <div class="pk__copy">
-          <div class="fs">
-            <p class="fs__fear js-snap"><span class="fs__t">Big quotes. Long waits. Sites nobody updates.</span></p>
-            <p class="fs__sol js-snap">$0 setup. Live in days. We run it for you.</p>
-          </div>
-          <div class="pay">
-            <div class="pay__sw js-snap" role="group" aria-label="Ways to pay"><button class="pay__b" type="button" data-pay="once" aria-pressed="true" data-cursor="click">Pay once</button><button class="pay__b" type="button" data-pay="monthly" aria-pressed="false" data-cursor="click">Pay monthly</button></div>
-            <p class="pay__rule js-snap">Pay once is the cheaper total; pay monthly is the nothing-upfront route. Read our <a href="/blog/">cost guides</a>.</p>
-            <p class="vh" id="pay-live" aria-live="polite"></p>
-          </div>
-        </div>
-      </div>
-      <div class="pln is-long" data-open="0">
-        <article class="plc plc--inv js-tiles is-open" data-plan="0">
-          <div class="plc__in">
-            <h3 class="plc__name js-c"><button class="plc__tab" type="button" aria-expanded="true" aria-controls="plc-more-0">Launch</button></h3>
-            <div class="plc__pr" data-pay-plan="launch"><p class="plc__price js-c" aria-label="$499 once"><span class="cur">$</span><span class="js-roll" data-to="499"></span></p><p class="plc__per js-c">once</p><p class="plc__alt js-c">or $99 a month, nothing upfront</p></div>
-            <div class="plc__more" id="plc-more-0">
-              <p class="plc__pitch js-c">Get your business online.</p>
-              <div class="plc__stats"><p class="plc__stat js-c"><b>5</b><span>pages</span></p><p class="plc__stat js-c"><b>1</b><span>business mailbox</span></p></div>
-              <ul class="plc__list js-c"><li>5 pages, your domain and a business mailbox</li><li>Hosting, backups and upkeep</li><li>Unlimited small updates</li><li>Set up to be found on Google</li></ul>
-              <div class="plc__go"><a class="btn plc__btn js-c" href="start.html?plan=launch&amp;pay=once" data-cursor="click">Start now</a><a class="see plc__see js-c" href="website-plans.html?pay=once#launch">See everything included</a></div>
-            </div>
-          </div>
-        </article>
-        <article class="plc js-tiles" data-plan="1">
-          <div class="plc__in">
-            <h3 class="plc__name js-c"><button class="plc__tab" type="button" aria-expanded="false" aria-controls="plc-more-1">Business</button></h3>
-            <div class="plc__pr" data-pay-plan="business"><p class="plc__price js-c" aria-label="$899 once"><span class="cur">$</span><span class="js-roll" data-to="899"></span></p><p class="plc__per js-c">once</p><p class="plc__alt js-c">or $179 a month, nothing upfront</p></div>
-            <div class="plc__more" id="plc-more-1">
-              <p class="plc__pitch js-c">Run the business from it.</p>
-              <div class="plc__stats"><p class="plc__stat js-c"><b>10</b><span>pages</span></p><p class="plc__stat js-c"><b>3</b><span>business mailboxes</span></p></div>
-              <ul class="plc__list js-c"><li>Everything in Launch</li><li>Your customers book and pay on your site</li><li>Every lead in one inbox, with quotes and review requests</li><li>Dashboard: leads, bookings and invoices on one screen</li><li>24/7 support, 3 mailboxes, 1 TB drive</li></ul>
-              <div class="plc__go"><a class="btn btn--line plc__btn js-c" href="start.html?plan=business&amp;pay=once" data-cursor="click">Start now</a><a class="see plc__see js-c" href="website-plans.html?pay=once#business">See everything included</a></div>
-            </div>
-          </div>
-        </article>
-        <article class="plc js-tiles" data-plan="2">
-          <div class="plc__in">
-            <h3 class="plc__name js-c"><button class="plc__tab" type="button" aria-expanded="false" aria-controls="plc-more-2">Pro</button></h3>
-            <div class="plc__pr" data-pay-plan="pro"><p class="plc__price js-c is-long" aria-label="$1,650 once"><span class="cur">$</span><span class="js-roll" data-to="1,650"></span></p><p class="plc__per js-c">once</p><p class="plc__alt js-c">or $329 a month, nothing upfront</p></div>
-            <div class="plc__more" id="plc-more-2">
-              <p class="plc__pitch js-c">Room to grow.</p>
-              <div class="plc__stats"><p class="plc__stat js-c"><b>20</b><span>pages</span></p><p class="plc__stat js-c"><b>5</b><span>business mailboxes</span></p></div>
-              <ul class="plc__list js-c"><li>Everything in Business</li><li>20 pages: more services, 3 town pages, Team, Blog, Careers</li><li>Monthly search work with a rank report</li><li>5 mailboxes</li></ul>
-              <div class="plc__go"><a class="btn btn--line plc__btn js-c" href="start.html?plan=pro&amp;pay=once" data-cursor="click">Start now</a><a class="see plc__see js-c" href="website-plans.html?pay=once#pro">See everything included</a></div>
-            </div>
-          </div>
-        </article>
-        <article class="plc js-tiles" data-plan="3">
-          <div class="plc__in">
-            <h3 class="plc__name js-c"><button class="plc__tab" type="button" aria-expanded="false" aria-controls="plc-more-3">Store</button></h3>
-            <div class="plc__pr" data-pay-plan="store"><p class="plc__price js-c is-long" aria-label="$2,490 once"><span class="cur">$</span><span class="js-roll" data-to="2,490"></span></p><p class="plc__per js-c">once</p><p class="plc__alt js-c">or $499 a month, nothing upfront</p></div>
-            <div class="plc__more" id="plc-more-3">
-              <p class="plc__pitch js-c">Sell online.</p>
-              <div class="plc__stats"><p class="plc__stat js-c"><small>up to</small><b>100</b><span>products</span></p><p class="plc__stat js-c"><b>5</b><span>business mailboxes</span></p></div>
-              <ul class="plc__list js-c"><li>Shop, cart, checkout and customer accounts</li><li>Growth pack: search-ready products and free Google Shopping listings</li><li>Monthly search work with a rank and sales report</li><li>Office tools, dashboard and 24/7 support</li></ul>
-              <div class="plc__go"><a class="btn btn--line plc__btn js-c" href="start.html?plan=store&amp;pay=once" data-cursor="click">Start now</a><a class="see plc__see js-c" href="website-plans.html?pay=once#store">See everything included</a></div>
-            </div>
-          </div>
-        </article>
-        <figure class="pv js-tiles" data-level="0" aria-label="Sample design: a fictional garage website that grows with each plan">
-          <div class="pv__bar js-c" aria-hidden="true">
-            <span class="pv__tag">Sample design</span>
-            <span class="pv__url">yourgarage.com</span>
-            <span class="pv__count"><span data-only="0">5 pages</span><span data-only="1">10 pages</span><span data-only="2">20 pages</span><span data-only="3">Shop, up to 100 products</span></span>
-          </div>
-          <div class="pv__site">
-            <div class="gs-nav js-c">
-              <span class="gs-brand">Millbrook Auto Repair</span>
-              <span class="gs-cart" data-from="3">Cart 2</span>
-              <span class="gs-call">Call the shop</span>
-              <span class="gs-links"><span>Home</span><span>Services</span><span>Hours</span><span>Visit</span><span>Contact</span><span data-from="1">Book</span><span data-from="2">Team</span><span data-from="2">Blog</span><span data-from="2">Careers</span><span data-from="3">Shop</span></span>
-            </div>
-            <div class="gs-hero js-c"><p class="gs-h">Honest repairs. Done on time.</p></div>
-            <div class="gs-grid">
-              <div class="gs-part js-c" data-from="0"><p class="gs-t">Services</p><p class="gs-d">Oil change · Brakes · Tires · Diagnostics</p></div>
-              <div class="gs-part js-c" data-from="0"><p class="gs-t">Hours</p><p class="gs-d">Mon to Fri 7 am to 6 pm<br>Sat 8 am to 1 pm</p></div>
-              <div class="gs-part js-c" data-from="0"><p class="gs-t">Visit</p><p class="gs-d">88 Mill Road<br>Directions</p></div>
-              <div class="gs-part gs-part--2 js-c" data-from="1"><p class="gs-t">Book a service</p><div class="gs-chips"><span>Tue</span><span class="on">Wed</span><span>Thu</span><span>8:00</span><span class="on">10:30</span><span>1:15</span><span class="go">Book</span></div></div>
-              <div class="gs-part js-c" data-from="1"><p class="gs-t">Dashboard</p><ul class="gs-rows"><li>Bookings<b>Open</b></li><li>Mailboxes<b>3</b></li><li>Drive<b>1 TB</b></li></ul></div>
-              <div class="gs-part gs-part--2 js-c" data-from="2"><p class="gs-t">Team · Blog · Careers</p><p class="gs-d">Meet the mechanics, read the tips, join the crew.</p></div>
-              <div class="gs-part js-c" data-from="2"><p class="gs-t">Town pages</p><p class="gs-d">Millbrook · Eastfield · Oak Hill</p></div>
-              <div class="gs-part gs-part--3 js-c" data-from="3"><p class="gs-t">Parts shop</p><div class="gs-shop"><span class="gs-prod">Wiper blades<b>$24</b></span><span class="gs-prod">Floor mats<b>$39</b></span><span class="gs-prod">Oil filter<b>$12</b></span></div></div>
-            </div>
-          </div>
-          <i class="pv__placer" aria-hidden="true"></i>
-        </figure>
-      </div>
-    </section>
-
-    <!-- T PICK YOUR TRADE + FREE TOOLS BAND (26 Dec 2026): the six trade pages and the three free things -->
-    <section class="scene scene--trade" id="trade" aria-labelledby="trade-h">
-      <h2 class="tr__h js-snap" id="trade-h">Pick your <em>trade.</em></h2>
-      <ul class="tr__grid" aria-label="Website pages by trade">
-        <li class="js-snap"><a href="/restaurant-website-design.html"><span class="tr__p"><img src="/assets/proof/restaurant-720.webp" width="720" height="432" loading="lazy" decoding="async" alt="Sample restaurant website"></span><span class="tr__n">Restaurant</span></a></li>
-        <li class="js-snap"><a href="/contractor-website-design.html"><span class="tr__p"><img src="/assets/proof/contractor-720.webp" width="720" height="432" loading="lazy" decoding="async" alt="Sample contractor website"></span><span class="tr__n">Contractor</span></a></li>
-        <li class="js-snap"><a href="/hvac-website-design.html"><span class="tr__p"><img src="/assets/proof/hvac-720.webp" width="720" height="432" loading="lazy" decoding="async" alt="Sample HVAC website"></span><span class="tr__n">HVAC</span></a></li>
-        <li class="js-snap"><a href="/plumber-website-design.html"><span class="tr__p"><img src="/assets/proof/plumber-720.webp" width="720" height="432" loading="lazy" decoding="async" alt="Sample plumber website"></span><span class="tr__n">Plumber</span></a></li>
-        <li class="js-snap"><a href="/medical-website-design.html"><span class="tr__p"><img src="/assets/proof/medical-720.webp" width="720" height="432" loading="lazy" decoding="async" alt="Sample medical website"></span><span class="tr__n">Medical</span></a></li>
-        <li class="js-snap"><a href="/therapist-website-design.html"><span class="tr__p"><img src="/assets/proof/therapist-720.webp" width="720" height="432" loading="lazy" decoding="async" alt="Sample therapist website"></span><span class="tr__n">Therapist</span></a></li>
-      </ul>
-      <div class="tr__band js-snap">
-        <h3 class="tr__bh" id="tools-h">Free tools</h3>
-        <ul class="tr__tools" aria-labelledby="tools-h">
-          <li><a href="/website-scorecard.html">Website scorecard</a></li>
-          <li><a href="/free-website-templates.html">Free website templates</a></li>
-          <li><a href="/website-planning-guide.html">Website planning guide</a></li>
+        <ul class="doors">
+          <li class="js-snap"><a class="door door--1" href="#build"><span class="door__t">Get it built<i class="door__a" aria-hidden="true"></i></span><span class="door__d"><span class="r">Websites from $99 a month<i> · </i></span><span class="r">Social media from $499 a month<i> · </i></span><span class="r">Software and CRM, priced before we build</span></span></a></li>
+          <li class="js-snap"><a class="door" href="#tools"><span class="door__t">Free tools<i class="door__a" aria-hidden="true"></i></span><span class="door__d">Score your website in two minutes. Guides and templates, free.</span></a></li>
+          <li class="js-snap"><a class="door" href="#earn"><span class="door__t">Earn with KN<i class="door__a" aria-hidden="true"></i></span><span class="door__d">One client. $4,317 in your first year. <span class="door__s">A Full social media client you sell, if they stay the year.</span></span></a></li>
         </ul>
       </div>
     </section>
 
-    <!-- S SOCIAL MEDIA (flat periwinkle) -->
-    <section class="scene scene--social pk" id="social" aria-labelledby="social-h">
-      <div class="so__main">
-        <div class="pk__head pk__head--stack">
-          <h2 class="pk__h js-snap" id="social-h">Social media, <em>done for you.</em></h2>
-          <div class="pk__copy">
+    <!-- 2 THE PROBLEM, one per service (three equal cards) -->
+    <section class="scene sn scene--problem" id="problem" aria-labelledby="problem-h">
+      <div class="in">
+        <h2 class="hh js-snap" id="problem-h">Three ways a good business loses customers <em>it never sees.</em></h2>
+        <ul class="tri">
+          <li class="bx pb js-tiles">
+            <h3 class="lb js-c">Websites</h3>
+            <div class="gl gl--w" data-gl="sites" aria-hidden="true"></div>
+            <p class="pb__a js-c">We opened 150 auto repair shop websites on a phone.</p>
+            <p class="pb__n js-c"><b>95%</b> <span>showed no price for any service.</span> <b>40%</b> <span>had no call button on the first screen.</span></p>
+            <a class="see js-c" href="auto-repair-website-study.html" data-cursor="click">Read the study</a>
+          </li>
+          <li class="bx pb js-tiles">
+            <h3 class="lb js-c">Social media</h3>
+            <div class="gl gl--w" data-gl="posts" aria-hidden="true"></div>
+            <p class="pb__b js-c">Your doors are open. Does your page say so?</p>
+            <p class="pb__a js-c">A last post from months ago reads as closed.</p>
+            <a class="see js-c" href="#social" data-cursor="click">See social media plans</a>
+          </li>
+          <li class="bx pb js-tiles">
+            <h3 class="lb js-c">Software and CRM</h3>
+            <div class="gl gl--w" data-gl="sheet" aria-hidden="true"></div>
+            <p class="pb__b js-c">One person knows how the spreadsheet works.</p>
+            <p class="pb__a js-c">Friday is their day off.</p>
+            <a class="see js-c" href="contact.html?need=software" data-cursor="click">Send one workflow, get a free prototype</a>
+          </li>
+        </ul>
+        <div class="foot"><a class="btn btn--l js-snap" href="website-scorecard.html" data-cursor="click">Score your own website, free</a></div>
+      </div>
+    </section>
+
+    <!-- 3 FREE TOOLS AND GUIDES (a new tool is added here the day it goes live) -->
+    <section class="scene sn sn--light scene--tools" id="tools" aria-labelledby="tools-h">
+      <div class="in">
+        <div class="tl">
+          <div class="tl__h"><h2 class="hh js-snap" id="tools-h">Free tools <em>and guides.</em></h2><p class="lede js-snap">Use them whether you hire us or not.</p></div>
+          <div class="bx tc js-tiles"><div class="tc__g" aria-hidden="true"><div class="g g--score" data-g="score"></div></div><h3 class="js-c"><a class="st" href="website-scorecard.html">Website scorecard</a></h3><p class="js-c">12 questions, two minutes, the three fixes to start with.</p></div>
+          <div class="bx tc js-tiles"><div class="tc__g" aria-hidden="true"><div class="g g--six" data-g="six"></div></div><h3 class="js-c"><a class="st" href="free-website-templates.html">Free website templates</a></h3><p class="js-c">Six layouts you can copy.</p></div>
+          <div class="bx tc js-tiles"><div class="tc__g" aria-hidden="true"><div class="g g--plan" data-g="plan"></div></div><h3 class="js-c"><a class="st" href="website-planning-guide.html">Website planning guide</a></h3><p class="js-c">Plan your pages before anyone builds them.</p></div>
+          <div class="bx tc js-tiles"><div class="tc__g" aria-hidden="true"><div class="g g--cost" data-g="cost"></div></div><h3 class="js-c"><a class="st" href="/blog/">Cost guides</a></h3><p class="js-c">What a small business website costs, once or monthly.</p></div>
+          <div class="bx tc js-tiles"><div class="tc__g" aria-hidden="true"><div class="g g--dots" data-g="dots"></div></div><h3 class="js-c">Our studies</h3><p class="js-c"><a href="auto-repair-website-study.html">150 auto repair shops</a> and <a href="plumber-website-study.html">150 plumbers</a>, opened on a phone.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 WHAT WE BUILD (three equal cards) -->
+    <section class="scene sn scene--build" id="build" aria-labelledby="build-h">
+      <div class="in">
+        <div class="hd hd--b"><h2 class="hh js-snap" id="build-h">The only company your business <em>needs online.</em></h2><p class="lede js-snap">Fixed prices. Done for you.</p></div>
+        <div class="tri">
+          <article class="bx sv js-tiles">
+            <div class="sv__v sv__v--l js-c" aria-hidden="true"><img data-src="assets/proof/barber-1120.webp" data-src-s="assets/proof/barber-720.webp" alt=""></div>
+            <div class="sv__b">
+              <h3 class="lb js-c">Websites</h3>
+              <p class="sv__l js-c">Built and run for you. Live in days.</p>
+              <p class="sv__p js-c"><span>From</span> <span class="fig" role="text" aria-label="$99"><span class="cur">$</span><span class="js-roll" data-to="99">99</span></span> <span>a month, or $499 once.</span></p>
+              <a class="btn js-c" href="#plans" data-cursor="click">See website plans</a>
+            </div>
+          </article>
+          <article class="bx sv js-tiles">
+            <div class="sv__v sv__v--3 js-c" aria-hidden="true"><img data-src="assets/reels/reel-4.jpg" alt=""><img data-src="assets/reels/reel-6.jpg" alt=""><img data-src="assets/reels/reel-2.jpg" alt=""></div>
+            <div class="sv__b">
+              <h3 class="lb js-c">Social media</h3>
+              <p class="sv__l js-c">We plan it. We make it. We post it.</p>
+              <p class="sv__p js-c"><span>From</span> <span class="fig" role="text" aria-label="$499"><span class="cur">$</span><span class="js-roll" data-to="499">499</span></span> <span>a month.</span></p>
+              <a class="btn js-c" href="#social" data-cursor="click">See social media plans</a>
+            </div>
+          </article>
+          <article class="bx sv js-tiles">
+            <div class="sv__v sv__v--c js-c" aria-hidden="true"><img data-src="assets/scenes/software.jpg" alt=""></div>
+            <div class="sv__b">
+              <h3 class="lb js-c">Software and CRM</h3>
+              <p class="sv__l js-c">Free prototype in 72 hours. Fixed quote before we build.</p>
+              <p class="sv__p js-c"><span>Starter builds from</span> <span class="fig" role="text" aria-label="$4,900."><span class="cur">$</span><span class="js-roll" data-to="4,900">4,900</span><span class="sep">.</span></span></p>
+              <a class="btn js-c" href="#software" data-cursor="click">How a build works</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 WEBSITES: the four plans and the trade samples on one screen -->
+    <section class="scene sn scene--plans" id="plans" aria-labelledby="plans-h">
+      <div class="in">
+        <div class="hd">
+          <h2 class="hh js-snap" id="plans-h">Website plans</h2>
+          <div class="hd__c">
+            <div class="fs">
+              <p class="fs__fear js-snap"><span class="fs__t">Big quotes. Long waits. Sites nobody updates.</span></p>
+              <p class="fs__sol js-snap">$0 setup. Live in days. We run it for you.</p>
+            </div>
+            <div class="pay__sw js-snap" role="group" aria-label="Ways to pay"><button class="pay__b" type="button" data-pay="once" aria-pressed="true" data-cursor="click">Pay once</button><button class="pay__b" type="button" data-pay="monthly" aria-pressed="false" data-cursor="click">Pay monthly</button></div>
+            <p class="vh" id="pay-live" aria-live="polite"></p>
+          </div>
+        </div>
+        <div class="sp">
+          <div class="rws">
+            <article class="bx bx--p rw js-tiles">
+              <div class="rw__id"><h3 class="rw__n js-c">Launch</h3><p class="rw__d js-c">Get your business online.</p></div>
+              <div class="rw__pr" data-pay-plan="launch"><p class="fig rw__p js-c" aria-label="$499 once"><span class="cur">$</span><span class="js-roll" data-to="499">499</span></p><p class="rw__u js-c"><span class="plc__per">once</span> <span class="plc__alt">or $99 a month</span></p></div>
+              <div class="rw__go"><a class="btn plc__btn js-c" href="start.html?plan=launch&amp;pay=once" data-cursor="click">Start now</a><a class="see plc__see js-c" href="website-plans.html?pay=once#launch">See everything included</a></div>
+            </article>
+            <article class="bx rw js-tiles">
+              <div class="rw__id"><h3 class="rw__n js-c">Business</h3><p class="rw__d js-c">Run the business from it.</p></div>
+              <div class="rw__pr" data-pay-plan="business"><p class="fig rw__p js-c" aria-label="$899 once"><span class="cur">$</span><span class="js-roll" data-to="899">899</span></p><p class="rw__u js-c"><span class="plc__per">once</span> <span class="plc__alt">or $179 a month</span></p></div>
+              <div class="rw__go"><a class="btn btn--line plc__btn js-c" href="start.html?plan=business&amp;pay=once" data-cursor="click">Start now</a><a class="see plc__see js-c" href="website-plans.html?pay=once#business">See everything included</a></div>
+            </article>
+            <article class="bx rw js-tiles">
+              <div class="rw__id"><h3 class="rw__n js-c">Pro</h3><p class="rw__d js-c">Room to grow.</p></div>
+              <div class="rw__pr" data-pay-plan="pro"><p class="fig rw__p is-long js-c" aria-label="$1,650 once"><span class="cur">$</span><span class="js-roll" data-to="1,650">1,650</span></p><p class="rw__u js-c"><span class="plc__per">once</span> <span class="plc__alt">or $329 a month</span></p></div>
+              <div class="rw__go"><a class="btn btn--line plc__btn js-c" href="start.html?plan=pro&amp;pay=once" data-cursor="click">Start now</a><a class="see plc__see js-c" href="website-plans.html?pay=once#pro">See everything included</a></div>
+            </article>
+            <article class="bx rw js-tiles">
+              <div class="rw__id"><h3 class="rw__n js-c">Store</h3><p class="rw__d js-c">Sell online.</p></div>
+              <div class="rw__pr" data-pay-plan="store"><p class="fig rw__p is-long js-c" aria-label="$2,490 once"><span class="cur">$</span><span class="js-roll" data-to="2,490">2,490</span></p><p class="rw__u js-c"><span class="plc__per">once</span> <span class="plc__alt">or $499 a month</span></p></div>
+              <div class="rw__go"><a class="btn btn--line plc__btn js-c" href="start.html?plan=store&amp;pay=once" data-cursor="click">Start now</a><a class="see plc__see js-c" href="website-plans.html?pay=once#store">See everything included</a></div>
+            </article>
+          </div>
+          <div class="tw" id="work">
+            <p class="tw__h js-snap">See it for your trade:</p>
+            <div class="tw__t js-snap" role="group" aria-label="See it for your trade">
+              <button type="button" data-tw="0" data-url="yourbakery.com" aria-pressed="true" data-cursor="click">Bakery</button><button type="button" data-tw="1" data-url="yourbarbershop.com" aria-pressed="false" data-cursor="click">Barbershop</button><button type="button" data-tw="2" data-url="yourgarage.com" aria-pressed="false" data-cursor="click">Auto repair</button><button type="button" data-tw="3" data-url="yourdentist.com" aria-pressed="false" data-cursor="click">Dentist</button>
+            </div>
+            <a class="tw__f js-snap" href="samples.html" data-cursor="click">
+              <span class="tw__bar"><span class="tw__tag">Sample design</span><span class="tw__url">yourbakery.com</span></span>
+              <span class="tw__s"><i class="ld" aria-hidden="true"></i><img class="is-on" data-src="assets/proof/bakery-1120.webp" data-src-s="assets/proof/bakery-720.webp" width="1120" height="672" alt="Sample Bakery website"><img data-tap="assets/proof/barber-1120.webp" data-tap-s="assets/proof/barber-720.webp" width="1120" height="672" alt="Sample Barbershop website"><img data-tap="assets/proof/garage-1120.webp" data-tap-s="assets/proof/garage-720.webp" width="1120" height="672" alt="Sample Auto repair website"><img data-tap="assets/proof/dental-1120.webp" data-tap-s="assets/proof/dental-720.webp" width="1120" height="672" alt="Sample Dentist website"></span>
+            </a>
+            <p class="tw__l js-snap" id="trade"><b>Your trade:</b> <a href="/restaurant-website-design.html">Restaurant</a> · <a href="/contractor-website-design.html">Contractor</a> · <a href="/hvac-website-design.html">HVAC</a> · <a href="/plumber-website-design.html">Plumber</a> · <a href="/medical-website-design.html">Medical</a> · <a href="/therapist-website-design.html">Therapist</a></p>
+          </div>
+        </div>
+        <p class="note rf js-snap">Don't like your first draft? <a href="terms.html#first-draft-refund">Full refund</a> within 5 days, on Launch, Business and Pro.</p>
+      </div>
+    </section>
+
+    <!-- 6 SOCIAL MEDIA -->
+    <section class="scene sn sn--light scene--social" id="social" aria-labelledby="social-h">
+      <div class="in">
+        <div class="hd">
+          <h2 class="hh js-snap" id="social-h">Social media, <em>done for you.</em></h2>
+          <div class="hd__c">
             <div class="fs">
               <p class="fs__fear js-snap"><span class="fs__t">No time. No ideas. A page gone quiet.</span></p>
               <p class="fs__sol js-snap">We plan it. We make it. We post it.</p>
@@ -316,197 +303,96 @@ html:not([data-state="live"]) .tr__p img { display: none; }   /* the pictures lo
             <ul class="badges"><li class="badge js-snap">$0 setup</li><li class="badge js-snap">Month to month</li><li class="badge js-snap">Cancel anytime</li><li class="badge js-snap">Files are yours</li></ul>
           </div>
         </div>
-        <div class="cards cards--3">
-          <article class="card card--inv">
-            <h3 class="card__name js-c">Essential</h3>
-            <div class="card__pr"><p class="card__price js-c" aria-label="$499 a month"><span class="cur">$</span><span class="js-roll" data-to="499"></span></p><p class="card__per js-c">a month</p></div>
-            <p class="card__pitch js-c">Be present on Facebook and Instagram.</p>
-            <div class="card__body"><div class="card__stats"><p class="stat js-c"><b>10</b><span>posts a month</span></p><p class="stat js-c"><b>2</b><span>platforms</span></p></div><p class="card__plat js-c">Facebook · Instagram</p><ul class="card__list js-c"><li>4 videos, 3 graphics, 3 photo or carousel posts</li><li>One-page monthly report</li></ul></div>
-            <a class="btn card__btn js-c" href="start.html?plan=essential" data-cursor="click">Start now</a>
-            <a class="see card__see js-c" href="social-media.html#essential">See everything included</a>
-          </article>
-          <article class="card">
-            <h3 class="card__name js-c">Growth</h3>
-            <div class="card__pr"><p class="card__price js-c" aria-label="$899 a month"><span class="cur">$</span><span class="js-roll" data-to="899"></span></p><p class="card__per js-c">a month</p></div>
-            <p class="card__pitch js-c">Grow and engage on four platforms.</p>
-            <div class="card__body"><div class="card__stats"><p class="stat js-c"><b>20</b><span>posts a month</span></p><p class="stat js-c"><b>4</b><span>platforms</span></p></div><p class="card__plat js-c">+ TikTok or LinkedIn</p><ul class="card__list js-c"><li>Everything in Essential</li><li>8 stories a month</li><li>We reply to comments and messages</li><li>A call every quarter</li></ul></div>
-            <a class="btn btn--line card__btn js-c" href="start.html?plan=growth" data-cursor="click">Start now</a>
-            <a class="see card__see js-c" href="social-media.html#growth">See everything included</a>
-          </article>
-          <article class="card">
-            <h3 class="card__name js-c">Full</h3>
-            <div class="card__pr"><p class="card__price js-c" aria-label="$1,799 a month"><span class="cur">$</span><span class="js-roll" data-to="1,799"></span></p><p class="card__per js-c">a month</p></div>
-            <p class="card__pitch js-c">Own your local market on five platforms.</p>
-            <div class="card__body"><div class="card__stats"><p class="stat js-c"><b>30</b><span>posts a month</span></p><p class="stat js-c"><b>5</b><span>platforms</span></p></div><p class="card__plat js-c">+ two of TikTok, LinkedIn, YouTube Shorts</p><ul class="card__list js-c"><li>Everything in Growth</li><li>16 stories a month</li><li>Ads managed, on your own ad budget</li></ul></div>
-            <a class="btn btn--line card__btn js-c" href="start.html?plan=full" data-cursor="click">Start now</a>
-            <a class="see card__see js-c" href="social-media.html#full">See everything included</a>
-          </article>
+        <div class="sp">
+          <div class="rws">
+            <article class="bx bx--p rw js-tiles">
+              <div class="rw__id"><h3 class="rw__n js-c">Essential</h3><p class="rw__d js-c">Be present on Facebook and Instagram.</p></div>
+              <div class="rw__pr"><p class="fig rw__p js-c" aria-label="$499 a month"><span class="cur">$</span><span class="js-roll" data-to="499">499</span></p><p class="rw__u js-c"><b>a month</b></p></div>
+              <div class="rw__go"><a class="btn js-c" href="start.html?plan=essential" data-cursor="click">Start now</a><a class="see js-c" href="social-media.html#essential">See everything included</a></div>
+            </article>
+            <article class="bx rw js-tiles">
+              <div class="rw__id"><h3 class="rw__n js-c">Growth</h3><p class="rw__d js-c">Grow and engage on four platforms.</p></div>
+              <div class="rw__pr"><p class="fig rw__p js-c" aria-label="$899 a month"><span class="cur">$</span><span class="js-roll" data-to="899">899</span></p><p class="rw__u js-c"><b>a month</b></p></div>
+              <div class="rw__go"><a class="btn btn--line js-c" href="start.html?plan=growth" data-cursor="click">Start now</a><a class="see js-c" href="social-media.html#growth">See everything included</a></div>
+            </article>
+            <article class="bx rw js-tiles">
+              <div class="rw__id"><h3 class="rw__n js-c">Full</h3><p class="rw__d js-c">Own your local market on five platforms.</p></div>
+              <div class="rw__pr"><p class="fig rw__p is-long js-c" aria-label="$1,799 a month"><span class="cur">$</span><span class="js-roll" data-to="1,799">1,799</span></p><p class="rw__u js-c"><b>a month</b></p></div>
+              <div class="rw__go"><a class="btn btn--line js-c" href="start.html?plan=full" data-cursor="click">Start now</a><a class="see js-c" href="social-media.html#full">See everything included</a></div>
+            </article>
+          </div>
         </div>
-        <p class="so__note js-snap">Filming is not included. You film on your phone; we edit and post.</p>
-      </div>
-      <div class="feed" data-cols="1,2,3|4,5,6">
-        <p class="feed__chip js-snap">Selected work by our team</p>
+        <div class="feed" data-cols="1,2,3|4,5,6" aria-hidden="true"></div>
+        <div class="foot foot--n"><p class="note js-snap">Filming is not included. You film on your phone; we edit and post.</p></div>
       </div>
     </section>
 
-    <!-- W CUSTOM SOFTWARE (dark film) -->
-    <section class="scene scene--software pk" id="software" aria-labelledby="software-h">
-      <div class="pk__head pk__head--stack">
-        <h2 class="pk__h js-snap" id="software-h">Custom software, <em>priced before we build.</em></h2>
-        <div class="fs fs--wide">
+    <!-- 7 SOFTWARE AND CRM -->
+    <section class="scene sn scene--software" id="software" aria-labelledby="software-h">
+      <div class="in">
+        <h2 class="hh js-snap" id="software-h">Custom software and CRM, <em>priced before we build.</em></h2>
+        <div class="fs">
           <p class="fs__fear js-snap"><span class="fs__t">Vague quotes. Growing bills. Months before you see anything.</span></p>
           <p class="fs__sol js-snap">Free prototype in 72 hours. Fixed quote. Pay by milestone.</p>
         </div>
-      </div>
-      <ol class="steps">
-        <li class="step js-tiles"><span class="step__n js-c">01</span><p class="step__t js-c">Send one workflow.</p><p class="step__d js-c">Written in your own words.</p></li>
-        <li class="step js-tiles"><span class="step__n js-c">02</span><p class="step__t js-c">Get a clickable prototype within 72 hours, free.</p><p class="step__d js-c">You see it working before you pay anything.</p></li>
-        <li class="step js-tiles"><span class="step__n js-c">03</span><p class="step__t js-c">Get a fixed quote.</p><p class="step__d js-c">One price, split into milestones.</p></li>
-        <li class="step js-tiles"><span class="step__n js-c">04</span><p class="step__t js-c">Pay by milestone.</p><p class="step__d js-c">Each milestone has a fixed price, and you see a demo every week.</p></li>
-      </ol>
-      <div class="sw-prices">
-        <article class="sw-card js-tiles"><h3 class="sw-card__name js-c">Starter build</h3><p class="sw-card__from js-c">from</p><p class="sw-card__price js-c" aria-label="from $4,900"><span class="cur">$</span><span class="js-roll" data-to="4,900"></span></p></article>
-        <article class="sw-card js-tiles"><h3 class="sw-card__name js-c">Business app</h3><p class="sw-card__from js-c">from</p><p class="sw-card__price js-c" aria-label="from $9,800"><span class="cur">$</span><span class="js-roll" data-to="9,800"></span></p></article>
-        <article class="sw-card js-tiles"><h3 class="sw-card__name js-c">Platform</h3><p class="sw-card__from js-c">from</p><p class="sw-card__price js-c" aria-label="from $19,000"><span class="cur">$</span><span class="js-roll" data-to="19,000"></span></p></article>
-      </div>
-      <div class="sw-foot">
-        <div class="sw-foot__txt">
-          <p class="sw-care js-snap"><b>Software care $149 a month.</b> After launch, for software we build.</p>
-          <p class="sw-bill js-snap">Billed by milestone. <a href="custom-software.html">How a build works</a></p>
+        <ol class="stp">
+          <li class="bx step js-tiles"><b class="js-c" aria-hidden="true">01</b><p class="js-c">Send one workflow.</p></li>
+          <li class="bx step js-tiles"><b class="js-c" aria-hidden="true">02</b><p class="js-c">Clickable prototype in 72 hours, free.</p></li>
+          <li class="bx step js-tiles"><b class="js-c" aria-hidden="true">03</b><p class="js-c">One fixed quote, split into milestones.</p></li>
+          <li class="bx step js-tiles"><b class="js-c" aria-hidden="true">04</b><p class="js-c">Pay by milestone, a demo every week.</p></li>
+        </ol>
+        <div class="swp">
+          <article class="bx bx--p sw js-tiles"><h3 class="lb js-c">Starter build</h3> <p class="sw__f js-c">from</p> <p class="fig js-c" aria-label="$4,900"><span class="cur">$</span><span class="js-roll" data-to="4,900">4,900</span></p></article>
+          <article class="bx sw js-tiles"><h3 class="lb js-c">Business app</h3> <p class="sw__f js-c">from</p> <p class="fig js-c" aria-label="$9,800"><span class="cur">$</span><span class="js-roll" data-to="9,800">9,800</span></p></article>
+          <article class="bx sw js-tiles"><h3 class="lb js-c">Platform</h3> <p class="sw__f js-c">from</p> <p class="fig js-c" aria-label="$19,000"><span class="cur">$</span><span class="js-roll" data-to="19,000">19,000</span></p></article>
         </div>
-        <div class="sw-btns">
-          <a class="btn btn--xl js-snap" href="contact.html?need=software" data-cursor="click">Send your workflow</a>
-          <a class="btn btn--xl btn--paper js-snap" href="https://wa.me/13074359384" target="_blank" rel="noopener" data-cursor="click">Chat now</a>
-        </div>
+        <div class="foot"><p class="care js-snap">Software care $149 a month.</p><a class="btn btn--l js-snap" href="contact.html?need=software" data-cursor="click">Send your workflow</a></div>
       </div>
     </section>
 
-    <!-- C1 BAKERY (fictional sample) -->
-    <section class="scene scene--bakery site-bakery" aria-label="Sample build: a fictional bakery website">
-      <!-- chat 19: approved composition _dev/mocks/bakery.html; css/s-bakery.css, js/ui/s-bakery.js.
-           js-b1 masthead, headline, hanging sign · js-b2 the order ticket (.js-w parts) · js-s3 Today's bake -->
-      <div class="gc-veil" aria-hidden="true"></div>
-      <div class="gc-mast js-b1">
-        <nav class="gc-nav" aria-label="Sample bakery"><a href="#" data-cursor="click">Menu</a><a href="#" data-cursor="click">Order</a></nav>
-        <p class="gc-mark">Goldcrust <span>Bakehouse</span></p>
-        <nav class="gc-nav gc-nav--r" aria-label="Sample bakery, visit and order"><a class="gc-visit" href="#" data-cursor="click">Visit</a><a class="gc-bag" href="#" data-cursor="click"><span>Your order</span> <b aria-live="polite">5</b></a></nav>
-      </div>
-      <i class="gc-rule js-b1" aria-hidden="true"></i>
-      <h2 class="gc-h js-b1">Bread worth<br><em>waking up for.</em></h2>
-      <p class="gc-sub js-b1">Baked before sunrise, gone by noon.<br>Order ahead and skip the line.</p>
-      <div class="gc-sign js-b1">
-        <svg class="gc-sign__wire" viewBox="0 0 318 58" aria-hidden="true">
-          <line x1="159" y1="9" x2="22" y2="56" stroke="#C9974F" stroke-width="1.6"/>
-          <line x1="159" y1="9" x2="296" y2="56" stroke="#C9974F" stroke-width="1.6"/>
-          <circle cx="159" cy="8" r="5.5" fill="#E2B26B" stroke="#7A5224" stroke-width="1.5"/>
-          <circle cx="22" cy="55" r="3.5" fill="none" stroke="#E2B26B" stroke-width="1.6"/>
-          <circle cx="296" cy="55" r="3.5" fill="none" stroke="#E2B26B" stroke-width="1.6"/>
-        </svg>
-        <div class="gc-sign__plate">
-          <p class="gc-sign__state"><i class="gc-sign__dot"></i>Open now</p>
-          <p class="gc-sign__hrs">Today 6:30 am to 3 pm</p>
-          <span class="gc-sign__rule"></span>
-          <p class="gc-sign__lab">Find us</p>
-          <p class="gc-sign__addr">214 Alder Street</p>
-          <a class="gc-sign__go" href="#" data-cursor="click">Get directions →</a>
-        </div>
-        <p class="kn-tag">In the Launch plan</p>
-      </div>
-      <section class="gc-shelf" aria-label="Today’s bake">
-        <div class="gc-shelf__head sx-f js-s3"><h3 class="gc-shelf__t">Today’s bake</h3><p class="kn-tag">In the Launch plan</p></div>
-        <div class="gc-shelf__body sx-f js-s3">
-          <ul class="gc-shelf__row">
-            <li class="gc-loaf"><div class="gc-loaf__img"><img loading="lazy" decoding="async" src="assets/bakery/item-1.jpg" alt="Country sourdough"></div><span class="gc-tag">$9</span></li>
-            <li class="gc-loaf"><div class="gc-loaf__img"><img loading="lazy" decoding="async" src="assets/bakery/item-2.jpg" alt="Butter croissant"></div><span class="gc-tag">$4.50</span></li>
-            <li class="gc-loaf"><div class="gc-loaf__img"><img loading="lazy" decoding="async" src="assets/bakery/item-3.jpg" alt="Cinnamon knot"></div><span class="gc-tag">$5</span></li>
-          </ul>
-          <i class="gc-ledge" aria-hidden="true"></i>
-          <div class="gc-shelf__names" aria-hidden="true"><p>Country sourdough</p><p>Butter croissant</p><p>Cinnamon knot</p></div>
-        </div>
-      </section>
-      <aside class="gc-tkw js-b2" aria-label="Order for pickup">
-        <p class="kn-tag">In the Store plan</p>
-        <div class="gc-tk">
-          <i class="gc-tk__string" aria-hidden="true"></i><i class="gc-tk__clip" aria-hidden="true"></i>
-          <div class="gc-tk__paper">
-            <div class="gc-tk__head js-w"><h3 class="gc-tk__title">Order for pickup</h3><p class="gc-tk__meta">Goldcrust Bakehouse</p></div>
-            <i class="gc-tk__dash"></i>
-            <ul class="gc-tk__items">
-              <li class="gc-row js-w" data-item="sourdough" data-price="9" data-q="1"><i class="gc-thumb sx-f js-s3"><img loading="lazy" decoding="async" src="assets/bakery/item-1.jpg" alt=""></i><span class="gc-row__n">Country sourdough</span><span class="gc-row__p">$9</span>
-                <span class="gc-row__s"><span class="gc-step"><button type="button" data-d="-1" aria-label="One less Country sourdough" data-cursor="click">−</button><output aria-live="polite">1</output><button type="button" data-d="1" aria-label="One more Country sourdough" data-cursor="click">+</button></span><span class="gc-row__l">$9.00</span></span></li>
-              <li class="gc-row js-w" data-item="croissant" data-price="4.5" data-q="2"><i class="gc-thumb sx-f js-s3"><img loading="lazy" decoding="async" src="assets/bakery/item-2.jpg" alt=""></i><span class="gc-row__n">Butter croissant</span><span class="gc-row__p">$4.50</span>
-                <span class="gc-row__s"><span class="gc-step"><button type="button" data-d="-1" aria-label="One less Butter croissant" data-cursor="click">−</button><output aria-live="polite">2</output><button type="button" data-d="1" aria-label="One more Butter croissant" data-cursor="click">+</button></span><span class="gc-row__l">$9.00</span></span></li>
-              <li class="gc-row js-w" data-item="knot" data-price="5" data-q="2"><i class="gc-thumb sx-f js-s3"><img loading="lazy" decoding="async" src="assets/bakery/item-3.jpg" alt=""></i><span class="gc-row__n">Cinnamon knot</span><span class="gc-row__p">$5</span>
-                <span class="gc-row__s"><span class="gc-step"><button type="button" data-d="-1" aria-label="One less Cinnamon knot" data-cursor="click">−</button><output aria-live="polite">2</output><button type="button" data-d="1" aria-label="One more Cinnamon knot" data-cursor="click">+</button></span><span class="gc-row__l">$10.00</span></span></li>
-            </ul>
-            <i class="gc-tk__dash"></i>
-            <div class="gc-tk__pick js-w">
-              <p class="gc-tk__lab">Pick up today at</p>
-              <div class="gc-times" role="radiogroup" aria-label="Pickup time">
-                <button class="gc-time" type="button" role="radio" aria-checked="false" data-t="7:00 am" data-cursor="click"><b>7:00</b><span>am</span></button>
-                <button class="gc-time is-on" type="button" role="radio" aria-checked="true" data-t="9:00 am" data-cursor="click"><b>9:00</b><span>am</span></button>
-                <button class="gc-time" type="button" role="radio" aria-checked="false" data-t="11:00 am" data-cursor="click"><b>11:00</b><span>am</span></button>
-                <button class="gc-time" type="button" role="radio" aria-checked="false" data-t="1:00 pm" data-cursor="click"><b>1:00</b><span>pm</span></button>
-              </div>
-            </div>
-            <i class="gc-tk__dash"></i>
-            <div class="gc-tk__sum js-w">
-              <p class="gc-tk__total"><span>Total</span><b aria-live="polite">$28.00</b></p>
-              <p class="gc-tk__note" aria-live="polite">5 items · ready at 9:00 am</p>
-            </div>
-            <button class="gc-place js-w" type="button" data-cursor="click"><span>Place order</span><i aria-hidden="true">→</i></button>
+    <!-- 8 EARN WITH KN -->
+    <section class="scene sn scene--earn" id="earn" aria-labelledby="earn-h">
+      <div class="in">
+        <div class="er">
+          <div class="er__l">
+            <p class="er__k js-snap">Know an owner who needs this?</p>
+            <h2 class="er__h" id="earn-h"><span class="js-snap">One client. </span><span class="fig js-snap" role="text" aria-label="$4,317"><span class="cur">$</span><span class="js-roll" data-to="4,317">4,317</span></span> <span class="js-snap"><em>in your first year.</em></span></h2>
+            <p class="er__q js-snap">A Full social media client you sell, if they stay the year.</p>
           </div>
-          <i class="gc-tk__teeth" aria-hidden="true"></i>
+          <div class="er__w">
+            <div class="bx er__c js-tiles"><p class="js-c">Introduce a business and earn <b>10%</b> of what it pays in its first year.</p></div>
+            <div class="bx bx--p er__c js-tiles"><p class="js-c">Close the sale yourself and earn <b>20%.</b></p></div>
+          </div>
         </div>
-      </aside>
-      <p class="kn-cap js-cap">They search for a bakery. They find the one with a website. Live in days. From $499 once or $99 a month.</p>
+        <div class="foot"><a class="btn btn--l js-snap" href="partners.html#apply" data-cursor="click">Apply in 2 minutes</a><a class="btn btn--l btn--line js-snap" href="partners.html#dollars" data-cursor="click">See it in dollars</a><p class="note js-snap">Free to join. You are paid on every payment your client makes.</p></div>
+      </div>
     </section>
 
-    <!-- M MORE SAMPLE BUILDS (chat 23): the barber, garage and dental builds live on samples.html -->
-    <section class="scene scene--more" id="work" aria-labelledby="more-h">
-      <p class="mo__k mono js-snap">Sample builds</p>
-      <h2 class="mo__h js-snap" id="more-h">That was the bakery. <em>three more to see.</em></h2>
-      <p class="mo__sub js-snap">A barbershop, an auto repair shop and a dental practice. Fictional businesses, designed the way we design yours.</p>
-      <ul class="mo__grid" aria-label="Sample builds">
-        <li class="js-snap"><a href="samples.html" data-cursor="click"><img src="assets/proof/bakery-720.webp" srcset="assets/proof/bakery-720.webp 720w, assets/proof/bakery-1120.webp 1120w" sizes="(max-width: 700px) 46vw, 24vw" width="1120" height="672" loading="lazy" decoding="async" alt="Sample Bakery website"><span class="mo__cap"><span class="mo__n mono">01</span><span class="mo__t">Bakery</span><span class="mo__u mono">yourbakery.com</span></span></a></li>
-        <li class="js-snap"><a href="samples.html" data-cursor="click"><img src="assets/proof/barber-720.webp" srcset="assets/proof/barber-720.webp 720w, assets/proof/barber-1120.webp 1120w" sizes="(max-width: 700px) 46vw, 24vw" width="1120" height="672" loading="lazy" decoding="async" alt="Sample Barbershop website"><span class="mo__cap"><span class="mo__n mono">02</span><span class="mo__t">Barbershop</span><span class="mo__u mono">yourbarbershop.com</span></span></a></li>
-        <li class="js-snap"><a href="samples.html" data-cursor="click"><img src="assets/proof/garage-720.webp" srcset="assets/proof/garage-720.webp 720w, assets/proof/garage-1120.webp 1120w" sizes="(max-width: 700px) 46vw, 24vw" width="1120" height="672" loading="lazy" decoding="async" alt="Sample Auto repair website"><span class="mo__cap"><span class="mo__n mono">03</span><span class="mo__t">Auto repair</span><span class="mo__u mono">yourgarage.com</span></span></a></li>
-        <li class="js-snap"><a href="samples.html" data-cursor="click"><img src="assets/proof/dental-720.webp" srcset="assets/proof/dental-720.webp 720w, assets/proof/dental-1120.webp 1120w" sizes="(max-width: 700px) 46vw, 24vw" width="1120" height="672" loading="lazy" decoding="async" alt="Sample Dentist website"><span class="mo__cap"><span class="mo__n mono">04</span><span class="mo__t">Dentist</span><span class="mo__u mono">yourdentist.com</span></span></a></li>
-      </ul>
-      <a class="btn btn--xl btn--paper mo__btn js-snap" href="samples.html" data-cursor="click">See all four sample builds<span class="mo__arr" aria-hidden="true">&rarr;</span></a>
-    </section>
-
-    <!-- E END PANEL (paper) -->
-    <section class="scene scene--end" id="end" aria-labelledby="end-h2">
-      <p class="end__fear">The longer you wait, the more customers find someone else.</p>
-      <h2 class="end__h2" id="end-h2"><span class="l">Your business</span><span class="l"><em>next.</em></span></h2>
-      <p class="end__line js-e">The only company your business needs online. Fixed prices. Done for you.</p>
-      <ul class="end__prices" aria-label="Websites from $99 a month or $499 once, social media from $499 a month, software from $4,900">
-        <li class="ep js-e"><span class="ep__k">Websites from</span><span class="ep__v"><span class="cur">$</span><span class="js-roll" data-to="99"></span></span><span class="ep__u">a month, or $499 once</span></li>
-        <li class="ep js-e"><span class="ep__k">Social media from</span><span class="ep__v"><span class="cur">$</span><span class="js-roll" data-to="499"></span></span><span class="ep__u">a month</span></li>
-        <li class="ep js-e"><span class="ep__k">Software from</span><span class="ep__v"><span class="cur">$</span><span class="js-roll" data-to="4,900"></span></span><span class="ep__u ep__u--none" aria-hidden="true">&nbsp;</span></li>
-      </ul>
-      <div class="end__foot">
-        <ul class="badges badges--ink"><li class="badge js-e">$0 setup</li><li class="badge js-e">Pay once or monthly</li><li class="badge js-e">We build it and run it</li></ul>
+    <!-- 9 CLOSE, the same three doors -->
+    <section class="scene sn sn--light scene--end" id="end" aria-labelledby="end-h2">
+      <div class="in">
+        <div>
+          <p class="end__fear">The longer you wait, the more customers find someone else.</p>
+          <h2 class="end__h2" id="end-h2"><span class="l">Your business </span><span class="l"><em>next.</em></span></h2>
+        </div>
+        <ul class="doors">
+          <li class="js-e"><a class="door door--1" href="#build"><span class="door__t">Get it built<i class="door__a" aria-hidden="true"></i></span><span class="door__d"><span class="r">Websites from $99 a month<i> · </i></span><span class="r">Social media from $499 a month<i> · </i></span><span class="r">Software and CRM, priced before we build</span></span></a></li>
+          <li class="js-e"><a class="door" href="#tools"><span class="door__t">Free tools<i class="door__a" aria-hidden="true"></i></span><span class="door__d">Score your website in two minutes. Guides and templates, free.</span></a></li>
+          <li class="js-e"><a class="door" href="#earn"><span class="door__t">Earn with KN<i class="door__a" aria-hidden="true"></i></span><span class="door__d">One client. $4,317 in your first year. <span class="door__s">A Full social media client you sell, if they stay the year.</span></span></a></li>
+        </ul>
         <div class="end__btns">
           <a class="btn btn--xl js-e" href="start.html" data-cursor="click">Start now</a>
           <a class="btn btn--xl btn--ink js-e" href="https://wa.me/13074359384" target="_blank" rel="noopener" data-cursor="click">Chat now</a>
         </div>
-        <p class="end__rf js-e">Don't like your first draft? <b>Full refund</b> within 5 days, on Launch, Business and Pro website plans. <a href="terms.html#first-draft-refund">Refund terms</a></p>
-        <p class="end__legal end__more js-e"><span>Your trade</span><a href="/restaurant-website-design.html">Restaurant</a><a href="/contractor-website-design.html">Contractor</a><a href="/hvac-website-design.html">HVAC</a><a href="/plumber-website-design.html">Plumber</a><a href="/medical-website-design.html">Medical</a><a href="/therapist-website-design.html">Therapist</a></p>
-        <p class="end__legal end__more js-e"><span>Free tools</span><a href="/website-scorecard.html">Website scorecard</a><a href="/free-website-templates.html">Free website templates</a><a href="/website-planning-guide.html">Website planning guide</a></p>
         <p class="end__legal js-e"><span>KN Services Group LLC</span><a href="pay-monthly-websites.html">Pay monthly websites</a><a href="/blog/">Website cost guides</a><a href="contact.html">Contact</a><a href="partners.html">Earn with KN</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="https://www.facebook.com/getknservices" target="_blank" rel="noopener me">Facebook</a><a href="https://www.instagram.com/getknservices/" target="_blank" rel="noopener me">Instagram</a><a href="https://www.linkedin.com/company/getknservices/" target="_blank" rel="noopener me">LinkedIn</a><a href="mailto:hello@getknservices.com">hello@getknservices.com</a></p>
       </div>
     </section>
   </main>
-
-  <div class="marquee marquee--a" aria-hidden="true"><div class="marquee__track"><div class="marquee__row"></div></div></div>
 </div>
 
 <div class="hud">
   <div class="cursor" aria-hidden="true"><span class="cursor__label"></span></div>
-  <div class="log mono" aria-hidden="true"></div>
-  <p class="cue"><span class="cue__blocks" aria-hidden="true"><i></i><i></i><i></i></span>Scroll. We build as you go.</p>
+  <p class="cue" aria-hidden="true"><span class="cue__blocks"><i></i><i></i><i></i></span></p>
 </div>
 
 <div class="track" id="track" aria-hidden="true"></div>
@@ -514,8 +400,8 @@ html:not([data-state="live"]) .tr__p img { display: none; }   /* the pictures lo
 <a class="wa" href="https://wa.me/13074359384" target="_blank" rel="noopener" aria-label="Chat on WhatsApp (opens in a new tab)" data-cursor="click"><span class="wa__i" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false"><path d="M2 3h20v14H11l-6 5v-5H2z" fill="currentColor"/><rect x="6.5" y="8.7" width="2.6" height="2.6"/><rect x="10.7" y="8.7" width="2.6" height="2.6"/><rect x="14.9" y="8.7" width="2.6" height="2.6"/></svg></span><span class="wa__t">Chat<span class="wa__l">&nbsp;on WhatsApp</span></span></a>
 <script>
 /* Two ways to pay (home, website plans screen): one switch (Pay once | Pay monthly) drives the four plan
-   cards' figures, per-lines, other-route lines, screen-reader labels and links, as on website-plans.html.
-   Runs while the page parses, before the module js/main.js builds the rolling digits, so a remembered
+   rows' figures, per-lines, other-route lines, screen-reader labels and links, as on website-plans.html.
+   Runs while the page parses, before the module js/home.js builds the rolling digits, so a remembered
    choice (sessionStorage knPay, or ?pay=) is in place before the first roll. Social media plans stay monthly. */
 (function () {
   var d = document;
@@ -532,11 +418,11 @@ html:not([data-state="live"]) .tr__p img { display: none; }   /* the pictures lo
   function fmt(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
   function val(k, pay) { return pay === 'once' ? P[k].once : P[k].mo; }
   function per(pay) { return pay === 'once' ? 'once' : 'a month'; }
-  function alt(k, pay) { return pay === 'once' ? 'or $' + fmt(P[k].mo) + ' a month, nothing upfront' : 'or $' + fmt(P[k].once) + ' once'; }
+  function alt(k, pay) { return pay === 'once' ? 'or $' + fmt(P[k].mo) + ' a month' : 'or $' + fmt(P[k].once) + ' once'; }
 
   /* Rebuild one .js-roll for a new value the way js/ui/build.js builds it (a window + a 0-9 column per digit,
      data-d = the digit); each column starts on the digit it showed before and rolls to the new one. Before
-     main.js has built it (no aria-hidden yet) only data-to changes; main.js builds from that. */
+     home.js has built it (no aria-hidden yet) only data-to changes; home.js builds from that. */
   function roll(el, n) {
     var to = fmt(n), prev = (el.getAttribute('data-to') || '').replace(/\D/g, '');
     el.setAttribute('data-to', to);
@@ -557,17 +443,16 @@ html:not([data-state="live"]) .tr__p img { display: none; }   /* the pictures lo
   }
 
   function apply(pay) {
-    var row = d.querySelector('#plans .pln'); if (row) row.classList.toggle('is-long', pay === 'once');   /* one size across the collapsed columns */
     qsa('#plans .pay__b').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-pay') === pay)); });
-    qsa('#plans .plc__pr[data-pay-plan]').forEach(function (box) {
+    qsa('#plans .rw__pr[data-pay-plan]').forEach(function (box) {
       var k = box.getAttribute('data-pay-plan'), n = val(k, pay);
-      var pr = box.querySelector('.plc__price');
+      var pr = box.querySelector('.rw__p');
       pr.classList.toggle('is-long', n >= 1000);
       pr.setAttribute('aria-label', '$' + fmt(n) + ' ' + per(pay));
       roll(pr.querySelector('.js-roll'), n);
       box.querySelector('.plc__per').textContent = per(pay);
       box.querySelector('.plc__alt').textContent = alt(k, pay);
-      var card = box.closest('.plc');
+      var card = box.closest('.rw');
       var go = card && card.querySelector('.plc__btn'), see = card && card.querySelector('.plc__see');
       if (go) go.setAttribute('href', 'start.html?plan=' + k + '&pay=' + pay);
       if (see) see.setAttribute('href', 'website-plans.html?pay=' + pay + '#' + k);

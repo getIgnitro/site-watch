@@ -184,7 +184,9 @@ function frame(L, e) {
   const e2 = e - L.t2, typed2 = DROP + TYPE;
   if (E) endDraw(E, 1);
   typeTo(L, 'k2', L.chars2, countAt(e2 - DROP, n2));
-  if (!n2) {
+  if (!n2 && E) {   // home page: no line under "next.", the one block goes straight to its rest
+    L.cur.style.opacity = '0'; placeBlock(E, 1); E.rest = true; L.done = true;
+  } else if (!n2) {
     const p = e2 / FADE;
     putCursor(L, spot(L.chars, n1, L.fear), 1 - clamp01(p));
     if (p >= 1) { L.done = true; L.cur.style.opacity = '0'; }
@@ -259,7 +261,8 @@ function strokeOf(el) {
 
 function buildGrid(E) {
   const one = E.one;
-  const h2r = E.h2.getBoundingClientRect();
+  const z = scaleOf(E), rectOf = (r) => (z === 1 ? r : new DOMRect(r.left / z, r.top / z, r.width / z, r.height / z));
+  const h2r = rectOf(E.h2.getBoundingClientRect());
   const node = Array.from(one.childNodes).find((n) => n.nodeType === 3);
   if (!node) return null;
   const cs = getComputedStyle(one);
@@ -269,12 +272,12 @@ function buildGrid(E) {
   const re = /\S+/g; let m;
   while ((m = re.exec(node.textContent))) {
     const rg = document.createRange(); rg.setStart(node, m.index); rg.setEnd(node, m.index + m[0].length);
-    words.push({ w: m[0], r: rg.getBoundingClientRect() });
+    words.push({ w: m[0], r: rectOf(rg.getBoundingClientRect()) });
   }
   if (!words.length) return null;
   // DOM baseline: a zero-size inline-block sits on it; same offset for every word (one font).
   const pb = document.createElement('span'); pb.className = 'ty-probe'; one.insertBefore(pb, one.firstChild);
-  const off = pb.getBoundingClientRect().bottom - words[0].r.top; pb.remove();
+  const off = rectOf(pb.getBoundingClientRect()).bottom - words[0].r.top; pb.remove();
   const L = Math.min(...words.map((q) => q.r.left)), T = Math.min(...words.map((q) => q.r.top));
   const R = Math.max(...words.map((q) => q.r.right)), B = Math.max(...words.map((q) => q.r.bottom));
   const cols = Math.ceil((R - L) / s), rows = Math.ceil((B - T) / s);
@@ -300,7 +303,7 @@ function buildGrid(E) {
     }
   } catch (e) { cov.fill(1); }
   // Order: map each tile across the N's block field, take the nearest block's build order.
-  const oneR = one.getBoundingClientRect();
+  const oneR = rectOf(one.getBoundingClientRect());
   const list = [];
   for (let r = 0; r < rows; r++) for (let cI = 0; cI < cols; cI++) {
     const u = (cI + 0.5) / cols, v = (r + 0.5) / rows;
@@ -342,15 +345,18 @@ function restEnd(E) {
   window.addEventListener('resize', place);
 }
 
+// 1 unless the scene is scaled down to fit a very small window (js/home.js fit)
+function scaleOf(E) { const w = E.h2.offsetWidth; const z = w ? E.h2.getBoundingClientRect().width / w : 1; return Math.abs(z - 1) < 0.02 ? 1 : z; }
+
 function placeBlock(E, p) {
   if (!E.s) E.s = Math.max(8, Math.round(strokeOf(E.one)));
-  const s = E.s;
+  const s = E.s, z = scaleOf(E);
   const h2r = E.h2.getBoundingClientRect();
   const pr = E.probe.getBoundingClientRect();
   const er = E.em.getBoundingClientRect();
-  const endX = pr.left - h2r.left + s * 0.35;
-  const x = (er.left - h2r.left) + (endX - (er.left - h2r.left)) * p;
-  const y = pr.bottom - h2r.top - s;
+  const x0 = (er.left - h2r.left) / z, endX = (pr.left - h2r.left) / z + s * 0.35;
+  const x = x0 + (endX - x0) * p;
+  const y = (pr.bottom - h2r.top) / z - s;
   E.block.style.width = E.block.style.height = `${s}px`;
   E.block.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
   E.block.style.opacity = '1';

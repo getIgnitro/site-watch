@@ -4,7 +4,7 @@
 
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 
-export function createLensGate(stage, root) {
+export function createLensGate(stage, root, sets = null) {
   let px = -1, py = -1, on = null;
   window.addEventListener('pointermove', (e) => {
     if (e.pointerType && e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
@@ -20,7 +20,7 @@ export function createLensGate(stage, root) {
     dental: ['.ld-nav', '.ld-hero', '.ld-book', '.ld-team', '.ld-guides', '.ld-hours', '.ld-foot', '.scene--dental .kn-cap'],   // chat 19
   };
   const cache = {};
-  const els = (k) => (cache[k] = cache[k] || ['.bar'].concat(SETS[k]).flatMap((s) => $$(s, root)));
+  const els = (k) => (cache[k] = cache[k] || ['.bar'].concat((sets && sets[k]) || SETS[k]).flatMap((s) => $$(s, root)));
 
   function set(v) { if (v !== on) { on = v; stage.setLensEnabled(v); } }
 
