@@ -61,3 +61,87 @@
       });
   });
 })();
+
+/* 27 Dec 2026: the first-year calculator, the terms block and the build-in */
+(function () {
+  'use strict';
+  var d = document, each = function (l, f) { Array.prototype.forEach.call(l, f); };
+  var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var usd = function (n) { return '$' + n.toLocaleString('en-US'); };
+
+  var box = d.getElementById('calc');
+  if (box) {
+    var out = d.getElementById('ec-total'), say = d.getElementById('ec-say'), bars = box.querySelectorAll('.ec__b i'), now = 0, raf = 0;
+    var pick = function (n) { return box.querySelector('input[name="' + n + '"]:checked'); };
+    var total = function () { return Math.floor(+pick('ec-p').value * 12 * +pick('ec-d').value * +pick('ec-n').value / 100); };   /* whole dollars, rounded down */
+    var run = function (from) {
+      var to = total(), t0 = performance.now();
+      cancelAnimationFrame(raf);
+      if (still) { now = to; out.textContent = usd(to); return; }
+      var step = function (t) {
+        var k = Math.min(1, Math.max(0, (t - t0) / 650)), e = 1 - Math.pow(1 - k, 4);
+        now = k < 1 ? Math.floor(from + (to - from) * e) : to;
+        out.textContent = usd(now);
+        if (k < 1) raf = requestAnimationFrame(step);
+      };
+      raf = requestAnimationFrame(step);
+    };
+    var light = function () { var n = +pick('ec-n').value; each(bars, function (b, i) { b.classList.toggle('on', i < n); }); };
+    var draw = function () {
+      var n = +pick('ec-n').value;
+      light(); run(now);
+      say.textContent = n + (n === 1 ? ' client, ' : ' clients, ') + pick('ec-p').getAttribute('data-n') + ', you ' + (pick('ec-d').value === '20' ? 'sell' : 'introduce') + ': ' + usd(total()) + ' first-year total if each client stays the year.';
+    };
+    now = total();
+    box.addEventListener('change', draw);
+    window.addEventListener('pageshow', function (e) { if (e.persisted) draw(); });
+    /* the first time it comes into view the total counts up from zero */
+    if (!still && 'IntersectionObserver' in window && out.getBoundingClientRect().top > innerHeight) {
+      var io = new IntersectionObserver(function (es) {
+        if (!es[0].isIntersecting) return;
+        io.disconnect(); run(0);
+      }, { threshold: .4 });
+      io.observe(out);
+    }
+  }
+
+  /* every "Terms apply" link opens the terms block and goes to it */
+  var tm = d.getElementById('terms');
+  if (tm) {
+    var det = tm.querySelector('details');
+    var open = function (e) {
+      det.open = true;
+      if (e) { e.preventDefault(); history.replaceState(null, '', '#terms'); tm.scrollIntoView({ behavior: still ? 'auto' : 'smooth' }); }
+      det.querySelector('summary').focus({ preventScroll: true });
+    };
+    each(d.querySelectorAll('a[href="#terms"]'), function (a) { a.addEventListener('click', open); });
+    if (location.hash === '#terms') open();
+  }
+
+  if (still) return;
+  /* the wall moves on wide screens only, once the page is ready, and rests when it is out of view */
+  var bg = d.querySelector('.eh__bg'), save = navigator.connection && navigator.connection.saveData;
+  if (bg && !save && innerWidth > 900) window.addEventListener('load', function () {
+    var v = d.createElement('video');
+    v.muted = v.loop = v.playsInline = true; v.preload = 'auto'; v.src = 'assets/scenes/m/opening.mp4'; v.tabIndex = -1;
+    v.addEventListener('playing', function () { v.classList.add('on'); });
+    bg.appendChild(v);
+    if (!('IntersectionObserver' in window)) { v.play().catch(function () {}); return; }
+    new IntersectionObserver(function (es) { if (es[0].isIntersecting) v.play().catch(function () {}); else v.pause(); }).observe(bg);
+  });
+
+  /* build-in: only what is still below the screen waits; the parent is watched, a clipped element never reports itself */
+  if (!('IntersectionObserver' in window)) return;
+  var see = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting && e.boundingClientRect.top > 0) return;
+      see.unobserve(e.target);
+      each(e.target.querySelectorAll('.w-wait'), function (el) { el.classList.remove('w-wait'); el.classList.add('w-in'); });
+    });
+  }, { rootMargin: '0px 0px -10% 0px' });
+  each(d.querySelectorAll('.mc tbody tr, .fo h2'), function (r) {
+    if (r.getBoundingClientRect().top < innerHeight) return;
+    each(r.matches('tr') ? r.querySelectorAll('td') : r.children, function (el, i) { el.style.setProperty('--i', i * 2); el.classList.add('w-wait'); });
+    see.observe(r);
+  });
+})();
