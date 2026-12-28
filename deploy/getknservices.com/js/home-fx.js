@@ -3,7 +3,7 @@
 //   living pictures: the object settles, the orange piece lifts off it, its line draws, its label lands (parts: home-pics.js)
 //   the orange marker: one dot that travels from scene to scene to the thing that matters and draws its line there
 //   headlines rise from behind a mask, the italic last; figures roll up once; the pay switch turns prices like a flap board
-import PICS from './home-pics.js?v=1';
+import PICS from './home-pics.js?v=2';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
@@ -188,7 +188,7 @@ function mark(f, k, o, dur) {
 }
 
 // ---------- a scene arrives ----------
-const ROWS = '.tri > *, .tl__c > *, .rws > *, .stp > *, .swp > *, .er__w > *, .scene--end .doors > li';
+const ROWS = '.tri > *, .tl__c > *, .rws > *, .stp > *, .swp > *, .scene--end .doors > li, .how > li';
 // The first frame of a change only moves the scenes. Figures and pictures join in the next two frames, while the new
 // scene is still outside the screen, so no single frame has to carry everything.
 let turnNo = 0;
@@ -223,6 +223,9 @@ export function arrive(f, k, o) {
     if (c) play($('.art', c), Math.max(0, o.delay * 0.8 - late));
     else if (!small) $$('.art', f).forEach((a, i) => play(a, Math.max(0, o.delay * 0.8 + i * 130 - late)));
   });
+  if (k === 'software' && !small) {   // the line of the journey draws itself from step to step
+    const l = $('.stp', f); l.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 1100, delay: o.delay * 0.8, easing: 'cubic-bezier(.5,0,.2,1)', fill: 'backwards', pseudoElement: '::before' });
+  }
   if (k === 'trade' && small) { const im = $('.tw__s img.is-on', f); if (im) pan(im, 1500); }
   if (k === 'end') {   // the button answers, once
     const b = $('.end__btns .btn', f), g = $('.pulse', b) || div('pulse', b);

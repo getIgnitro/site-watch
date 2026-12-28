@@ -7,7 +7,8 @@
 // nothing further ahead is touched. The page's own scroll position follows at rest, so scroll-depth statistics keep working.
 // home-fx.js: the living pictures, the orange marker, headlines, figures. home-desk.js (701 px and up): the film wall,
 // the reel wall, the cursor. samples.html keeps js/main.js.
-import * as fx from './home-fx.js?v=1';
+import * as fx from './home-fx.js?v=2';
+import { start as startEarn } from './home-earn.js?v=1';
 
 const html = document.documentElement;
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -29,10 +30,10 @@ const ALL = [   // key, name (step indicator, for screen readers), the ground, t
   { k: 'problem',  name: 'The problem',            film: 'opening', dim: 0.8 },
   { k: 'tools',    name: 'Free tools and guides',  light: 'stone', color: '#E4DDD0' },
   { k: 'build',    name: 'What we build',          film: 'opening', dim: 0.8 },
-  { k: 'plans',    name: 'Website plans',          film: 'opening', dim: 0.8 },
-  { k: 'trade',    name: 'See it for your trade',  film: 'opening', dim: 0.8, phone: true },
-  { k: 'social',   name: 'Social media',           light: 'stone', color: '#E4DDD0' },
-  { k: 'software', name: 'Software and CRM',       film: 'software', dim: 0.55 },
+  { k: 'plans',    name: 'Website plans',          light: 'stone', color: '#E4DDD0' },
+  { k: 'trade',    name: 'See it for your trade',  light: 'stone', color: '#E4DDD0', phone: true },
+  { k: 'social',   name: 'Social media',           film: 'opening', dim: 0.8 },
+  { k: 'software', name: 'Software and CRM',       light: 'stone', color: '#E4DDD0' },
   { k: 'earn',     name: 'Earn with KN',           film: 'opening', dim: 0.5 },
   { k: 'end',      name: 'Get started',            light: 'paper', color: '#F3EEE4' },
 ];
@@ -127,7 +128,7 @@ function loadScene(i) {
   $$('img[data-src]', f).forEach((im) => {
     if (im.closest('.art') && !CALM && fx.PARTS) return;   // these come in parts: home-fx.js
     im.loading = 'eager'; im.decoding = 'async';
-    if (im.closest('.art')) im.addEventListener('load', () => im.classList.add('is-in'), { once: true });   // until then the panel shows its quiet glow
+    if (im.closest('.art, .door')) im.addEventListener('load', () => im.classList.add('is-in'), { once: true });   // until then the panel shows its quiet glow; a door's object steps onto it
     im.src = (small && im.dataset.srcS) || im.dataset.src; im.removeAttribute('data-src');
   });
 }
@@ -143,6 +144,7 @@ function prep(i) {
   $$('.deck', f).forEach((d) => d._fit());
   fx.prepare(f, { small, calm: CALM });
   if (desk) desk.near(k, f);
+  if (k === 'earn' && !earn) earn = startEarn(f, CALM);
 }
 // The scene before and the scene after wait just outside the screen, already painted, so a gesture only has to move them.
 // They stay "visible": switching that on or off would make the browser go through every element of the scene.
@@ -177,7 +179,7 @@ function fit(i) {
 
 // ---------- the stepper: one gesture = one scene ----------
 const MOVE = 520, EASE = 'cubic-bezier(.62,.02,.18,1)';
-let cur = 0, lockUntil = 0, queued = null, qTimer = 0, moving = null, desk = null, prepTimer = 0;
+let cur = 0, lockUntil = 0, queued = null, qTimer = 0, moving = null, desk = null, prepTimer = 0, earn = null;
 let seen = new Set([0]);
 // The page carries the styles of the first screen; the full sheet comes right after it. A gesture before that is kept.
 const sheet = $('#home-css');
@@ -238,6 +240,7 @@ function run(j, follow = false) {
   $$('.deck', B).forEach((d) => { d._live = true; });
   fx.arrive(B, DEFS[j].k, { small, calm: CALM, delay: dur, nav: nav.children[j] });
   if (desk) desk.arrive(DEFS[j].k, B);
+  if (earn) { if (DEFS[j].k === 'earn') earn.play(dur * 0.7); else if (DEFS[from].k === 'earn') earn.stop(); }
   const done = () => {
     clearTimeout(tEnd); clearTimeout(tDress); dress(j); moving = null;
     A.classList.remove('is-on'); A.style.zIndex = ''; B.style.zIndex = '';
@@ -407,7 +410,7 @@ let deskAsked = false;
 function startDesk() {
   if (small || deskAsked) return;
   deskAsked = true;
-  import('./home-desk.js?v=1').then((m) => {
+  import('./home-desk.js?v=2').then((m) => {
     desk = m.start({ defs: () => DEFS, at: () => DEFS[cur].k, frame: (k) => FR[k], calm: CALM, rm: RM, fine: FINE });
     ready.forEach((k) => desk.near(k, FR[k]));
     desk.landed(DEFS[cur].k, frame(cur));
@@ -429,9 +432,11 @@ function boot() {
     prep(cur); frame(cur).classList.add('is-on'); dress(cur); paint(); align();
     $$('.deck', frame(cur)).forEach((d) => { d._live = true; });
     fx.arrive(frame(cur), DEFS[cur].k, { small, calm: CALM, delay: 0, nav: nav.children[cur] });
+    if (DEFS[cur].k === 'earn') earn.play(300);
   });
   else whenStyled.then(() => { const q = queued; queued = null; if (q) { if ('to' in q) goTo(q.to); else step(q.dir); } });
   const later = () => idle(() => {
+    loadScene(0);   // the objects on the doors: after everything the first screen needs
     if (cur === 0) { fit(0); fx.first(frame(0), { small, calm: CALM, nav: nav.children[0] }); }
     startDesk();
     setTimeout(() => idle(() => ahead(cur)), 500);

@@ -164,7 +164,7 @@ function depth(run, stop, o) {
   };
   document.addEventListener('pointermove', (e) => {
     if (e.pointerType !== 'mouse') return;
-    const c = e.target.closest && e.target.closest('.pb, .tc');
+    const c = e.target.closest && e.target.closest('.pb, .tc, .sv');
     if (c !== card) {
       card = c; r = c && c.getBoundingClientRect();
       const pic = c && $('.pic', c);
