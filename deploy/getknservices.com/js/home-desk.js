@@ -16,7 +16,7 @@ export function start(o) {
   if (o.fine && !o.calm) { depth(run, stop, o); lean(); }
   if (!o.calm) logo();
   const wall = o.calm ? null : film(o);
-  const reels = feed(o, run, stop);
+  const reels = feed(o);
 
   return {
     near(k) { if (k === 'social') reels.load(); },
@@ -55,7 +55,9 @@ function film(o) {
 }
 
 // ---------- the reel wall (social media) ----------
-function feed(o, run, stop) {
+// One player per reel, kept out of the page, painted into the places on the wall where that reel stands. (Two or more
+// players in the page itself make the browser drop the whole page to 30 frames a second.)
+function feed(o) {
   const box = $('.feed'), tracks = [], vids = [];
   let built = false, on = false, timer = 0;
   function load() {
@@ -65,26 +67,53 @@ function feed(o, run, stop) {
       const col = document.createElement('div'), tr = document.createElement('div'); col.className = 'feed__col'; tr.className = 'feed__track';
       const l = list.split(',');
       [...l, ...l].forEach((n) => {
-        const r = document.createElement('div'), v = document.createElement('video'); r.className = 'reel';
-        v.muted = v.loop = v.playsInline = true; v.preload = 'none'; v.tabIndex = -1; v.poster = `assets/reels/reel-${n}.jpg`; v.dataset.src = `assets/reels/h/reel-${n}.mp4`;
-        v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('disablepictureinpicture', '');
-        r.appendChild(v); tr.appendChild(r); vids.push(v);
+        const r = document.createElement('div'), c = document.createElement('canvas'); r.className = 'reel';
+        c.width = 400; c.height = 712; r.style.backgroundImage = `url("assets/reels/reel-${n}.jpg")`;
+        r.appendChild(c); tr.appendChild(r); player(n).out.push(c.getContext('2d'), r);
       });
       col.appendChild(tr); box.appendChild(col);
-      tracks.push({ el: tr, dir: ci % 2 ? 1 : -1, pos: ci % 2 ? -1e5 : 0, loop: 0 });
+      tracks.push({ el: tr, dir: ci % 2 ? 1 : -1, loop: 0, an: null });
     });
     measure();
   }
-  function measure() { tracks.forEach((t) => { const k = t.el.children; t.loop = k.length ? k[k.length / 2].offsetTop - k[0].offsetTop : 0; }); }
-  const drift = (dt) => tracks.forEach((t) => { if (!t.loop) return; t.pos += t.dir * 0.03 * dt; t.el.style.transform = `translate3d(0,${(((t.pos % t.loop) - t.loop) % t.loop).toFixed(2)}px,0)`; });
+  function player(n) {
+    let v = vids.find((x) => x.n === n);
+    if (v) return v;
+    v = document.createElement('video'); v.n = n; v.out = [];
+    v.muted = v.loop = v.playsInline = true; v.preload = 'none'; v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
+    const again = (f) => (v.requestVideoFrameCallback ? v.requestVideoFrameCallback(f) : setTimeout(f, 42));
+    const draw = () => {
+      if (v.paused) { v.live = false; return; }
+      if (v.readyState > 1) for (let i = 0; i < v.out.length; i += 2) if (v.out[i + 1].seen) { v.out[i].drawImage(v, 0, 0, 400, 712); v.out[i + 1].classList.add('is-live'); }
+      again(draw);
+    };
+    v.addEventListener('playing', () => { if (!v.live) { v.live = true; again(draw); } });
+    vids.push(v);
+    return v;
+  }
+  // the drift is the browser's own animation: it costs the page nothing while it runs
+  function measure() {
+    tracks.forEach((t) => {
+      const k = t.el.children, loop = k.length ? k[k.length / 2].offsetTop - k[0].offsetTop : 0;
+      if (!loop || (t.an && loop === t.loop)) return;
+      const at = t.an ? t.an.effect.getComputedTiming().progress || 0 : 0, up = [{ transform: 'translate3d(0,0,0)' }, { transform: `translate3d(0,${-loop}px,0)` }];
+      if (t.an) t.an.cancel();
+      t.loop = loop; t.an = t.el.animate(t.dir < 0 ? up : up.reverse(), { duration: loop / 0.03, iterations: Infinity });
+      t.an.currentTime = at * loop / 0.03; if (!on) t.an.pause();
+    });
+  }
   // films start one at a time, only those on screen, and not before the scene stands
   function sync() {
     if (!on) return;
-    const H = innerHeight, seen = vids.map((v) => { const r = v.getBoundingClientRect(); return r.bottom > 0 && r.top < H; });
-    vids.forEach((v, i) => { if (!seen[i] && !v.paused) v.pause(); });
-    const next = vids.find((v, i) => seen[i] && v.paused);
-    if (next) { if (!next.src) next.src = next.dataset.src; const p = next.play(); if (p) p.catch(() => {}); }
-    timer = setTimeout(sync, next ? 220 : 700);
+    const H = innerHeight;
+    vids.forEach((v) => {
+      v.want = false;
+      for (let i = 1; i < v.out.length; i += 2) { const r = v.out[i].getBoundingClientRect(); v.out[i].seen = r.bottom > -60 && r.top < H + 60; v.want = v.want || v.out[i].seen; }
+      if (!v.want && !v.paused) v.pause();
+    });
+    const next = vids.find((v) => v.want && v.paused);
+    if (next) { if (!next.src) next.src = `assets/reels/h/reel-${next.n}.mp4`; const p = next.play(); if (p) p.catch(() => {}); }
+    timer = setTimeout(sync, next ? 260 : 700);
   }
   return {
     load, measure,
@@ -92,7 +121,7 @@ function feed(o, run, stop) {
       if (b) load();
       if (b === on || !built) return;
       on = b; clearTimeout(timer);
-      if (b && !o.calm) { run(drift); timer = setTimeout(sync, 1500); } else { stop(drift); vids.forEach((v) => { if (!v.paused) v.pause(); }); }
+      if (b && !o.calm) { measure(); tracks.forEach((t) => t.an && t.an.play()); timer = setTimeout(sync, 1500); } else { tracks.forEach((t) => t.an && t.an.pause()); vids.forEach((v) => { if (!v.paused) v.pause(); }); }
     },
   };
 }
