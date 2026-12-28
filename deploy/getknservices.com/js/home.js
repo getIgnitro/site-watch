@@ -243,7 +243,7 @@ function run(j, follow = false) {
     if (!CALM) A.classList.add(fwd ? 'is-past' : 'is-parked');
     anims.forEach((a) => a.cancel());
     if (desk) desk.landed(DEFS[j].k, B);
-    if (!following) align();
+    if (!following && !small) align();   // phones: with the next step, because a finger cannot move the page itself
     prepTimer = setTimeout(() => idle(() => ahead(j)), 1000);   // after the picture has played
   };
   const tEnd = setTimeout(done, dur + 10);
@@ -252,6 +252,7 @@ function run(j, follow = false) {
 }
 function ahead(i) {
   if (i !== cur || moving) return;
+  if (small && !following) align();
   prep(i + 1);
   requestAnimationFrame(() => {
     if (i !== cur || moving) return;
