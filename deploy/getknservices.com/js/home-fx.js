@@ -189,7 +189,12 @@ function mark(f, k, o, dur) {
 
 // ---------- a scene arrives ----------
 const ROWS = '.tri > *, .tl__c > *, .rws > *, .stp > *, .swp > *, .er__w > *, .scene--end .doors > li';
+// The first frame of a change only moves the scenes. Figures and pictures join in the next two frames, while the new
+// scene is still outside the screen, so no single frame has to carry everything.
+let turnNo = 0;
 export function arrive(f, k, o) {
+  const no = ++turnNo, t0 = performance.now();
+  const soon = (n, fn) => { if (!o.delay) return fn(0); requestAnimationFrame(() => { if (no !== turnNo) return; if (n > 1) soon(n - 1, fn); else fn(performance.now() - t0); }); };
   calm = o.calm; small = o.small;
   const L = calm ? null : known.has(f) ? known.get(f).l : lines(f);
   mark(f, k, o, 640);
@@ -208,22 +213,27 @@ export function arrive(f, k, o) {
   if (small) $$('.deck', f).forEach((d) => d.animate([{ transform: 'translateX(56px)' }, { transform: 'none' }], { duration: 680, delay: 60, easing: OUT, fill: 'backwards' }));
   else $$(ROWS, f).forEach((e, i) => up(e, 40 + i * 45));
   const deck = small && $('.deck', f);
-  if (deck && deck._card) card(deck._card(), o.delay * 0.8);
-  if (small) $$('.js-roll', f).forEach((e) => { if (!e.closest('.deck')) spin(e, 1000, 160); });
-  else {
-    $$('.js-roll, .pb__n b', f).forEach((e, i) => spin(e, 900, 160 + i * 30));
-    $$('.art', f).forEach((a, i) => play(a, o.delay * 0.8 + i * 130));
-  }
+  const c = deck && deck._card && deck._card();
+  soon(1, (late) => {
+    if (c) figures(c, Math.max(0, 60 - late));
+    if (small) $$('.js-roll', f).forEach((e) => { if (!e.closest('.deck')) spin(e, 1000, Math.max(0, 160 - late)); });
+    else $$('.js-roll, .pb__n b', f).forEach((e, i) => spin(e, 900, Math.max(0, 160 + i * 30 - late)));
+  });
+  soon(2, (late) => {
+    if (c) play($('.art', c), Math.max(0, o.delay * 0.8 - late));
+    else if (!small) $$('.art', f).forEach((a, i) => play(a, Math.max(0, o.delay * 0.8 + i * 130 - late)));
+  });
   if (k === 'trade' && small) { const im = $('.tw__s img.is-on', f); if (im) pan(im, 1500); }
   if (k === 'end') {   // the button answers, once
     const b = $('.end__btns .btn', f), g = $('.pulse', b) || div('pulse', b);
     g.animate([{ opacity: 0, transform: 'scale(1)' }, { opacity: 1, transform: 'scale(1.02)', offset: 0.35 }, { opacity: 0, transform: 'scale(1.07)' }], { duration: 1500, delay: 680, easing: 'ease-out' });
   }
 }
+const figures = (c, d) => $$('.js-roll, .pb__n b', c).forEach((e) => spin(e, 800, d));
 // a card comes to the front of a deck (phones)
 export function card(c, delay = 60) {
   if (calm || !c) return;
-  $$('.js-roll, .pb__n b', c).forEach((e) => spin(e, 800, 60));
+  figures(c, 60);
   play($('.art', c), delay);
 }
 export function rest(f) { if (!calm) $$('.art', f).forEach(reset); }   // left: next time the picture plays again

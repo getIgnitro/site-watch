@@ -137,7 +137,7 @@ function prep(i) {
   if (ready.has(k)) return;
   ready.add(k);
   f.classList.add('is-near');
-  loadScene(i);
+  loadScene(i); edge(f);
   $$('.deck', f).forEach((d) => { initDeck(d); });
   fit(i);
   $$('.deck', f).forEach((d) => d._fit());
@@ -209,6 +209,7 @@ function align() {   // the page's scroll position onto the scene; what was writ
   wroteY = window.scrollY; wroteH = window.innerHeight;
 }
 
+function edge(f) { let bl = $('.bl', f); if (!bl) { bl = document.createElement('i'); bl.className = 'bl'; f.appendChild(bl); } return bl; }   // the orange edge
 function run(j, follow = false) {
   if (moving) moving();
   clearTimeout(qTimer); clearTimeout(prepTimer); queued = null; following = follow;
@@ -227,7 +228,7 @@ function run(j, follow = false) {
     const go = (el, a, b) => el && anims.push(el.animate([{ transform: `translate${ax}(${a}%)` }, { transform: `translate${ax}(${b}%)` }], { duration: dur, easing: EASE, fill: 'backwards' }));
     go(B, 100 * s, 0); go($('.scene', B), -72 * s, 0);
     const old = $('.scene', A).animate([{ transform: 'none' }, { transform: `translate${ax}(${-9 * s}%)` }], { duration: dur, easing: EASE, fill: 'forwards' }); anims.push(old);
-    let bl = $('.bl', B); if (!bl) { bl = document.createElement('i'); bl.className = 'bl'; B.appendChild(bl); }
+    const bl = edge(B);
     bl.dataset.e = side ? (fwd ? 'l' : 'r') : (fwd ? 't' : 'b');
     anims.push(bl.animate([{ opacity: 1 }, { opacity: 1, offset: 0.72 }, { opacity: 0 }], { duration: dur + 120, fill: 'forwards' }));
     turn = side ? dur * 0.42 : fwd ? dur * 0.62 : dur * 0.14;   // when the edge passes the header
