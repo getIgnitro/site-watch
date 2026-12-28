@@ -46,6 +46,7 @@ function build(art) {
   const name = src.split('/').pop().replace('-1600.webp', '') + (small ? '-m' : '-d'), D = PICS[name];
   if (!D) return;
   const base = `assets/art/${name}`, pic = div('pic pre', null, 'div'), cam = div('pic__c', pic, 'div'), u = (n) => `calc(${n} * var(--u))`;
+  if (small && D.w < 1200) { pic.classList.add('pic--up'); pic.style.setProperty('--ob', `url("${new URL(`${base}-obj.webp`, document.baseURI)}")`); }
   pic.setAttribute('aria-hidden', 'true'); pic.style.setProperty('--w', D.w);
   const ob = new Image(), li = new Image(); ob.className = 'pic__o'; ob.alt = ''; ob.decoding = li.decoding = 'async';
   cam.appendChild(ob);

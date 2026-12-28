@@ -64,9 +64,11 @@ function initDeck(deck) {
     dots.appendChild(b);
   });
   deck.after(dots);
-  const rests = cards.map(() => { const s = document.createElement('i'); s.className = 'snp'; s.setAttribute('aria-hidden', 'true'); return deck.appendChild(s); });
+  const rests = cards.map(() => { const s = document.createElement('i'); s.className = 'snp'; s.setAttribute('aria-hidden', 'true'); return s; });
   let on = -1, raf = 0, lefts = null, max = 0;
-  const measure = () => { lefts = cards.map((c) => c.offsetLeft - cards[0].offsetLeft); max = deck.scrollWidth - deck.clientWidth; rests.forEach((s, i) => { s.style.left = `${cards[i].offsetLeft}px`; }); };
+  const measure = () => {
+    rests.forEach((s) => { if (!small) s.remove(); else if (!s.parentNode) deck.appendChild(s); });
+    lefts = cards.map((c) => c.offsetLeft - cards[0].offsetLeft); max = deck.scrollWidth - deck.clientWidth; rests.forEach((s, i) => { s.style.left = `${cards[i].offsetLeft}px`; }); };
   const show = deck._show = (i) => deck.scrollTo({ left: Math.min(max, lefts[i]), behavior: RM ? 'auto' : 'smooth' });
   // A short swipe turns the card too. The browser's own momentum does it as a rule; only when the row is on its way
   // back 60 ms after the lift does this send it on, always one card from where the finger went down.
@@ -163,11 +165,11 @@ function fit(i) {
       return e.offsetHeight && e.getBoundingClientRect().bottom > r.bottom + 1.5 && !e.closest('.deck > *');
     });
   };
-  sc.style.setProperty('--z', '1');
-  if (!over()) { sc.dataset.z = '1'; return; }
+  sc.style.setProperty('--z', '1'); sc.classList.add('is-fit');
+  if (!over()) { sc.dataset.z = '1'; sc.classList.remove('is-fit'); return; }
   let lo = 0.4, hi = 1;
   for (let n = 0; n < 8; n++) { const m = (lo + hi) / 2; sc.style.setProperty('--z', m.toFixed(3)); if (over()) hi = m; else lo = m; }
-  sc.style.setProperty('--z', lo.toFixed(3)); sc.dataset.z = lo.toFixed(3);
+  sc.style.setProperty('--z', lo.toFixed(3)); sc.dataset.z = lo.toFixed(3); sc.classList.remove('is-fit');
 }
 
 // ---------- the stepper: one gesture = one scene ----------
