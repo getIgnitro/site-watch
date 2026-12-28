@@ -874,7 +874,7 @@ html[data-at="social"] .bar .btn--line { background: var(--ink); }   /* it stand
 }
 @media (max-width: 700px) and (max-height: 709px) {
   .in { gap: 18px; }
-  .scene--hero .in { gap: 18px; }
+  .scene--hero .in { gap: 14px; }
   .scene--hero .fx { gap: 10px; }
   .hero__one { font-size: 15px; line-height: 1.36; }
   .door { height: 50px; }
