@@ -8,6 +8,7 @@ const WORD = { 1: 'One client. ', 3: 'Three clients. ', 5: 'Five clients. ' };
 const usd = (c) => (c / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
 export function start(f, calm) {
+  $('.ph__l', f).innerHTML = Array.from({ length: 12 }, (_, i) => `<li><i>KN</i><span>Month ${i + 1}</span><b></b></li>`).join('');   // a picture of a phone, hidden from readers: the amounts come from set()
   const price = +$('.er', f).dataset.price, sum = $('#er-sum'), fig = $('#er-fig'), rows = $$('.ph__l li', f), left = $('#er-p');
   let n = 1, r = 20, timers = [], anims = [];
   const words = $('#er-n').querySelector('.wi') ? null : $('#er-n');   // the headline may already stand in masks (home-fx.js)
@@ -45,6 +46,7 @@ export function start(f, calm) {
     if (k) n = k; else r = q;
     set();
   }));
+  rows.forEach((e) => { e.lastChild.textContent = `$${usd(price * r * n)}`; });
   left.textContent = '12 of 12';
   return { play: (delay) => land(delay, 125, true), stop() { stop(); at(12); } };
 }
