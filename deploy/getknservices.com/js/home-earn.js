@@ -33,7 +33,7 @@ export function start(f, calm) {
     if (words) words.textContent = WORD[n];
     else { const w = name.querySelectorAll('.wi'), t = WORD[n].trim().split(' '); w[0].textContent = t[0]; w[1].textContent = t[1]; }
     $('#er-q').textContent = `${one ? 'A' : WORD[n].split(' ')[0]} Full social media client${one ? '' : 's'} you ${sell ? 'sell' : 'introduce'}, if they ${one ? '' : 'all '}stay the year.`;
-    $('#er-s1').textContent = sell ? (one ? 'You close the sale.' : 'You close the sales.') : one ? 'You introduce the owner. We close.' : 'You introduce the owners. We close.';
+    $('#er-s1').textContent = sell ? (one ? 'You close the sale.' : 'You close the sales.') : 'You introduce them.';
     fig.setAttribute('aria-label', `$${total().toLocaleString('en-US')}`);
     fig.classList.toggle('is-long', total() > 9999);
     land(0, 42, false);
