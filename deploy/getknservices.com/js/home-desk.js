@@ -40,7 +40,7 @@ function film(o) {
       if (!st) return;
       const r = $('.logo--paper').getBoundingClientRect();
       await st.playIntro({ logoTargetRect: new DOMRect(r.left, r.top, r.width || 64, r.height || 30), skip: true });
-      stage = st; stage.setLensEnabled(false); show(want);
+      stage = st; $('#stage').classList.add('is-live'); stage.setLensEnabled(false); show(want);
       if (o.fine) {
         const { createLensGate } = await import('./ui/lens.js?v=2');
         const g = createLensGate(stage, $('#layer'), { hero: ['.fx', '.doors'] });

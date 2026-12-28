@@ -13,7 +13,7 @@
 
 /* ---------- the frame of a scene, its ground, and the change from one to the next (js/home.js) ---------- */
 #stage { opacity: 0; }                                   /* seen only through a scene whose film runs (.is-film, home-desk.js) */
-html:has(.fr.is-film) #stage { opacity: 1; }
+#stage.is-live { opacity: 1; }
 @media (max-width: 700px) { #stage { display: none; } }
 @media (min-width: 701px) { .snp, .dots { display: none; } }
 .is-fit .od__c, .is-fit .fl__o { display: none; }   /* rolling figures are not measured (js/home.js fit) */
@@ -21,6 +21,7 @@ html:has(.fr.is-film) #stage { opacity: 1; }
 .fr:not(.is-near) { display: none; }        /* not laid out until it is one step away (js/chat.js measures every link of the page) */
 .fr.is-on { visibility: visible; }
 .fr.is-parked { visibility: visible; transform: translate3d(0, 100%, 0); }   /* the next one, painted, just outside the screen */
+.fr.is-past { visibility: visible; transform: translate3d(0, -100%, 0); }      /* the one before */
 .fr .scene { visibility: inherit; }
 .fr .scene, .fr { backface-visibility: hidden; }
 .gd {   /* the ground: the still of the film, darkened exactly as the film wall darkens it (stage.js dimF) */
@@ -43,6 +44,9 @@ html[data-mode="ink"] .logo--paper { opacity: 0; }
 html[data-mode="ink"] .bar__logo .logo--ink { opacity: 1; }
 .lgb { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; }
 html[data-at="hero"][data-state="live"] .cue { opacity: 1; }
+
+.stepnav.is-light { color: var(--ink); }
+.stepnav.is-light .is-seen i { background: var(--peri-deep); }
 
 /* the orange marker: one dot that travels, one line it draws */
 .mk { position: fixed; inset: 0; z-index: 5; pointer-events: none; visibility: hidden; }

@@ -144,13 +144,16 @@ function prep(i) {
   fx.prepare(f, { small, calm: CALM });
   if (desk) desk.near(k, f);
 }
-// The next scene waits just outside the screen, already painted, so a gesture only has to move it.
-function park(i) {
-  Object.values(FR).forEach((f) => { if (f.classList.contains('is-parked')) unpark(f); });
-  if (CALM || i < 0 || i >= N || i === cur) return;
-  const f = frame(i); f.classList.add('is-parked'); f.inert = true;
+// The scene before and the scene after wait just outside the screen, already painted, so a gesture only has to move them.
+// They stay "visible": switching that on or off would make the browser go through every element of the scene.
+function around() {
+  ALL.forEach((d) => {
+    const f = FR[d.k], i = DEFS.indexOf(d), near = !CALM && ready.has(d.k);
+    f.classList.toggle('is-parked', near && i === cur + 1); f.classList.toggle('is-past', near && i === cur - 1);
+    if (i !== cur) { f.classList.remove('is-on'); if (ready.has(d.k)) fx.rest(f); }
+  });
 }
-function unpark(f) { f.classList.remove('is-parked'); f.inert = false; }
+const unpark = (f) => f.classList.remove('is-parked', 'is-past');
 
 // ---------- fit: every scene inside the window ----------
 // css/home.css lays each scene out for its window. Only where a window is still too small (a phone on its side,
@@ -199,7 +202,7 @@ function paint() {
     if (i === cur) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
   });
 }
-function dress(i) { const g = DEFS[i].light || 'dark'; html.dataset.ground = g; html.dataset.mode = g === 'dark' ? 'hero' : 'ink'; html.dataset.at = DEFS[i].k; }   // header colours follow the ground
+function dress(i) { const g = DEFS[i].light || 'dark'; nav.classList.toggle('is-light', g !== 'dark'); html.dataset.mode = g === 'dark' ? 'hero' : 'ink'; html.dataset.at = DEFS[i].k; }   // header colours follow the ground
 let wroteY = 0, wroteH = 0, following = false, alignTimer = 0;
 function align() {   // the page's scroll position onto the scene; what was written is kept, to know our own scroll events
   window.scrollTo(0, Math.round(cur * window.innerHeight));
@@ -212,10 +215,10 @@ function run(j, follow = false) {
   const from = cur, A = frame(from), fwd = j > from, B = frame(j);
   cur = j; seen.add(j); paint();
   prep(j);
-  if (B.classList.contains('is-parked')) unpark(B);
+  unpark(B);
   if (desk) desk.leave(DEFS[from].k);
   $$('.deck', A).forEach((d) => { d._live = false; });
-  B.classList.add('is-on'); A.style.zIndex = 1; B.style.zIndex = 2; A.inert = true;
+  B.classList.add('is-on'); A.style.zIndex = 1; B.style.zIndex = 2;
   const anims = [], dur = CALM ? 260 : MOVE;
   let turn = dur / 2;
   if (CALM) anims.push(B.animate([{ opacity: 0 }, { opacity: 1 }], { duration: dur, easing: 'linear' }));
@@ -236,9 +239,9 @@ function run(j, follow = false) {
   if (desk) desk.arrive(DEFS[j].k, B);
   const done = () => {
     clearTimeout(tEnd); clearTimeout(tDress); dress(j); moving = null;
-    A.classList.remove('is-on'); A.style.zIndex = ''; B.style.zIndex = ''; A.inert = false; B.inert = false;
+    A.classList.remove('is-on'); A.style.zIndex = ''; B.style.zIndex = '';
+    if (!CALM) A.classList.add(fwd ? 'is-past' : 'is-parked');
     anims.forEach((a) => a.cancel());
-    fx.rest(A);
     if (desk) desk.landed(DEFS[j].k, B);
     if (!following) align();
     prepTimer = setTimeout(() => idle(() => ahead(j)), 1000);   // after the picture has played
@@ -247,7 +250,15 @@ function run(j, follow = false) {
   moving = done;
   qTimer = setTimeout(() => { const q = queued; queued = null; if (q) { if ('to' in q) goTo(q.to); else step(q.dir); } }, dur + 30);
 }
-function ahead(i) { if (i !== cur || moving) return; prep(i + 1); requestAnimationFrame(() => { if (i === cur && !moving) park(i + 1); }); }
+function ahead(i) {
+  if (i !== cur || moving) return;
+  prep(i + 1);
+  requestAnimationFrame(() => {
+    if (i !== cur || moving) return;
+    around();
+    [i + 1, i - 1].forEach((n) => { if (n >= 0 && n < N && ready.has(DEFS[n].k)) fx.measure(frame(n), DEFS[n].k); });
+  });
+}
 // One step forward or back. While a scene change plays the input is locked; one step is kept for after it.
 function step(dir) {
   if (!styled) { queued = { dir }; return; }
@@ -354,6 +365,13 @@ function listen() {
     const a = e.target.closest && e.target.closest('a[href^="#"]'), k = a && a.getAttribute('href').slice(1);
     if (k && k in ADDRESS) loadScene(sceneOf(k));
   }, { passive: true });
+  // the Tab key walked past the last link of a scene: that is a step too
+  document.addEventListener('focusin', (e) => {
+    const f = e.target.closest && e.target.closest('.fr');
+    if (!f || f.classList.contains('is-on')) return;
+    for (let p = f.parentElement; p; p = p.parentElement) if (p !== html && (p.scrollTop || p.scrollLeft)) p.scrollTop = p.scrollLeft = 0;
+    goTo(DEFS.findIndex((d) => d.k === f.dataset.k));
+  });
   window.addEventListener('hashchange', () => land(location.hash));
 
   // a resize, or a font that lands late: fit again and rest on the same scene, never under a scene change
@@ -362,7 +380,7 @@ function listen() {
     if (moving) { rz = setTimeout(again, 300); return; }
     if (small !== PHONE_MQ.matches) relist();
     DEFS.forEach((d, i) => { if (ready.has(d.k)) { fit(i); $$('.deck', frame(i)).forEach((x) => x._fit && x._fit()); } });
-    align(); fx.settle(frame(cur), DEFS[cur].k, { small, calm: CALM, nav: nav.children[cur] });
+    fx.forget(); align(); fx.settle(frame(cur), DEFS[cur].k, { small, calm: CALM, nav: nav.children[cur] });
     if (desk) desk.measure();
   }, 150); };
   window.addEventListener('resize', relayout);
@@ -372,7 +390,7 @@ function listen() {
 function relist() {
   const k = DEFS[cur].k;
   frame(cur).classList.remove('is-on');
-  Object.values(FR).forEach((f) => { unpark(f); fx.clear(f); });
+  fx.forget(); Object.values(FR).forEach((f) => { unpark(f); f.classList.remove('is-on'); fx.clear(f); });
   listScenes(); fillNav(); ready.clear();
   cur = at(k === 'trade' && !small ? 'plans' : k);
   seen = new Set(DEFS.map((d, i) => i).filter((i) => i <= cur));

@@ -17,7 +17,7 @@ export function prepare(f, o) {
   calm = o.calm; small = o.small;
   $$('.js-roll', f).forEach((e) => e.setAttribute('aria-hidden', 'true'));   // the figure's own label is read out
   if (calm) return;
-  $$('.hh, .end__h2 .l, .er__h > .js-snap:not(.fig)', f).forEach(split);
+  $$(HEADS, f).forEach(split);
   if (PARTS) $$('.art', f).forEach(build);
 }
 // words in masks, so a line can rise from behind it
@@ -133,7 +133,7 @@ window.__knFlip = (el, prev, to) => {
   el.textContent = '';
   const cells = (t, host) => t.split('').map((c) => { const s = div('fl', host, 'span'); s.textContent = c; return s; });
   const now = cells(to, el), old = div('fl__o', el, 'span'), was = cells(prev || '', old);
-  was.forEach((e, i) => e.animate([{ transform: 'perspective(400px) rotateX(0deg)', opacity: 1 }, { transform: 'perspective(400px) rotateX(-90deg)', opacity: 0.4 }], { duration: 150, delay: i * 45, easing: 'ease-in', fill: 'both' }));
+  was.forEach((e, i) => e.animate([{ transform: 'perspective(400px) rotateX(0deg)', opacity: 1 }, { transform: 'perspective(400px) rotateX(-90deg)', opacity: 0 }], { duration: 150, delay: i * 45, easing: 'ease-in', fill: 'both' }));
   const a = now.map((e, i) => e.animate([{ transform: 'perspective(400px) rotateX(90deg)', opacity: 0 }, { transform: 'perspective(400px) rotateX(0deg)', opacity: 1 }], { duration: 260, delay: 140 + i * 45, easing: 'cubic-bezier(.2,1.3,.4,1)', fill: 'both' }).finished);
   const mine = el._flip = {};
   Promise.all(a).then(() => { if (el._flip === mine) el.textContent = to; }, () => {});
@@ -144,7 +144,14 @@ const mk = div('mk', document.body, 'div'), mx = div('mk__x', mk, 'div'), dot = 
 mk.setAttribute('aria-hidden', 'true');
 const pos = { x: null, y: 0 };
 let mkRun = null;
+// where the marker goes and how the headline breaks, measured one step ahead (js/home.js ahead)
+let known = new WeakMap();
+const HEADS = '.hh, .end__h2 .l, .er__h > .js-snap:not(.fig)';
+const lines = (f) => $$(HEADS, f).map((h) => (h._w || []).map((w) => w.parentNode.offsetTop));
+export function measure(f, k) { if (!calm && !known.has(f)) known.set(f, { t: target(f, k), l: lines(f) }); }
+export function forget() { known = new WeakMap(); }
 function target(f, k) {
+  const m = known.get(f); if (m) return m.t;
   const sc = $('.scene', f), o = sc.getBoundingClientRect(), z = o.width / (sc.offsetWidth || 1) || 1;
   let e = null, over = true;
   if (k === 'plans') e = $('.deck .bx', f);
@@ -153,7 +160,9 @@ function target(f, k) {
   else { e = $('.hx em, .hh em', f); over = false; }
   if (!e) return null;
   const mask = e.querySelector('.w'), fs = parseFloat(getComputedStyle(e).fontSize), pad = mask ? 0.14 * fs : 0;   // the mask is a little wider than its words
-  let r = (mask || e).getBoundingClientRect(), y;
+  let r, y;
+  if (mask || over) r = (mask || e).getBoundingClientRect();
+  else { const g = document.createRange(); g.selectNodeContents(e); r = g.getBoundingClientRect(); }   // the words, not the block they stand in
   if (over) y = r.top - 6;
   else {
     const p = document.createElement('i'); p.style.cssText = 'display:inline-block;width:0;height:0';
@@ -182,13 +191,14 @@ function mark(f, k, o, dur) {
 const ROWS = '.tri > *, .tl__c > *, .rws > *, .stp > *, .swp > *, .er__w > *, .scene--end .doors > li';
 export function arrive(f, k, o) {
   calm = o.calm; small = o.small;
+  const L = calm ? null : known.has(f) ? known.get(f).l : lines(f);
   mark(f, k, o, 640);
   if (calm) return;
   // headlines: line by line, the italic last
-  $$('.hh, .end__h2 .l, .er__h > .js-snap:not(.fig)', f).forEach((h, hi) => {
+  $$(HEADS, f).forEach((h, hi) => {
     if (!h._w) return;
     let ln = -1, top = null;
-    h._w.map((w) => [w, w.parentNode.offsetTop]).forEach(([w, y]) => {
+    h._w.map((w, i) => [w, L[hi][i]]).forEach(([w, y]) => {
       const em = w.parentNode.classList.contains('w--em');
       if (top === null || Math.abs(y - top) > 8) { ln++; top = y; }
       w.animate([{ transform: 'translateY(105%)' }, { transform: 'none' }], { duration: 560, delay: 70 + (ln + hi) * 70 + (em ? 110 : 0), easing: OUT, fill: 'backwards' });
