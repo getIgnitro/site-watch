@@ -227,9 +227,8 @@ html[data-mode="ink"] .mk__d { box-shadow: 0 0 0 1.5px var(--ink), 0 0 12px 2px 
 .door__o.is-in { opacity: 1; transform: none; }
 .door--1 .door__o { right: -3%; top: 0; width: 41%; margin-top: -9.5%; }
 .door--2 .door__o { right: 4%; top: 50%; width: 27%; margin-top: -16.5%; }
-.door--3 .door__o { right: -1.5%; top: 0; width: 36%; margin-top: -4%; }
-.doors li { position: relative; }
-.doors li:last-child { z-index: 1; }   /* its payout slips stand whole, over the card above */
+.door--3 .door__o { right: 2.4%; top: 8%; width: 35%; }   /* the payout slips lie inside the card, clear of its edges and its words */
+@media (min-width: 701px) and (max-width: 1100px) { .door--3 .door__o { width: 33%; right: 2%; top: 7%; } }
 /* desktop and tablet: the doors stand as a list beside the headline, the wall keeps the middle and the foot of the screen */
 @media (min-width: 701px) {
   .scene--hero { --dw: clamp(320px, 31vw, 620px); --dg: clamp(20px, 3vw, 64px); }
@@ -585,7 +584,8 @@ html[data-at="social"] .bar .btn--line { background: var(--ink); }   /* it stand
   .door--3 b { font-size: 21px; margin: 0; }
   .door--1 .door__o { width: 118px; right: 2px; top: -14px; margin: 0; }
   .door--2 .door__o { width: 62px; right: 22px; top: 50%; margin-top: -37px; }
-  .door--3 .door__o { width: 66px; right: -3px; top: -9px; margin: 0; }
+  .door--3 .door__o { width: 72px; right: 5px; top: 50%; margin: -34px 0 0; }
+  .scene--end .door--3 .door__o { width: 96px; right: 8px; margin-top: -45px; }
 
   /* 1 start */
   .scene--hero .in { gap: 28px; justify-content: space-between; }
@@ -791,7 +791,7 @@ html[data-at="social"] .bar .btn--line { background: var(--ink); }   /* it stand
   .door.door { padding-top: 10px; padding-bottom: 10px; gap: 4px; }
   .door--1 .door__d, .door--3 .door__d { margin-top: 2px; }
   .door--1 .door__o { width: 33%; margin-top: -4%; }
-  .door--3 .door__o { width: 32%; margin-top: 2%; right: -2%; }
+  .door--3 .door__o { width: 25%; top: 6%; }
   .door__s { margin-top: .15em; font-size: 13px; line-height: 1.2; }
   .scene--hero .doors { padding-top: 18px; gap: 7px; }
   .scene--end .doors .door { min-height: 0; }
@@ -806,7 +806,9 @@ html[data-at="social"] .bar .btn--line { background: var(--ink); }   /* it stand
   .sw { padding: 9px 8px; }
   .sw .lb { font-size: 13.5px; }
   .sw .fig { font-size: 23px; }
-  .scene--hero .door--3 .door__o { width: 58px; right: -4px; top: -10px; }
+  .scene--hero .door--3 b { font-size: 18px; }
+  .scene--hero .door--3 .door__d { font-size: 13px; }
+  .scene--hero .door--3 .door__o { width: 56px; right: 3px; margin-top: -27px; }
 }
 @media (max-width: 700px) and (max-height: 800px) {
   .sv__b { padding-top: 12px; gap: 3px; }
@@ -853,7 +855,8 @@ html[data-at="social"] .bar .btn--line { background: var(--ink); }   /* it stand
   .door--3.door--3 { padding-top: 8px; padding-bottom: 8px; }
   .door--1 .door__o { width: 92px; top: -8px; }
   .door--2 .door__o { width: 46px; right: 12px; margin-top: -26px; }
-  .door--3 .door__o { top: -3px; }
+  .door--3 .door__o { width: 68px; margin-top: -32px; }
+  .scene--end .door--3 .door__o { width: 70px; margin-top: -33px; }
   .hx { font-size: 11vw; }
   .scene--plans .hd__c { gap: 14px; }
   .scene--plans .rw { padding: 16px 18px 14px; }
@@ -889,4 +892,20 @@ html[data-at="social"] .bar .btn--line { background: var(--ink); }   /* it stand
   .er__h em { font-size: 24px; }
   .how { gap: 3px 8px; font-size: 12.5px; }
   .how li { gap: 5px; }
+}
+/* the narrow Earn door beside the chat button, low phones: the condition takes two short lines, so that the slips have room of their own */
+@media (max-width: 400px) and (max-height: 759px) {
+  .scene--hero .door--3 b { font-size: 19px; }
+  .scene--hero .door--3 .door__d { font-size: 13px; }
+  .scene--hero .door__s { max-width: 11.5em; }
+  .scene--hero .door--3 .door__o { width: 76px; right: 4px; margin-top: -36px; }
+}
+@media (max-width: 379px) and (max-height: 759px) {
+  .scene--hero .door--3 b { font-size: 18px; }
+  .scene--hero .door--3 .door__o { width: 59px; right: 3px; margin-top: -28px; }
+}
+@media (max-width: 400px) and (min-height: 760px) {
+  .scene--hero .door--3 b { font-size: 19px; }
+  .scene--hero .door--3 .door__d { font-size: 13px; }
+  .scene--hero .door--3 .door__o { width: 76px; right: 4px; margin-top: -36px; }
 }
