@@ -7,7 +7,7 @@
 // nothing further ahead is touched. The page's own scroll position follows at rest, so scroll-depth statistics keep working.
 // home-fx.js: the living pictures, the orange marker, headlines, figures. home-desk.js (701 px and up): the film wall,
 // the reel wall, the cursor. samples.html keeps js/main.js.
-import * as fx from './home-fx.js?v=2';
+import * as fx from './home-fx.js?v=3';
 import { start as startEarn } from './home-earn.js?v=1';
 
 const html = document.documentElement;
@@ -113,7 +113,7 @@ function initTrades() {
       if (cur !== i) return;   // another trade was tapped while this one loaded
       imgs.forEach((x) => { if (x !== was && x !== im) x.classList.remove('is-on'); });
       im.classList.add('is-on');
-      fx.swap(was, im, dir, () => { if (cur === i) { was.classList.remove('is-on'); if (small) fx.pan(im); } });
+      fx.swap(was, im, dir, () => { if (cur === i) { was.classList.remove('is-on'); } });
       fx.name(url, b.dataset.url);
     };
     if (im.dataset.tap) { im.src = small ? im.dataset.tapS : im.dataset.tap; delete im.dataset.tap; }

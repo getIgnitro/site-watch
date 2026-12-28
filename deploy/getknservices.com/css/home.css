@@ -83,8 +83,10 @@ html[data-mode="ink"] .mk__d { box-shadow: 0 0 0 1.5px var(--ink), 0 0 12px 2px 
 .pic { --u: max(calc(100cqw / var(--w)), calc(100cqh / 1200)); position: absolute; left: 50%; top: 50%; width: calc(var(--w) * var(--u)); height: calc(1200 * var(--u)); transform: translate(-50%, -50%); opacity: 0; transition: opacity .25s; }
 .is-parts .pic { opacity: 1; }
 /* the upright phone pictures keep their full height: nothing at the top or the foot is ever cut, and a wider panel is filled by the picture's own outermost column drawn out sideways */
-.pic--up { --u: calc(100cqh / 1200); }
-.pic--up::before, .pic--up::after { content: ''; position: absolute; top: 0; height: 100%; width: calc(max(0px, (100cqw - var(--w) * var(--u)) / 2) + 1px); background: var(--ob) 0 0 / 6000% 100% no-repeat; }
+/* a wide picture on a phone (its art panel says where its labels and object begin and end, --y0 to --y1): that part always shows whole, however low the panel */
+.pic--up { --u: max(calc(100cqh / 1200), min(calc(100cqw / var(--w)), calc(100cqh / (var(--y1, 1200) - var(--y0, 0))))); --s: max(0px, calc((1200 * var(--u) - 100cqh) / 2)); top: calc(50% + clamp(-1 * var(--s), (600 - (var(--y0, 0) + var(--y1, 1200)) / 2) * var(--u), var(--s))); }
+.pic--up .tg { font-size: max(9.5px, calc(54 * var(--u))); margin-top: min(0px, calc((54 * var(--u) - 9.5px) / 2)); }
+.pic--up::before, .pic--up::after { content: ''; z-index: -1; position: absolute; top: 0; height: 100%; width: calc(max(0px, (100cqw - var(--w) * var(--u)) / 2) + 1px); background: var(--ob) 0 0 / 6000% 100% no-repeat; }
 .pic--up::before { right: calc(100% - 1px); }
 .pic--up::after { left: calc(100% - 1px); background-position: 100% 0; }
 .pic__c, .pic__l { position: absolute; inset: 0; }
@@ -219,13 +221,15 @@ html[data-mode="ink"] .mk__d { box-shadow: 0 0 0 1.5px var(--ink), 0 0 12px 2px 
 .door--3 .door__x { display: block; font-weight: 600; }
 .door--3 b { font-size: clamp(38px, min(4.3vw, 7.8vh), 92px); margin-left: -.03em; }
 .door--3 .door__k { display: block; }
+.door__s .dl { display: inline; }
 .door__s { display: block; margin-top: .4em; font: 500 max(14px, .84em)/1.3 var(--f-body); opacity: .78; }
 .door__o { position: absolute; pointer-events: none; height: auto; opacity: 0; transform: translateY(14px) scale(.92); transition: opacity .4s, transform .6s cubic-bezier(.2,1.3,.35,1); }
 .door__o.is-in { opacity: 1; transform: none; }
 .door--1 .door__o { right: -3%; top: 0; width: 41%; margin-top: -9.5%; }
 .door--2 .door__o { right: 4%; top: 50%; width: 27%; margin-top: -16.5%; }
 .door--3 .door__o { right: -1.5%; top: 0; width: 36%; margin-top: -4%; }
-.door--2 li { overflow: hidden; }
+.doors li { position: relative; }
+.doors li:last-child { z-index: 1; }   /* its payout slips stand whole, over the card above */
 /* desktop and tablet: the doors stand as a list beside the headline, the wall keeps the middle and the foot of the screen */
 @media (min-width: 701px) {
   .scene--hero { --dw: clamp(320px, 31vw, 620px); --dg: clamp(20px, 3vw, 64px); }
@@ -281,6 +285,8 @@ html[data-mode="ink"] .mk__d { box-shadow: 0 0 0 1.5px var(--ink), 0 0 12px 2px 
 .sv__p > span:first-child { flex: 1 0 100%; }
 .sv__p .fig { font-size: clamp(44px, min(6.1vw, 11vh), 128px); line-height: .9; letter-spacing: -.05em; margin-left: -.03em; }
 .sv__p > .fig ~ span { padding-bottom: .5em; }
+.sv__p .sep { position: absolute; clip-path: inset(50%); }   /* the sentence keeps its full stop; at this size it only looks like a fault */
+@media (min-width: 701px) { .sv__l { min-height: 2.6em; } }   /* two lines on every card: the three prices stand on one line */
 .sv .btn { align-self: stretch; margin-top: auto; height: clamp(46px, 6vh, 64px); font-size: clamp(17px, 1.15vw, 22px); }
 .hd.hd--b { grid-template-columns: minmax(0, 1fr) auto; }
 .hd--b .lede { padding-bottom: .5em; white-space: nowrap; }
@@ -433,6 +439,7 @@ html[data-at="social"] .bar .btn--line { background: var(--ink); }   /* it stand
 .scene--earn .foot .note { line-height: 1.32; }
 .scene--earn .foot .note b { font-weight: 700; }
 .scene--earn .foot .note span { display: block; }
+.scene--earn .foot .note em { font-style: normal; }
 .scene--earn .foot .btn:first-child { box-shadow: 0 0 44px rgba(235,126,59,.6); }
 .btn--l { height: 60px; padding: 0 28px; font-size: clamp(18px, 1.3vw, 22px); }
 
@@ -555,6 +562,9 @@ html[data-at="social"] .bar .btn--line { background: var(--ink); }   /* it stand
   .deck .btn { width: 100%; height: 52px; font-size: 17px; }
 
   /* the picture on a card */
+  /* without the living parts (calm mode) the whole still sits the same way */
+  .art > img { --w: 1600; --u: max(calc(100cqh / 1200), min(calc(100cqw / var(--w)), calc(100cqh / (var(--y1, 1200) - var(--y0, 0))))); --s: max(0px, calc((1200 * var(--u) - 100cqh) / 2)); inset: auto; left: 50%; top: calc(50% + clamp(-1 * var(--s), (600 - (var(--y0, 0) + var(--y1, 1200)) / 2) * var(--u), var(--s))); width: calc(1600 * var(--u)); height: calc(1200 * var(--u)); transform: translate(-50%, -50%); }
+  .art:not([style]) > img { inset: 0; width: 100%; height: 100%; transform: none; }
   .art, .sv__v { flex: 1 1 0; min-height: 0; margin: calc(-1 * var(--cp)) calc(-1 * var(--cp)) 0; }
   .lb, .tc h3, .rw__n { font-stretch: 100%; font-size: 21px; line-height: 1.05; letter-spacing: -.01em; }
   .fig { font-stretch: 78%; letter-spacing: -.02em; }
@@ -566,14 +576,16 @@ html[data-at="social"] .bar .btn--line { background: var(--ink); }   /* it stand
   .door__t { font-size: 18px; font-stretch: 100%; gap: 10px; }
   .door.door { padding: 0 16px 0 18px; }
   .door--1 .door__d, .door--2 .door__d, .door--3 .door__d { display: block; margin: 0; padding: 0; font: 600 14px/1.15 var(--f-body); white-space: nowrap; }
-  .door__d .r + .r, .door--2 .door__x, .door--3 .door__x, .door__s { display: none; }
+  .door__d .r + .r, .door--2 .door__x, .door--3 .door__x { display: none; }
+  .door--3.door--3 { height: auto; padding-top: 12px; padding-bottom: 11px; }
+  .door__s { margin-top: 5px; font: 500 13px/1.3 var(--f-body); opacity: .86; white-space: normal; text-wrap: balance; }
   .door--1 .r, .door--2 .door__k { font: inherit; }
   .door--1 .r b { display: inline; font-size: 17px; margin: 0; }
   .door--3 .door__k { display: inline; }
   .door--3 b { font-size: 21px; margin: 0; }
   .door--1 .door__o { width: 118px; right: 2px; top: -14px; margin: 0; }
   .door--2 .door__o { width: 62px; right: 22px; top: 50%; margin-top: -37px; }
-  .door--3 .door__o { width: 84px; right: -4px; top: 0; margin: 0; }
+  .door--3 .door__o { width: 66px; right: -3px; top: -9px; margin: 0; }
 
   /* 1 start */
   .scene--hero .in { gap: 28px; justify-content: space-between; }
@@ -741,8 +753,6 @@ html[data-at="social"] .bar .btn--line { background: var(--ink); }   /* it stand
   :root { --foot: 16px; }
   .scene--hero .fx { gap: 14px; }
   .hero__one { margin-top: 0; }
-  .scene--plans .rf { display: none; }   /* on the plans page and in the terms */
-  .scene--plans .dots { height: 52px; margin-top: -12px; }
   .scene--social .badges { display: none; }
   .scene--social .rw { gap: 10px; }
   .scene--end .in { gap: 24px; }
@@ -751,7 +761,6 @@ html[data-at="social"] .bar .btn--line { background: var(--ink); }   /* it stand
   .scene--social .rw .rw__p, .scene--social .rw .rw__p.is-long { font-size: min(24vw, 12.4vh); }
   .doors { gap: 8px; }
   .scene--plans .rw { gap: 8px; }
-  .er__h .fig { --ef: 21vw; }
   .scene--problem .hh { font-size: 27px; }
   .pb { gap: 6px; }
   .pb .art { margin-bottom: 4px; }
@@ -783,7 +792,7 @@ html[data-at="social"] .bar .btn--line { background: var(--ink); }   /* it stand
   .door--1 .door__d, .door--3 .door__d { margin-top: 2px; }
   .door--1 .door__o { width: 33%; margin-top: -4%; }
   .door--3 .door__o { width: 32%; margin-top: 2%; right: -2%; }
-  .door__s { display: none; }
+  .door__s { margin-top: .15em; font-size: 13px; line-height: 1.2; }
   .scene--hero .doors { padding-top: 18px; gap: 7px; }
   .scene--end .doors .door { min-height: 0; }
 }
@@ -806,9 +815,72 @@ html[data-at="social"] .bar .btn--line { background: var(--ink); }   /* it stand
   .sv__p .fig { font-size: 58px; }
   .step { gap: 4px 10px; padding: 8px var(--cp) 10px; }
   .step b { --nd: 40px; }
-  .er__h .fig { --ef: 24vw; }
-  .scene--earn .foot { grid-template-columns: auto 1fr; padding-right: var(--chat); }
-  .scene--earn .foot .btn { padding: 0 18px; }
-  .scene--earn .foot .btn--line, .scene--earn .foot .note span { display: none; }   /* both are on the page the button opens */
-  .scene--earn .foot .note { grid-column: auto; padding: 0; }
+}
+/* earn on a low phone: the figure and "in your first year" share a line, the payouts are a flat panel as wide as the text */
+@media (max-width: 700px) and (max-height: 800px) {
+  .scene--earn .in { gap: 10px; }
+  .er { gap: 9px; }
+  .er__k { display: none; }
+  .er__h { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: 12px; font-size: 32px; }
+  .er__h > span:first-child { grid-column: 1 / -1; }
+  .er__h .fig { --ef: 21.5vw; margin-bottom: 0; }
+  .er__h > span:last-child { padding: 0; margin: 0; }
+  .er__h em { display: block; max-width: 4.7em; font-size: 27px; line-height: .92; }
+  .er__q { margin: -3px 0 0; font-size: 14px; line-height: 1.3; }
+  .dial { gap: 5px; }
+  .dial__g button { height: 40px; }
+  .ph { flex: 1 1 0; min-height: 130px; max-height: 260px; container-type: normal; }
+  .ph__b { position: static; width: 100%; height: 100%; padding: 6px; border: 0; border-radius: 12px; transform: none; box-shadow: 0 0 0 2px #7fa2ee, 0 0 34px rgba(235,126,59,.45); background: linear-gradient(205deg, #dfe7fb 0%, #F6F1E7 30%, #ecd9c6 100%); }
+  .ph__h { margin: 0 0 5px; padding: 4px 9px; border-radius: 7px; box-shadow: none; font-size: 12px; }
+  .ph__h b { font-size: 13px; }
+  .ph__l { gap: 3px 6px; }
+  .ph__l li, .ph__l li:last-child { gap: 4px; padding: 0 8px; border-radius: 5px; font-size: 12px; translate: none; scale: none; box-shadow: 0 1px 0 #cbbfa9; }
+  .ph__l span { padding: 0; font-size: 12px; }
+  .ph__l b { font-size: 13.5px; }
+  .how { padding-top: 7px; gap: 3px 12px; font-size: 13.5px; }
+  .scene--earn .foot { grid-template-columns: minmax(0, 1fr); gap: 13px; padding: 0; }
+  .scene--earn .foot .note { order: -1; min-height: 0; padding: 0; font-size: 13px; line-height: 1.3; }
+  .scene--earn .foot .note span { display: inline; }
+  .scene--earn .foot .btn { margin-right: var(--chat); }
+  .scene--earn .foot .btn--line, .scene--earn .foot .note em { display: none; }   /* the first is on the page the button opens, the second beside it there */
+}
+/* phones with the browser's own bars showing: less air between the parts, so that no line and no picture has to give way */
+@media (max-width: 700px) and (max-height: 759px) {
+  .sn, .scene--hero.sn, .scene--end.sn { padding-top: calc(var(--bar-h) + 16px); }
+  .in { gap: 22px; }
+  .door__s .dl { display: none; }
+  .door__s { margin-top: 3px; font-size: 12.5px; }
+  .door--3.door--3 { padding-top: 8px; padding-bottom: 8px; }
+  .door--1 .door__o { width: 92px; top: -8px; }
+  .door--2 .door__o { width: 46px; right: 12px; margin-top: -26px; }
+  .door--3 .door__o { top: -3px; }
+  .hx { font-size: 11vw; }
+  .scene--plans .hd__c { gap: 14px; }
+  .scene--plans .rw { padding: 16px 18px 14px; }
+  .scene--plans .rw__go { gap: 10px; }
+  .scene--social .foot { padding-right: calc(var(--chat) + 12px); }
+  .scene--plans .rf { font-size: 14px; line-height: 1.32; }
+  .pb { padding: 14px 18px; }
+  .pb .art { margin: -14px -18px 2px; }
+  .pb__a, .pb__n { font-size: 15px; }
+  .pb__n b { font-size: 34px; }
+  .step { grid-template: auto auto / minmax(0, 1fr) 46%; align-content: center; gap: 8px 12px; padding: 12px 14px 12px var(--cp); }
+  .step__o { grid-area: 1 / 2 / 3 / 3; height: 100%; max-height: 128px; align-self: center; }
+  .step b { align-self: end; }
+  .step p { align-self: start; font-size: 18px; min-height: 0; }
+}
+@media (max-width: 700px) and (max-height: 709px) {
+  .in { gap: 18px; }
+  .scene--hero .in { gap: 18px; }
+  .scene--hero .fx { gap: 10px; }
+  .hero__one { font-size: 15px; line-height: 1.36; }
+  .door { height: 50px; }
+  .scene--plans .rf { margin-top: -12px; }
+  .scene--plans .hd { row-gap: 14px; }
+  .scene--plans .pay__b { height: 44px; }
+  .scene--plans .rw .btn { height: 48px; }
+}
+@media (max-width: 700px) and (max-height: 649px) {
+  .scene--plans .rw .rw__p { font-size: min(35vw, 13.7vh); }
+  .scene--plans .rw .rw__p.is-long { font-size: min(26.5vw, 13.7vh); }
 }

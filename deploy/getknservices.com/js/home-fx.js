@@ -46,7 +46,7 @@ function build(art) {
   const name = src.split('/').pop().replace('-1600.webp', '') + (small ? '-m' : '-d'), D = PICS[name];
   if (!D) return;
   const base = `assets/art/${name}`, pic = div('pic pre', null, 'div'), cam = div('pic__c', pic, 'div'), u = (n) => `calc(${n} * var(--u))`;
-  if (small && D.w < 1200) { pic.classList.add('pic--up'); pic.style.setProperty('--ob', `url("${new URL(`${base}-obj.webp`, document.baseURI)}")`); }
+  if (small) { pic.classList.add('pic--up'); pic.style.setProperty('--ob', `url("${new URL(`${base}-obj.webp`, document.baseURI)}")`); }
   pic.setAttribute('aria-hidden', 'true'); pic.style.setProperty('--w', D.w);
   const ob = new Image(), li = new Image(); ob.className = 'pic__o'; ob.alt = ''; ob.decoding = li.decoding = 'async';
   cam.appendChild(ob);
@@ -226,7 +226,6 @@ export function arrive(f, k, o) {
   if (k === 'software' && !small) {   // the line of the journey draws itself from step to step
     const l = $('.stp', f); l.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 1100, delay: o.delay * 0.8, easing: 'cubic-bezier(.5,0,.2,1)', fill: 'backwards', pseudoElement: '::before' });
   }
-  if (k === 'trade' && small) { const im = $('.tw__s img.is-on', f); if (im) pan(im, 1500); }
   if (k === 'end') {   // the button answers, once
     const b = $('.end__btns .btn', f), g = $('.pulse', b) || div('pulse', b);
     g.animate([{ opacity: 0, transform: 'scale(1)' }, { opacity: 1, transform: 'scale(1.02)', offset: 0.35 }, { opacity: 0, transform: 'scale(1.07)' }], { duration: 1500, delay: 680, easing: 'ease-out' });
@@ -247,7 +246,6 @@ export function clear(f) { $$('.art', f).forEach((a) => { if (a._pic) { a._pic.r
 
 // ---------- the trade samples ----------
 export function swap(was, im, dir, done) {
-  if (panRun) { panRun.cancel(); panRun = null; }
   if (calm) { im.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 250 }).finished.then(done, done); return; }
   const o = { duration: 480, easing: 'cubic-bezier(.5,.02,.16,1)', fill: 'backwards' };
   was.animate([{ transform: 'none' }, { transform: `translateX(${-100 * dir}%)` }], { ...o, fill: 'both' }).finished.then((a) => { done(); a.cancel(); }, done);
@@ -256,14 +254,4 @@ export function swap(was, im, dir, done) {
 export function name(el, text) {   // the name of the trade lands last
   el.textContent = text;
   if (!calm) el.animate([{ opacity: 0, transform: 'translateY(60%)' }, { opacity: 1, transform: 'none' }], { duration: 260, delay: 420, easing: OUT, fill: 'backwards' });
-}
-// phones: the sample is a whole phone page, taller than its window; it is shown once from top to foot and back
-let panRun = null;
-export function pan(im, delay = 1100) {
-  if (panRun) panRun.cancel();
-  panRun = null;
-  if (calm) return;
-  const d = im.offsetHeight - im.parentNode.clientHeight;
-  if (d < 12) return;
-  panRun = im.animate([{ transform: 'none', easing: 'cubic-bezier(.45,0,.3,1)' }, { transform: `translateY(${-d}px)`, offset: 0.42 }, { transform: `translateY(${-d}px)`, offset: 0.66, easing: 'cubic-bezier(.45,0,.3,1)' }, { transform: 'none' }], { duration: 6800, delay });
 }
