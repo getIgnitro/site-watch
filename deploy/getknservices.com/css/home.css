@@ -224,7 +224,7 @@ html[data-mode="ink"] .mk__d { box-shadow: 0 0 0 1.5px var(--ink), 0 0 12px 2px 
 .door__o.is-in { opacity: 1; transform: none; }
 .door--1 .door__o { right: -3%; top: 0; width: 41%; margin-top: -9.5%; }
 .door--2 .door__o { right: 4%; top: 50%; width: 27%; margin-top: -16.5%; }
-.door--3 .door__o { right: -4%; top: 0; width: 36%; margin-top: -4%; }
+.door--3 .door__o { right: -1.5%; top: 0; width: 36%; margin-top: -4%; }
 .door--2 li { overflow: hidden; }
 /* desktop and tablet: the doors stand as a list beside the headline, the wall keeps the middle and the foot of the screen */
 @media (min-width: 701px) {
