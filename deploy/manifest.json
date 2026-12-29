@@ -1,5 +1,5 @@
 {
- "commit": "c9aaaa32c8b5fd2f4ae508b8d7504aebbdbc7559",
+ "commit": "93969630e559d62c8af7c8ba9019939a9b7e8d56",
  "files": [
   {
    "site": "getignitro.com",
@@ -681,6 +681,462 @@
   },
   {
    "site": "getknservices.com",
+   "path": "assets/art/build-social-1600.webp",
+   "sha256": "55cf4663f23a9943e2a27e7206b8755de5a22ba744e362df97cd0d86eccbd276",
+   "size": 104864
+  },
+  {
+   "site": "getknservices.com",
+   "path": "assets/art/build-social-800.webp",
+   "sha256": "c38feb50fa9c4996c83a2da33005caa0e884b4f51a5223000831211e18d91ff7",
+   "size": 70714
+  },
+  {
+   "site": "getknservices.com",
+   "path": "assets/art/build-social-d-lift.webp",
+   "sha256": "458b428bafc61c40cf46e2afe6032646a5dd2e3febe4a13265e2ffa5979afdc0",
+   "size": 53698
+  },
+  {
+   "site": "getknservices.com",
+   "path": "assets/art/build-social-d-obj.webp",
+   "sha256": "7214389e7a842c84992db81b31c35e18b6f78c9e932bf769b1b63317d9c92e8e",
+   "size": 23892
+  },
+  {
+   "site": "getknservices.com",
+   "path": "assets/art/build-social-m-lift.webp",
+   "sha256": "ee7bbad3adc991529addc9906b994947ad563944d75a245270e0a87713c88ff7",
+   "size": 40518
+  },
+  {
+   "site": "getknservices.com",
+   "path": "assets/art/build-social-m-obj.webp",
+   "sha256": "7f1c0592377474bfee2706bba12d56dca88fa57d83aab0250e695e1e10464744",
+   "size": 18074
+  },
+  {
+   "site": "getknservices.com",
+   "path": "assets/art/build-software-1600.webp",
+   "sha256": "0f5e7b4feb7b836dbcf531674cda890a1b72cb069732f2e70db41f1b5ff3c98e",
+   "size": 77180
+  },
+  {
+   "site": "getknservices.com",
+   "path": "assets/art/build-software-800.webp",
+   "sha256": "3485f43f271c5075534ef1d17872afa383af36c1f594d724e11d80c78bf7ebb6",
+   "size": 53270
+  },
+  {
+   "site": "getknservices.com",
+   "path": "assets/art/build-software-d-lift.webp",
+   "sha256": "27850d073e4e5460b0c812995221acddb09e4fbc52e83b85936c62fc02d7c1b8",
+   "size": 16236
+  },
+  {
+   "site": "getknservices.com",
+   "path": "assets/art/build-software-d-obj.webp",
+   "sha256": "d9bbe3e1e67a6daebb11a8de8e65818ef50def5b8b26a61bb57bd7e4db1d5f9c",
+   "size": 38796
+  },
+  {
+   "site": "getknservices.com",
+   "path": "assets/art/build-software-m-lift.webp",
+   "sha256": "9a301fea188f674385ad0840c6214f9629dc75a1572b6a22cd5aeb5e7d159e07",
+   "size": 11958
+  },
+  {
+   "site": "getknservices.com",
+   "path": "assets/art/build-software-m-obj.webp",
+   "sha256": "f2da0623739d8955dfc590312c30446b869955a1c113268822470df4ab1605b4",
+   "size": 30180
+  },
+  {
+   "site": "getknservices.com",
+   "path": "assets/art/build-websites-1600.webp",
+   "sha256": "fca73c5a71b72f0121947cbde2fcb27ee5e55d7852b4835974ecd85c0a101497",
+   "size": 104848
+  },
+  {
+   "site": "getknservices.com",
+   "path": "assets/art/build-websites-800.webp",
+   "sha256": "a3344b2b8191df94c024c8c95afcb392db1c41ab982fe6e463afda0973f2562b",
+   "size": 71368
+  },
+  {
+   "site": "getknservices.com",
+   "path": "assets/art/build-websites-d-lift.webp",
+   "sha256": "a34dfbe21f055bdcf4eaa0c5bcec6f33187a0f2121fda470cb0a095fe137de40",
+   "size": 25640
+  },
+  {
+   "site": "getknservices.com",
+   "path": "assets/art/build-websites-d-obj.webp",
+   "sha256": "613a2f51e204c3708709d07e5068f1e44588dff1fa4e142f520ff1954d9166fe",
+   "size": 53576
+  },
+  {
+   "site": "getknservices.com",
+   "path": "assets/art/build-websites-m-lift.webp",
+   "sha256": "d970ce4ac6bb2655bf01c6f4e7eef28d77586257c214100df3b2dd3337f5393e",
+   "size": 18556
+  },
+  {
+   "site": "getknservices.com",
+   "path": "assets/art/build-websites-m-obj.webp",
+   "sha256": "0584f9267a7ada166d8f2206f4a9bd49e78a864eed57b315c9ac4cba6e707df5",
+   "size": 40084
+  },
+  {
+   "site": "getknservices.com",
+   "path": "assets/art/door-build.webp",
+   "sha256": "04ef16f2b564bc8133c9048f0fb43dd53135f9e8fd1e90d5a31f56881035599d",
+   "size": 19204
+  },
+  {
+   "site": "getknservices.com",
+   "path": "assets/art/door-earn.webp",
+   "sha256": "82fb0e55190d9c79bf3dd9923a319f526af0b145c2177ea08cc6a76e76616ccf",
+   "size": 29910
+  },
+  {
+   "site": "getknservices.com",
+   "path": "assets/art/door-tools.webp",
+   "sha256": "802242e51309935f89d8b69d48df1ad0abb62e53d1c614481abea3832a550389",
+   "size": 13814
+  },
+  {
+   "site": "getknservices.com",
+   "path": "assets/art/problem-social-1600.webp",
+   "sha256": "b0502b15ae49528f18f014f7bc86dc4d363ae93e86a1adb561e84c0e22c51670",
+   "size": 115586
+  },
+  {
+   "site": "getknservices.com",
+   "path": "assets/art/problem-social-800.webp",
+   "sha256": "11ebb01e6def93396201abb5ef2db98ae3db4b8ff4cf3ef4543e6d55eb5dbefa",
+   "size": 75118
+  },
+  {
+   "site": "getknservices.com",
+   "path": "assets/art/problem-social-d-lift.webp",
+   "sha256": "e05e3575d91cfd945ddc44db94b7744d7a7664b21e90442bb61750f886f168b6",
+   "size": 74164
+  },
+  {
+   "site": "getknservices.com",
+   "path": "assets/art/problem-social-d-obj.webp",
+   "sha256": "aa6d66305c5c35254369a6007fd33cb81895e5cc0dbae1f9ca80cbbdae6c6526",
+   "size": 24096
+  },
+  {
+   "site": "getknservices.com",
+   "path": "assets/art/problem-social-m-lift.webp",
+   "sha256": "9e749a6c2099b6cd84bca8a4849dcbcd7007a56ada919d1c3a7704f35ef14716",
+   "size": 54228
+  },
+  {
+   "site": "getknservices.com",
+   "path": "assets/art/problem-social-m-obj.webp",
+   "sha256": "7391b0896b745f17a53b2a2ffc86469e9a2bbdd608341cbaecef4ca5938c53da",
+   "size": 18234
+  },
+  {
+   "site": "getknservices.com",
+   "path": "assets/art/problem-software-1600.webp",
+   "sha256": "4cbffb261dc3ef7891666b2a841fa4881d411e1e001db59dc8d0b58cfe0fd4a2",
+   "size": 89866
+  },
+  {
+   "site": "getknservices.com",
+   "path": "assets/art/problem-software-800.webp",
+   "sha256": "40638cda4e3c425631bd86f245a713bb5f60f263aff32e090f4120b27617adfb",
+   "size": 60110
+  },
+  {
+   "site": "getknservices.com",
+   "path": "assets/art/problem-software-d-lift.webp",
+   "sha256": "da1f7e34c8d6cca027db0f7f4e72cfcf4e1bd2c2a183a703356b474b271a26aa",
+   "size": 6812
+  },
+  {
+   "site": "getknservices.com",
+   "path": "assets/art/problem-software-d-obj.webp",
+   "sha256": "49b9a5fa448608fe784803c0a86bf183839a4819abd1033fa31916dc096a2ffc",
+   "size": 43514
+  },
+  {
+   "site": "getknservices.com",
+   "path": "assets/art/problem-software-m-lift.webp",
+   "sha256": "a583880714091665b31c3b30b647cb37a57308c6d690ee03a60e385d62167a2c",
+   "size": 4892
+  },
+  {
+   "site": "getknservices.com",
+   "path": "assets/art/problem-software-m-obj.webp",
+   "sha256": "7ddcb8080b163082c98b70c6c7156ae3c48caabbb18384a3892ec14d5b442c00",
+   "size": 33374
+  },
+  {
+   "site": "getknservices.com",
+   "path": "assets/art/problem-websites-1600.webp",
+   "sha256": "747ab81aa58905fc10abfe0f30c539605202bd36e92d7490f77e910b28b45ff2",
+   "size": 75048
+  },
+  {
+   "site": "getknservices.com",
+   "path": "assets/art/problem-websites-800.webp",
+   "sha256": "d4f6b02bbe412f9d5c18f55b22883355a6f771f4299159eb2a9294a58cfeeeed",
+   "size": 50720
+  },
+  {
+   "site": "getknservices.com",
+   "path": "assets/art/problem-websites-d-lift.webp",
+   "sha256": "88b3796d8e229c3b781b313d19d9d805d128773aa3b2cee650a3e749150cb111",
+   "size": 27728
+  },
+  {
+   "site": "getknservices.com",
+   "path": "assets/art/problem-websites-d-obj.webp",
+   "sha256": "bda23f6c277bf9c8d575af6b70ae0a4e1b537b3da53a692962d0cd2a795f22dc",
+   "size": 39434
+  },
+  {
+   "site": "getknservices.com",
+   "path": "assets/art/problem-websites-m-lift.webp",
+   "sha256": "04ee21617977b845b0f1bc3e794ff9066db1efe66f81364244a3626b8097b1bd",
+   "size": 20314
+  },
+  {
+   "site": "getknservices.com",
+   "path": "assets/art/problem-websites-m-obj.webp",
+   "sha256": "90ff6e650c40ba45e6719826718cfe75728756721f3288b40a85b5053a23b5b4",
+   "size": 29840
+  },
+  {
+   "site": "getknservices.com",
+   "path": "assets/art/size-1.webp",
+   "sha256": "d2e8ee6d957d126c2c0bde600042e7f950a92e84fef34eadbcce9c9723b182fc",
+   "size": 23320
+  },
+  {
+   "site": "getknservices.com",
+   "path": "assets/art/size-2.webp",
+   "sha256": "aea5f236a98325557b30b9064b99a4be0ef302ce07078b78e330aecef19ac992",
+   "size": 31910
+  },
+  {
+   "site": "getknservices.com",
+   "path": "assets/art/size-3.webp",
+   "sha256": "9091dd2c0f278cc5c758719bdc09f8d883c1dec8c1176e528c94b8d95998fa32",
+   "size": 40350
+  },
+  {
+   "site": "getknservices.com",
+   "path": "assets/art/step-1.webp",
+   "sha256": "3fd2b1619f6444c394a5b49c6fde00ccca30db40de6e631b340550b367856f56",
+   "size": 27250
+  },
+  {
+   "site": "getknservices.com",
+   "path": "assets/art/step-2.webp",
+   "sha256": "dd9204965058542d79babf3ef4641991238ac1cd7cd8d90762715dc3872ea8fd",
+   "size": 29622
+  },
+  {
+   "site": "getknservices.com",
+   "path": "assets/art/step-3.webp",
+   "sha256": "684c2f89f9145547cceac85d897a6fe796e2eaaac6ee70304d787e75769aa9d5",
+   "size": 29072
+  },
+  {
+   "site": "getknservices.com",
+   "path": "assets/art/step-4.webp",
+   "sha256": "64a20114dfc3627dde516480829a6e913f1593c82c72b21a76efa50653f6610c",
+   "size": 27992
+  },
+  {
+   "site": "getknservices.com",
+   "path": "assets/art/tool-cost-1600.webp",
+   "sha256": "c4a1504d80fc919658b983e2ba79698d8af887c54d17cb09be8ba0b11d5b80d4",
+   "size": 77852
+  },
+  {
+   "site": "getknservices.com",
+   "path": "assets/art/tool-cost-800.webp",
+   "sha256": "b4545fd8d2ecf7d3e61e9291a2a3ec1fb0f53326e8dd2577a028772a60e48403",
+   "size": 65958
+  },
+  {
+   "site": "getknservices.com",
+   "path": "assets/art/tool-cost-d-lift.webp",
+   "sha256": "783f3e7484353550b81c012f61d8109f2dbe147ae5b81661dcaa92ec5145b1a2",
+   "size": 38832
+  },
+  {
+   "site": "getknservices.com",
+   "path": "assets/art/tool-cost-d-obj.webp",
+   "sha256": "5032d6b337b0a66e3399e8f8b7ae42af3aac87083ca489b1765562e8541e65f2",
+   "size": 36634
+  },
+  {
+   "site": "getknservices.com",
+   "path": "assets/art/tool-cost-m-lift.webp",
+   "sha256": "e187daf8afc01679e4563e627abd01d597d85a239a6ca74336f95014be7f2510",
+   "size": 44246
+  },
+  {
+   "site": "getknservices.com",
+   "path": "assets/art/tool-cost-m-obj.webp",
+   "sha256": "350d12b8f5a794cccdfd0ce08d13833ff0668b215001b14700b2827719ff3e47",
+   "size": 33370
+  },
+  {
+   "site": "getknservices.com",
+   "path": "assets/art/tool-planning-1600.webp",
+   "sha256": "aee1605db9aadc651f027051017c18a67e3040ad450b0e5775540e4a29b54df2",
+   "size": 85946
+  },
+  {
+   "site": "getknservices.com",
+   "path": "assets/art/tool-planning-800.webp",
+   "sha256": "e9c1f3a3ee6539c4b1e9dad44a4a02ecb963f50aaae3b77b6b50d3324db2f192",
+   "size": 64022
+  },
+  {
+   "site": "getknservices.com",
+   "path": "assets/art/tool-planning-d-lift.webp",
+   "sha256": "b3e18f7bb2b10c4f373af49b95d4d86b047f97cc42b1c71987e106b08b1662e2",
+   "size": 52118
+  },
+  {
+   "site": "getknservices.com",
+   "path": "assets/art/tool-planning-d-obj.webp",
+   "sha256": "e457a15ccf8b0f919e0b4092c633e69cb7d34262708e885e3e609b6fffc5d6eb",
+   "size": 39722
+  },
+  {
+   "site": "getknservices.com",
+   "path": "assets/art/tool-planning-m-lift.webp",
+   "sha256": "0f487f27ce3e49b77976ffe244c1396c5027b2f5859167d31b899a8e7c64e76b",
+   "size": 60334
+  },
+  {
+   "site": "getknservices.com",
+   "path": "assets/art/tool-planning-m-obj.webp",
+   "sha256": "fece72cb641979b165b9b4c7afd4e3a9d57f64529ef17151ca71889ba9c1be99",
+   "size": 36572
+  },
+  {
+   "site": "getknservices.com",
+   "path": "assets/art/tool-scorecard-1600.webp",
+   "sha256": "ce8030c4063a7d7b25b4985526872d150d67d40fee737d79acc5c2d0d58f58d3",
+   "size": 79712
+  },
+  {
+   "site": "getknservices.com",
+   "path": "assets/art/tool-scorecard-800.webp",
+   "sha256": "4c55bb9f7c74784a0284f612e5a76c6fa30370ee0208b2201f4e1942d4b987d2",
+   "size": 64524
+  },
+  {
+   "site": "getknservices.com",
+   "path": "assets/art/tool-scorecard-d-lift.webp",
+   "sha256": "803b352f4986a915ddb3eb5d3f980d519b6932a06576d5741ecb3f76fa0d4cb8",
+   "size": 53556
+  },
+  {
+   "site": "getknservices.com",
+   "path": "assets/art/tool-scorecard-d-obj.webp",
+   "sha256": "a299b00414da26ad888e82d72dc313371fa570dfea88d3f7a7c3cfac6a81b081",
+   "size": 25832
+  },
+  {
+   "site": "getknservices.com",
+   "path": "assets/art/tool-scorecard-m-lift.webp",
+   "sha256": "10ccd027fee4018ba6d1c769ca849cbf4cc208d002bd9aa6e404e37d8a61c5ce",
+   "size": 55520
+  },
+  {
+   "site": "getknservices.com",
+   "path": "assets/art/tool-scorecard-m-obj.webp",
+   "sha256": "a6ebae26c02659ac19965256f4c91863d8fb98dcdb6ee8644f96e417a83184f6",
+   "size": 25304
+  },
+  {
+   "site": "getknservices.com",
+   "path": "assets/art/tool-studies-1600.webp",
+   "sha256": "345acbe12852e24a6b3e21956d09964436b2e5adeb9f8de8d1b3058e51387945",
+   "size": 121972
+  },
+  {
+   "site": "getknservices.com",
+   "path": "assets/art/tool-studies-800.webp",
+   "sha256": "b05e93a5b4328d5242efd9863b1c86284cb2b4a6f70aa25dff66aba539e46ac5",
+   "size": 89972
+  },
+  {
+   "site": "getknservices.com",
+   "path": "assets/art/tool-studies-d-lift.webp",
+   "sha256": "b266ab4dc8acf1c46bc7b3352c8601f97277bce9caafebbf55b5d82b5a0e952c",
+   "size": 59000
+  },
+  {
+   "site": "getknservices.com",
+   "path": "assets/art/tool-studies-d-obj.webp",
+   "sha256": "116a1f6029df30c797c8576d6beb7ef9ee1b4784ab24348e1130b952dda7eac8",
+   "size": 34454
+  },
+  {
+   "site": "getknservices.com",
+   "path": "assets/art/tool-studies-m-lift.webp",
+   "sha256": "2f990fc19d604cb8305a2e10e82c407bef7595ddd86aed50c2264e2bd6290a66",
+   "size": 42732
+  },
+  {
+   "site": "getknservices.com",
+   "path": "assets/art/tool-studies-m-obj.webp",
+   "sha256": "98f6657f5711d1ec465bce7ebb1b68c4c1992aec92ba013ac48732a743a69b3e",
+   "size": 30258
+  },
+  {
+   "site": "getknservices.com",
+   "path": "assets/art/tool-templates-1600.webp",
+   "sha256": "c75ba923f0282c23e37d3b852a36621f07fa0ce5253fb6e64323657bda28d59c",
+   "size": 148804
+  },
+  {
+   "site": "getknservices.com",
+   "path": "assets/art/tool-templates-800.webp",
+   "sha256": "8ffce29bde25c708756855671a9f19fa54d438e5060fe9aac5b018ae3eb02b37",
+   "size": 104744
+  },
+  {
+   "site": "getknservices.com",
+   "path": "assets/art/tool-templates-d-lift.webp",
+   "sha256": "bbe2409a3f2f73e7a12ffd809235ee1c42ff20902b889ebec90814aef29cf826",
+   "size": 19880
+  },
+  {
+   "site": "getknservices.com",
+   "path": "assets/art/tool-templates-d-obj.webp",
+   "sha256": "5c46f5b63c3eedf996b0241ef52a1e23d2c7a092502b0ed8591e1e5cc4c3ac36",
+   "size": 67072
+  },
+  {
+   "site": "getknservices.com",
+   "path": "assets/art/tool-templates-m-lift.webp",
+   "sha256": "d9206a84086c8b26724aa3e85f6d9fd6788c90094269b884cee150c538695a3a",
+   "size": 21954
+  },
+  {
+   "site": "getknservices.com",
+   "path": "assets/art/tool-templates-m-obj.webp",
+   "sha256": "a360ed945b742efb38cac6c02ae1c8329a46a9fa160702fadde2e0bf80289d59",
+   "size": 64454
+  },
+  {
+   "site": "getknservices.com",
    "path": "assets/bakery/item-1.jpg",
    "sha256": "b17770c7fabdbd6599dc31bbe7b275c4fda2716586be48c25c36340be2a491a0",
    "size": 198639
@@ -741,6 +1197,12 @@
   },
   {
    "site": "getknservices.com",
+   "path": "assets/proof/bakery-phone.webp",
+   "sha256": "1fdfd47d541c1a5fc84ffbeaf3fa84565b09daeedc647ad9af7b1598ee6f61f9",
+   "size": 53716
+  },
+  {
+   "site": "getknservices.com",
    "path": "assets/proof/barber-1120.webp",
    "sha256": "888a6ac87456909a41ba80998da4add512518d94caef6dc523809f26357ad0f9",
    "size": 53280
@@ -750,6 +1212,12 @@
    "path": "assets/proof/barber-720.webp",
    "sha256": "84e070da35180261c6b2bd00563555f32431ba494c83530ddac8aa6dd8bb9846",
    "size": 31130
+  },
+  {
+   "site": "getknservices.com",
+   "path": "assets/proof/barber-phone.webp",
+   "sha256": "6c78c664d8ca09658334a3f33dd62f4543aa317c30d857ab716a1c64de86030e",
+   "size": 53326
   },
   {
    "site": "getknservices.com",
@@ -777,6 +1245,12 @@
   },
   {
    "site": "getknservices.com",
+   "path": "assets/proof/dental-phone.webp",
+   "sha256": "9b8e8820759383fdefb5342684166dbe9a79eb47358380f791615f4f63210655",
+   "size": 58314
+  },
+  {
+   "site": "getknservices.com",
    "path": "assets/proof/garage-1120.webp",
    "sha256": "25f29406df2d4a69b5608eedf683409af197bed27e87249779145349a59c2196",
    "size": 51812
@@ -786,6 +1260,12 @@
    "path": "assets/proof/garage-720.webp",
    "sha256": "48e5376645bf6e826fea42de7d1580e4f1dcf13541991f92a23b42fb7cfa852e",
    "size": 31610
+  },
+  {
+   "site": "getknservices.com",
+   "path": "assets/proof/garage-phone.webp",
+   "sha256": "57ae846ed3d4efee9fe3b40526f78eac5259ab27bffd770560c28560c32f687b",
+   "size": 60796
   },
   {
    "site": "getknservices.com",
@@ -846,6 +1326,42 @@
    "path": "assets/proof/therapist-720.webp",
    "sha256": "3afc0f868b0534c21389dfff7e326c2ce4e28cae58f761e9cb5383ea069ad4ae",
    "size": 33680
+  },
+  {
+   "site": "getknservices.com",
+   "path": "assets/reels/h/reel-1.mp4",
+   "sha256": "f683a4a3352d6d598afb9adf98c8a1593d7afecd6530d7287595a859a5d82fc7",
+   "size": 188654
+  },
+  {
+   "site": "getknservices.com",
+   "path": "assets/reels/h/reel-2.mp4",
+   "sha256": "a8befc19bd94230edecb1c880636879144da18c068ca8c833f20b27cb921fb99",
+   "size": 169963
+  },
+  {
+   "site": "getknservices.com",
+   "path": "assets/reels/h/reel-3.mp4",
+   "sha256": "a8c57de2b9ac2729eeac36691aee446e7d97ba1c095e96af81cacca3f95a5fe7",
+   "size": 329792
+  },
+  {
+   "site": "getknservices.com",
+   "path": "assets/reels/h/reel-4.mp4",
+   "sha256": "8050af798383d41a85a0ae5ce93872d8e337be622d2aab1d7dcea986d6851faa",
+   "size": 334179
+  },
+  {
+   "site": "getknservices.com",
+   "path": "assets/reels/h/reel-5.mp4",
+   "sha256": "720f6f1f93df9a0568529c94fbcde867c8bae63d42ff2da5aebb5b69155e4a84",
+   "size": 226880
+  },
+  {
+   "site": "getknservices.com",
+   "path": "assets/reels/h/reel-6.mp4",
+   "sha256": "f2a4839ae0d82f2ff6e1538ea24e51181f4ec6a8496fe73216f7f1c0b84d5ef1",
+   "size": 181217
   },
   {
    "site": "getknservices.com",
@@ -1005,6 +1521,24 @@
   },
   {
    "site": "getknservices.com",
+   "path": "assets/scenes/opening-ground-m.webp",
+   "sha256": "3d77ab286b134a18620ba82b0f336f3552c9bd1a083570cde1e94dcb5c1fdbfc",
+   "size": 17574
+  },
+  {
+   "site": "getknservices.com",
+   "path": "assets/scenes/opening-ground.webp",
+   "sha256": "e08f3aebaadbf1745ce2de8b4e0dbbe6379cf0ef968ab202b9f169e1666e4c61",
+   "size": 45190
+  },
+  {
+   "site": "getknservices.com",
+   "path": "assets/scenes/opening-home.mp4",
+   "sha256": "c31e32097268feb039b7757599ef8d5e3feea187466bb6e4e495417e65b45dce",
+   "size": 1535861
+  },
+  {
+   "site": "getknservices.com",
    "path": "assets/scenes/opening.jpg",
    "sha256": "4ccb2c05d60ccf22b240fea16937046db2d96b1d513f7451827f60c4fecc1a8c",
    "size": 129560
@@ -1014,6 +1548,24 @@
    "path": "assets/scenes/opening.mp4",
    "sha256": "dba309c2273b01c59364e492d43632f1500b5abce7245a81b9232e17c6c90666",
    "size": 6535786
+  },
+  {
+   "site": "getknservices.com",
+   "path": "assets/scenes/software-ground-m.webp",
+   "sha256": "a3bc95eeed2aec5a5855014955837853d60c9d601dc2cd48ee54e669847c07c2",
+   "size": 12260
+  },
+  {
+   "site": "getknservices.com",
+   "path": "assets/scenes/software-ground.webp",
+   "sha256": "eff726a3bcce746e460ff88140033232e5c353140d47bbb45b3953f32e88b0a8",
+   "size": 25310
+  },
+  {
+   "site": "getknservices.com",
+   "path": "assets/scenes/software-home.mp4",
+   "sha256": "878568f76e4631f09e676ba28897c00e2f467e7f44156817d9e5e4db96482c2e",
+   "size": 353739
   },
   {
    "site": "getknservices.com",
@@ -1176,6 +1728,12 @@
    "path": "css/guide.css",
    "sha256": "4c19f22878b0cfb3ebf893803a200222274ef23f18be3c60e06b73ebf4b11b3d",
    "size": 21464
+  },
+  {
+   "site": "getknservices.com",
+   "path": "css/home-all.css",
+   "sha256": "ad017937ea954e66c1ed3d2efa61f7f8c103456eff99752b34dfe82070b2056d",
+   "size": 71788
   },
   {
    "site": "getknservices.com",
@@ -1374,6 +1932,36 @@
    "path": "js/guide.js",
    "sha256": "eab3c9af0f192402047e7f26d569a66949c7c0de659a31e21b5465d34a4df389",
    "size": 7331
+  },
+  {
+   "site": "getknservices.com",
+   "path": "js/home-desk.js",
+   "sha256": "0f01258469b3fa0e9ea4b37b7dfe07dfb13c8f1c8ca6f138d1e1bf8015904457",
+   "size": 12223
+  },
+  {
+   "site": "getknservices.com",
+   "path": "js/home-earn.js",
+   "sha256": "d1752e7bd9bce863018584a304ba6116260df931e530d4edb8c758fad484e6c1",
+   "size": 3778
+  },
+  {
+   "site": "getknservices.com",
+   "path": "js/home-fx.js",
+   "sha256": "0a3e6483754e6a6cad6b4069df68a122f6da4f5989431a7d269a4f553c5c2eae",
+   "size": 17538
+  },
+  {
+   "site": "getknservices.com",
+   "path": "js/home-pay.js",
+   "sha256": "b95036a56a547b9be47166b2705c60df679974860c19f3d95f716053556730e0",
+   "size": 3377
+  },
+  {
+   "site": "getknservices.com",
+   "path": "js/home-pics.js",
+   "sha256": "d2f763480533e037bb78940ef98c6cd81098fe08e143d55b28fe817f12163e9e",
+   "size": 7163
   },
   {
    "site": "getknservices.com",
