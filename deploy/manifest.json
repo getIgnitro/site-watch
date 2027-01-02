@@ -1,5 +1,5 @@
 {
- "commit": "02ba307680da8685350d46f8c14cf0b56e5cc421",
+ "commit": "a6ce2ef3782b9ec379eaafa6fddc7e17f5779c90",
  "files": [
   {
    "site": "getignitro.com",
@@ -2548,8 +2548,8 @@
   {
    "site": "getknservices.com",
    "path": "terms.html",
-   "sha256": "2b043cd92c54194f8b597f138ece3df1dd2b729b684baf0111fd5148dfddc7f6",
-   "size": 15189
+   "sha256": "c7e28535c519a9e33cab3140ed3e66594592fea52fcedc38ad7b0447823b3b8c",
+   "size": 16008
   },
   {
    "site": "getknservices.com",
